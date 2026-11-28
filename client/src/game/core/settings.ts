@@ -1,0 +1,93 @@
+import { VIEW_IDS, type ViewId } from '../player/views';
+import { DIFFICULTIES, HEALTH_MODES, MODES, HELMET_IDS, LOADOUT, cleanLoadout, NO_CHEATS, isMapId, type MapId, type Cheats, type DifficultyId, type HealthMode, type ModeId, type HelmetId, type MovementOverrides, type WeaponId } from '@helmet-wars/shared';
+
+export type Quality = 'low' | 'medium' | 'high';
+
+export interface Settings {
+  /** Radians of turn per pixel of mouse movement, x1000. */
+  sensitivity: number;
+  fov: number;
+  helmet: HelmetId;
+  /** The side you like in team modes. */
+  team: 'auto' | 'blue' | 'red';
+  /** Last chosen match setup. */
+  mode: ModeId;
+  map: MapId;
+  difficulty: DifficultyId;
+  /** Opponents in free-for-all. */
+  bots: number;
+  /** Mouse speed while aiming, relative to the zoomed rate. */
+  adsSensitivity: number;
+  quality: Quality;
+  cameraShake: boolean;
+  /** First person, or one of the views from behind. */
+  view: ViewId;
+  reduceMotion: boolean;
+  /** One weapon per slot. */
+  loadout: WeaponId[];
+  /** Shown on your profile. */
+  name: string;
+  /** Equipped paint per helmet, and on the weapons. Empty means the original. */
+  skins: Partial<Record<HelmetId, string>>;
+  wrap: string;
+  /** Equipped skin per gun, and the emote on key B. */
+  weaponSkins: Partial<Record<WeaponId, string>>;
+  emote: string;
+  /** Equipped melee tool, bullet trail and elimination effect. */
+  tool: string;
+  tracer: string;
+  finisher: string;
+  health: HealthMode;
+  /** Admin controls, opened with the owner's code, and the switches on them. */
+  admin: boolean;
+  /** Sound levels, 0 to 1. */
+  volume: { master: number; music: number; effects: number };
+  cheats: Cheats;
+  /** 1 is standard. */
+  brightness: number;
+  shadows: boolean;
+  glow: boolean;
+  /** Ambient occlusion. */
+  extraShading: boolean;
+  dusk: boolean;
+  /** Practice-mode changes to movement. Empty means the standard rules. */
+  movement: MovementOverrides;
+}
+
+export const DEFAULT_SETTINGS: Settings = { sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'medkits', admin: false, volume: { master: 0.8, music: 0.35, effects: 0.8 }, cheats: NO_CHEATS, brightness: 1, shadows: true, glow: true, extraShading: false, dusk: false, movement: {} };
+
+const KEY = 'helmet-wars.settings';
+
+export function loadSettings(): Settings {
+  try {
+    const saved = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) };
+    if (!HELMET_IDS.includes(saved.helmet)) saved.helmet = DEFAULT_SETTINGS.helmet;
+    saved.loadout = cleanLoadout(saved.loadout);
+    if (!Object.hasOwn(MODES, saved.mode)) saved.mode = DEFAULT_SETTINGS.mode;
+    if (!VIEW_IDS.includes(saved.view)) saved.view = DEFAULT_SETTINGS.view;
+    if (!isMapId(saved.map)) saved.map = DEFAULT_SETTINGS.map;
+    if (!Object.hasOwn(DIFFICULTIES, saved.difficulty)) saved.difficulty = DEFAULT_SETTINGS.difficulty;
+    if (!['low', 'medium', 'high'].includes(saved.quality)) saved.quality = DEFAULT_SETTINGS.quality;
+    if (typeof saved.name !== 'string' || !saved.name.trim()) saved.name = DEFAULT_SETTINGS.name;
+    saved.name = saved.name.slice(0, 16);
+    if (!['auto', 'blue', 'red'].includes(saved.team)) saved.team = 'auto';
+    if (typeof saved.skins !== 'object' || !saved.skins) saved.skins = {};
+    if (typeof saved.weaponSkins !== 'object' || !saved.weaponSkins) saved.weaponSkins = {};
+    if (typeof saved.emote !== 'string') saved.emote = DEFAULT_SETTINGS.emote;
+    for (const key of ['tool', 'tracer', 'finisher'] as const) if (typeof saved[key] !== 'string') saved[key] = DEFAULT_SETTINGS[key];
+    if (!Object.hasOwn(HEALTH_MODES, saved.health)) saved.health = DEFAULT_SETTINGS.health;
+    saved.cheats = { ...NO_CHEATS, ...saved.cheats };
+    saved.volume = { ...DEFAULT_SETTINGS.volume, ...saved.volume };
+    return saved;
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+export function saveSettings(settings: Settings): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(settings));
+  } catch {
+    // Storage can be unavailable (private mode); settings then last for the session only.
+  }
+}

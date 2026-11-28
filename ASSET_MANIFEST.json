@@ -1,0 +1,5330 @@
+{
+  "version": 1,
+  "units": "metres",
+  "upAxis": "Y",
+  "forward": "+Z",
+  "assets": [
+    {
+      "id": "hw_helmet_trooper",
+      "name": "Trooper helmet (earlier design, unused in game)",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/helmet_trooper.py",
+      "productionFile": "assets/characters/helmets/hw_helmet_trooper.glb",
+      "dimensions": {
+        "widthX": 0.714,
+        "heightY": 0.638,
+        "depthZ": 0.694
+      },
+      "triangles": 1992,
+      "materials": [
+        "HW_PaintOlive",
+        "HW_PaintCharcoal",
+        "HW_Fabric",
+        "HW_Visor",
+        "HW_PaintOrange",
+        "HW_PaintSteel",
+        "HW_DarkMetal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "head socket (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 61576
+    },
+    {
+      "id": "hw_zipper",
+      "name": "Zipper with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_zipper.glb",
+      "dimensions": {
+        "widthX": 0.288,
+        "heightY": 0.556,
+        "depthZ": 1.062
+      },
+      "triangles": 7680,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 162040
+    },
+    {
+      "id": "hw_sidekick",
+      "name": "Sidekick with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_sidekick.glb",
+      "dimensions": {
+        "widthX": 0.313,
+        "heightY": 0.439,
+        "depthZ": 0.627
+      },
+      "triangles": 5604,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 115232
+    },
+    {
+      "id": "hw_tagger",
+      "name": "Tagger with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tagger.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.546,
+        "depthZ": 1.271
+      },
+      "triangles": 6736,
+      "materials": [
+        "HW_PaintTan",
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 143692
+    },
+    {
+      "id": "hw_stinger",
+      "name": "Stinger with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_stinger.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.551,
+        "depthZ": 1.062
+      },
+      "triangles": 7356,
+      "materials": [
+        "HW_DarkMetal",
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 153296
+    },
+    {
+      "id": "hw_hauler",
+      "name": "Hauler with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_hauler.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.49,
+        "depthZ": 1.432
+      },
+      "triangles": 7260,
+      "materials": [
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_PaintTint",
+        "HW_EnergyOrange",
+        "HW_PaintSteel",
+        "HW_PaintOrange",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 152256
+    },
+    {
+      "id": "hw_eagle",
+      "name": "Eagle with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_eagle.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.517,
+        "depthZ": 1.486
+      },
+      "triangles": 7520,
+      "materials": [
+        "HW_PaintTan",
+        "HW_PaintTint",
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_EnergyCyan",
+        "HW_PaintOrange",
+        "HW_PaintSteel",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 164436
+    },
+    {
+      "id": "hw_whisper",
+      "name": "Whisper with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_whisper.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.506,
+        "depthZ": 1.163
+      },
+      "triangles": 6916,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 144240
+    },
+    {
+      "id": "hw_thumper",
+      "name": "Thumper with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_thumper.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.474,
+        "depthZ": 1.189
+      },
+      "triangles": 8104,
+      "materials": [
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 163896
+    },
+    {
+      "id": "hw_buzzsaw",
+      "name": "Buzzsaw with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_buzzsaw.glb",
+      "dimensions": {
+        "widthX": 0.326,
+        "heightY": 0.558,
+        "depthZ": 1.18
+      },
+      "triangles": 7500,
+      "materials": [
+        "HW_PaintTint",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_PaintOlive",
+        "HW_PaintYellow",
+        "HW_PaintOrange",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 155708
+    },
+    {
+      "id": "hw_cannon",
+      "name": "Cannon with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_cannon.glb",
+      "dimensions": {
+        "widthX": 0.313,
+        "heightY": 0.469,
+        "depthZ": 0.728
+      },
+      "triangles": 6164,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintYellow",
+        "HW_PaintCharcoal",
+        "HW_PaintTint",
+        "HW_EnergyOrange",
+        "HW_Wood",
+        "HW_PaintOrange",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 132596
+    },
+    {
+      "id": "hw_blaster_icon",
+      "name": "hw_blaster menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_blaster_icon.glb",
+      "dimensions": {
+        "widthX": 0.217,
+        "heightY": 0.53,
+        "depthZ": 1.302
+      },
+      "triangles": 3356,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 83732
+    },
+    {
+      "id": "hw_boomstick_icon",
+      "name": "hw_boomstick menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_boomstick_icon.glb",
+      "dimensions": {
+        "widthX": 0.221,
+        "heightY": 0.406,
+        "depthZ": 1.375
+      },
+      "triangles": 3552,
+      "materials": [
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_EnergyOrange",
+        "HW_PaintTint",
+        "HW_PaintOrange",
+        "HW_PaintRed",
+        "HW_PaintYellow",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 86816
+    },
+    {
+      "id": "hw_longshot_icon",
+      "name": "hw_longshot menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_longshot_icon.glb",
+      "dimensions": {
+        "widthX": 0.237,
+        "heightY": 0.493,
+        "depthZ": 1.718
+      },
+      "triangles": 4384,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_EnergyCyan",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 106792
+    },
+    {
+      "id": "hw_zipper_icon",
+      "name": "hw_zipper menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_zipper_icon.glb",
+      "dimensions": {
+        "widthX": 0.205,
+        "heightY": 0.556,
+        "depthZ": 1.062
+      },
+      "triangles": 3800,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 90144
+    },
+    {
+      "id": "hw_sidekick_icon",
+      "name": "hw_sidekick menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_sidekick_icon.glb",
+      "dimensions": {
+        "widthX": 0.126,
+        "heightY": 0.439,
+        "depthZ": 0.592
+      },
+      "triangles": 1724,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 43508
+    },
+    {
+      "id": "hw_tagger_icon",
+      "name": "hw_tagger menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tagger_icon.glb",
+      "dimensions": {
+        "widthX": 0.217,
+        "heightY": 0.546,
+        "depthZ": 1.271
+      },
+      "triangles": 2856,
+      "materials": [
+        "HW_PaintTan",
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 71788
+    },
+    {
+      "id": "hw_stinger_icon",
+      "name": "hw_stinger menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_stinger_icon.glb",
+      "dimensions": {
+        "widthX": 0.209,
+        "heightY": 0.551,
+        "depthZ": 1.062
+      },
+      "triangles": 3476,
+      "materials": [
+        "HW_DarkMetal",
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 81400
+    },
+    {
+      "id": "hw_hauler_icon",
+      "name": "hw_hauler menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_hauler_icon.glb",
+      "dimensions": {
+        "widthX": 0.222,
+        "heightY": 0.49,
+        "depthZ": 1.432
+      },
+      "triangles": 3380,
+      "materials": [
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_PaintTint",
+        "HW_EnergyOrange",
+        "HW_PaintSteel",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 80364
+    },
+    {
+      "id": "hw_eagle_icon",
+      "name": "hw_eagle menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_eagle_icon.glb",
+      "dimensions": {
+        "widthX": 0.205,
+        "heightY": 0.517,
+        "depthZ": 1.486
+      },
+      "triangles": 3640,
+      "materials": [
+        "HW_PaintTan",
+        "HW_PaintTint",
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_EnergyCyan",
+        "HW_PaintOrange",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 92540
+    },
+    {
+      "id": "hw_whisper_icon",
+      "name": "hw_whisper menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_whisper_icon.glb",
+      "dimensions": {
+        "widthX": 0.203,
+        "heightY": 0.506,
+        "depthZ": 1.163
+      },
+      "triangles": 3036,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 72352
+    },
+    {
+      "id": "hw_thumper_icon",
+      "name": "hw_thumper menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_thumper_icon.glb",
+      "dimensions": {
+        "widthX": 0.232,
+        "heightY": 0.474,
+        "depthZ": 1.189
+      },
+      "triangles": 4224,
+      "materials": [
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 92000
+    },
+    {
+      "id": "hw_buzzsaw_icon",
+      "name": "hw_buzzsaw menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_buzzsaw_icon.glb",
+      "dimensions": {
+        "widthX": 0.311,
+        "heightY": 0.495,
+        "depthZ": 1.18
+      },
+      "triangles": 3620,
+      "materials": [
+        "HW_PaintTint",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_PaintOlive",
+        "HW_PaintYellow",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 83624
+    },
+    {
+      "id": "hw_cannon_icon",
+      "name": "hw_cannon menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_cannon_icon.glb",
+      "dimensions": {
+        "widthX": 0.144,
+        "heightY": 0.421,
+        "depthZ": 0.698
+      },
+      "triangles": 2284,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintYellow",
+        "HW_PaintCharcoal",
+        "HW_PaintTint",
+        "HW_EnergyOrange",
+        "HW_Wood",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 60472
+    },
+    {
+      "id": "hw_tool_wrench",
+      "name": "wrench tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_wrench.glb",
+      "dimensions": {
+        "widthX": 0.203,
+        "heightY": 0.832,
+        "depthZ": 0.29
+      },
+      "triangles": 2392,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 48164
+    },
+    {
+      "id": "hw_tool_wrench_icon",
+      "name": "wrench tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_wrench_icon.glb",
+      "dimensions": {
+        "widthX": 0.101,
+        "heightY": 0.832,
+        "depthZ": 0.28
+      },
+      "triangles": 452,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_Rubber",
+        "HW_PaintTint"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 11880
+    },
+    {
+      "id": "hw_tool_pickaxe",
+      "name": "pickaxe tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_pickaxe.glb",
+      "dimensions": {
+        "widthX": 0.203,
+        "heightY": 0.853,
+        "depthZ": 0.6
+      },
+      "triangles": 2388,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 48688
+    },
+    {
+      "id": "hw_tool_pickaxe_icon",
+      "name": "pickaxe tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_pickaxe_icon.glb",
+      "dimensions": {
+        "widthX": 0.093,
+        "heightY": 0.853,
+        "depthZ": 0.6
+      },
+      "triangles": 448,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 11528
+    },
+    {
+      "id": "hw_tool_hammer",
+      "name": "hammer tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_hammer.glb",
+      "dimensions": {
+        "widthX": 0.216,
+        "heightY": 0.857,
+        "depthZ": 0.385
+      },
+      "triangles": 2488,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 50824
+    },
+    {
+      "id": "hw_tool_hammer_icon",
+      "name": "hammer tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_hammer_icon.glb",
+      "dimensions": {
+        "widthX": 0.17,
+        "heightY": 0.857,
+        "depthZ": 0.385
+      },
+      "triangles": 548,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 13656
+    },
+    {
+      "id": "hw_tool_katana",
+      "name": "katana tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_katana.glb",
+      "dimensions": {
+        "widthX": 0.216,
+        "heightY": 1.072,
+        "depthZ": 0.235
+      },
+      "triangles": 2728,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintYellow",
+        "HW_PaintSteel",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 56208
+    },
+    {
+      "id": "hw_tool_katana_icon",
+      "name": "katana tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_katana_icon.glb",
+      "dimensions": {
+        "widthX": 0.17,
+        "heightY": 1.072,
+        "depthZ": 0.17
+      },
+      "triangles": 788,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintYellow",
+        "HW_PaintSteel",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 19876
+    },
+    {
+      "id": "hw_tool_axe",
+      "name": "axe tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_axe.glb",
+      "dimensions": {
+        "widthX": 0.203,
+        "heightY": 0.873,
+        "depthZ": 0.45
+      },
+      "triangles": 2392,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 49940
+    },
+    {
+      "id": "hw_tool_axe_icon",
+      "name": "axe tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_axe_icon.glb",
+      "dimensions": {
+        "widthX": 0.093,
+        "heightY": 0.873,
+        "depthZ": 0.45
+      },
+      "triangles": 452,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 12772
+    },
+    {
+      "id": "hw_tool_bat",
+      "name": "bat tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_bat.glb",
+      "dimensions": {
+        "widthX": 0.216,
+        "heightY": 0.875,
+        "depthZ": 0.235
+      },
+      "triangles": 2952,
+      "materials": [
+        "HW_Wood",
+        "HW_PaintTint",
+        "HW_Rubber",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 58516
+    },
+    {
+      "id": "hw_tool_bat_icon",
+      "name": "bat tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_bat_icon.glb",
+      "dimensions": {
+        "widthX": 0.17,
+        "heightY": 0.875,
+        "depthZ": 0.17
+      },
+      "triangles": 1012,
+      "materials": [
+        "HW_Wood",
+        "HW_PaintTint",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 22244
+    },
+    {
+      "id": "hw_tool_shovel",
+      "name": "shovel tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_shovel.glb",
+      "dimensions": {
+        "widthX": 0.203,
+        "heightY": 0.983,
+        "depthZ": 0.28
+      },
+      "triangles": 2392,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 49916
+    },
+    {
+      "id": "hw_tool_shovel_icon",
+      "name": "shovel tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_shovel_icon.glb",
+      "dimensions": {
+        "widthX": 0.093,
+        "heightY": 0.983,
+        "depthZ": 0.26
+      },
+      "triangles": 452,
+      "materials": [
+        "HW_Wood",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_DarkMetal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 12752
+    },
+    {
+      "id": "hw_tool_crowbar",
+      "name": "crowbar tool with glove",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_crowbar.glb",
+      "dimensions": {
+        "widthX": 0.203,
+        "heightY": 0.831,
+        "depthZ": 0.368
+      },
+      "triangles": 2532,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_Rubber",
+        "HW_PaintTint",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 50068
+    },
+    {
+      "id": "hw_tool_crowbar_icon",
+      "name": "crowbar tool menu picture model",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_tool_crowbar_icon.glb",
+      "dimensions": {
+        "widthX": 0.075,
+        "heightY": 0.831,
+        "depthZ": 0.256
+      },
+      "triangles": 592,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_Rubber",
+        "HW_PaintTint"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "grip (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 13796
+    },
+    {
+      "id": "hw_grenade_frag",
+      "name": "frag grenade",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_grenade_frag.glb",
+      "dimensions": {
+        "widthX": 0.304,
+        "heightY": 0.355,
+        "depthZ": 0.3
+      },
+      "triangles": 716,
+      "materials": [
+        "HW_PaintOlive",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_PaintSteel",
+        "HW_PaintYellow",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 22708
+    },
+    {
+      "id": "hw_grenade_impulse",
+      "name": "impulse grenade",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_grenade_impulse.glb",
+      "dimensions": {
+        "widthX": 0.38,
+        "heightY": 0.285,
+        "depthZ": 0.38
+      },
+      "triangles": 792,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_EyeCyan",
+        "HW_PaintSky",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 19580
+    },
+    {
+      "id": "hw_grenade_smoke",
+      "name": "smoke grenade",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_grenade_smoke.glb",
+      "dimensions": {
+        "widthX": 0.239,
+        "heightY": 0.388,
+        "depthZ": 0.23
+      },
+      "triangles": 704,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 21164
+    },
+    {
+      "id": "hw_char_knight",
+      "name": "Knight helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_knight.glb",
+      "dimensions": {
+        "widthX": 1.499,
+        "heightY": 1.67,
+        "depthZ": 1.516
+      },
+      "triangles": 25346,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_Gold",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_PaintRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 582600
+    },
+    {
+      "id": "hw_char_astro",
+      "name": "Astro helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_astro.glb",
+      "dimensions": {
+        "widthX": 1.568,
+        "heightY": 1.486,
+        "depthZ": 1.379
+      },
+      "triangles": 23624,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_Gold",
+        "HW_PaintCharcoal",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyanDeep",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool",
+        "HW_PaintOrange",
+        "HW_PaintSky",
+        "HW_PaintSteel",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 553632
+    },
+    {
+      "id": "hw_char_viking",
+      "name": "Viking helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_viking.glb",
+      "dimensions": {
+        "widthX": 1.874,
+        "heightY": 1.862,
+        "depthZ": 1.521
+      },
+      "triangles": 28600,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_Wood",
+        "HW_PaintCharcoal",
+        "HW_Gold",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_PaintOffWhite",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 669824
+    },
+    {
+      "id": "hw_char_samurai",
+      "name": "Samurai helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_samurai.glb",
+      "dimensions": {
+        "widthX": 1.394,
+        "heightY": 1.632,
+        "depthZ": 1.508
+      },
+      "triangles": 26458,
+      "materials": [
+        "HW_PaintRed",
+        "HW_PaintCharcoal",
+        "HW_Gold",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 623712
+    },
+    {
+      "id": "hw_char_diver",
+      "name": "Diver helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_diver.glb",
+      "dimensions": {
+        "widthX": 1.535,
+        "heightY": 1.517,
+        "depthZ": 1.407
+      },
+      "triangles": 25136,
+      "materials": [
+        "HW_PaintBrass",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyanDeep",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool",
+        "HW_PaintSteel",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 585092
+    },
+    {
+      "id": "hw_char_robot",
+      "name": "Robot helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_robot.glb",
+      "dimensions": {
+        "widthX": 1.575,
+        "heightY": 1.587,
+        "depthZ": 1.418
+      },
+      "triangles": 23658,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_EyeCyanDeep",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool",
+        "HW_PaintRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 541096
+    },
+    {
+      "id": "hw_char_pumpkin",
+      "name": "Pumpkin helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_pumpkin.glb",
+      "dimensions": {
+        "widthX": 1.457,
+        "heightY": 1.484,
+        "depthZ": 1.465
+      },
+      "triangles": 16832,
+      "materials": [
+        "HW_PaintOrange",
+        "HW_PaintCharcoal",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_PaintForest"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 399508
+    },
+    {
+      "id": "hw_char_shark",
+      "name": "Shark helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_shark.glb",
+      "dimensions": {
+        "widthX": 1.656,
+        "heightY": 1.712,
+        "depthZ": 1.524
+      },
+      "triangles": 29384,
+      "materials": [
+        "HW_TitanGrey",
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 685464
+    },
+    {
+      "id": "hw_char_dragon",
+      "name": "Dragon helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_dragon.glb",
+      "dimensions": {
+        "widthX": 1.718,
+        "heightY": 1.568,
+        "depthZ": 1.652
+      },
+      "triangles": 33094,
+      "materials": [
+        "HW_PaintForest",
+        "HW_PaintCharcoal",
+        "HW_Gold",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 759036
+    },
+    {
+      "id": "hw_char_alien",
+      "name": "Alien helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_alien.glb",
+      "dimensions": {
+        "widthX": 1.4,
+        "heightY": 1.581,
+        "depthZ": 1.355
+      },
+      "triangles": 20960,
+      "materials": [
+        "HW_PaintLime",
+        "HW_PaintForest",
+        "HW_PaintCharcoal",
+        "HW_EyePurpleDeep",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyePurple",
+        "HW_EyeCoreCool"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 479732
+    },
+    {
+      "id": "hw_char_wizard",
+      "name": "Wizard helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_wizard.glb",
+      "dimensions": {
+        "widthX": 1.768,
+        "heightY": 1.959,
+        "depthZ": 1.81
+      },
+      "triangles": 27536,
+      "materials": [
+        "HW_PaintPurple",
+        "HW_Gold",
+        "HW_PaintCharcoal",
+        "HW_PaintBlue",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyanDeep",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 639960
+    },
+    {
+      "id": "hw_char_gladiator",
+      "name": "Gladiator helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_gladiator.glb",
+      "dimensions": {
+        "widthX": 1.425,
+        "heightY": 1.622,
+        "depthZ": 1.645
+      },
+      "triangles": 27328,
+      "materials": [
+        "HW_PaintBrass",
+        "HW_Gold",
+        "HW_PaintCharcoal",
+        "HW_PaintRed",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 630588
+    },
+    {
+      "id": "hw_char_cat",
+      "name": "Cat helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_cat.glb",
+      "dimensions": {
+        "widthX": 1.356,
+        "heightY": 1.559,
+        "depthZ": 1.414
+      },
+      "triangles": 25968,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_PaintSteel",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_PaintPink",
+        "HW_PaintOffWhite",
+        "HW_PaintRed",
+        "HW_Gold"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 599160
+    },
+    {
+      "id": "hw_char_frog",
+      "name": "Frog helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_frog.glb",
+      "dimensions": {
+        "widthX": 1.478,
+        "heightY": 1.376,
+        "depthZ": 1.383
+      },
+      "triangles": 20304,
+      "materials": [
+        "HW_PaintLime",
+        "HW_PaintForest",
+        "HW_PaintCharcoal",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyanDeep",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool",
+        "HW_PaintOffWhite",
+        "HW_PaintPink"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 466928
+    },
+    {
+      "id": "hw_char_bunny",
+      "name": "Bunny helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_bunny.glb",
+      "dimensions": {
+        "widthX": 1.507,
+        "heightY": 1.943,
+        "depthZ": 1.535
+      },
+      "triangles": 23968,
+      "materials": [
+        "HW_PaintPink",
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_PaintRed",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyanDeep",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 551844
+    },
+    {
+      "id": "hw_char_cowboy",
+      "name": "Cowboy helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_cowboy.glb",
+      "dimensions": {
+        "widthX": 1.772,
+        "heightY": 1.471,
+        "depthZ": 1.714
+      },
+      "triangles": 22432,
+      "materials": [
+        "HW_PaintTan",
+        "HW_Wood",
+        "HW_PaintCharcoal",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_Gold",
+        "HW_PaintRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 534308
+    },
+    {
+      "id": "hw_char_king",
+      "name": "King helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_king.glb",
+      "dimensions": {
+        "widthX": 1.498,
+        "heightY": 1.578,
+        "depthZ": 1.471
+      },
+      "triangles": 32472,
+      "materials": [
+        "HW_PaintPurple",
+        "HW_Gold",
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_ItemRed",
+        "HW_PaintSky",
+        "HW_PaintRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 758792
+    },
+    {
+      "id": "hw_char_unicorn",
+      "name": "Unicorn helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_unicorn.glb",
+      "dimensions": {
+        "widthX": 1.601,
+        "heightY": 1.748,
+        "depthZ": 1.521
+      },
+      "triangles": 30512,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintPink",
+        "HW_PaintCharcoal",
+        "HW_Gold",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyePurpleDeep",
+        "HW_EyePurple",
+        "HW_EyeCoreCool",
+        "HW_EyeCore",
+        "HW_PaintPurple",
+        "HW_PaintSky",
+        "HW_PaintLime",
+        "HW_PaintYellow"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 710220
+    },
+    {
+      "id": "hw_char_reaper",
+      "name": "Reaper helmet",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_reaper.glb",
+      "dimensions": {
+        "widthX": 1.313,
+        "heightY": 1.644,
+        "depthZ": 1.412
+      },
+      "triangles": 24544,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_EyePurpleDeep",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyePurple",
+        "HW_EyeCoreCool"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 561920
+    },
+    {
+      "id": "hw_char_striker",
+      "name": "Striker helmet character",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_striker.glb",
+      "dimensions": {
+        "widthX": 1.618,
+        "heightY": 1.317,
+        "depthZ": 1.424
+      },
+      "triangles": 37979,
+      "materials": [
+        "HW_PaintYellow",
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_PaintOrange",
+        "HW_PaintSteel",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_VisorShine"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 963876
+    },
+    {
+      "id": "hw_char_titan",
+      "name": "Titan helmet character",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_titan.glb",
+      "dimensions": {
+        "widthX": 1.579,
+        "heightY": 1.285,
+        "depthZ": 1.44
+      },
+      "triangles": 26624,
+      "materials": [
+        "HW_TitanGrey",
+        "HW_PaintCharcoal",
+        "HW_PaintSteel",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyanDeep",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 612920
+    },
+    {
+      "id": "hw_char_phantom",
+      "name": "Phantom helmet character",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_phantom.glb",
+      "dimensions": {
+        "widthX": 1.267,
+        "heightY": 1.461,
+        "depthZ": 1.397
+      },
+      "triangles": 14608,
+      "materials": [
+        "HW_PaintPurple",
+        "HW_EyePurpleDeep",
+        "HW_FacePanel",
+        "HW_EyePurple",
+        "HW_EyeCoreCool",
+        "HW_PaintCharcoal",
+        "HW_Gold"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 340240
+    },
+    {
+      "id": "hw_char_volt",
+      "name": "Volt helmet character",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_volt.glb",
+      "dimensions": {
+        "widthX": 1.506,
+        "heightY": 1.448,
+        "depthZ": 1.441
+      },
+      "triangles": 24034,
+      "materials": [
+        "HW_PaintBlue",
+        "HW_PaintSky",
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeCyanDeep",
+        "HW_EyeCyan",
+        "HW_EyeCoreCool"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 558188
+    },
+    {
+      "id": "hw_char_jet",
+      "name": "Jet helmet character",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_jet.glb",
+      "dimensions": {
+        "widthX": 1.506,
+        "heightY": 1.284,
+        "depthZ": 1.687
+      },
+      "triangles": 26050,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal",
+        "HW_PaintRed",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 607104
+    },
+    {
+      "id": "hw_char_overlord",
+      "name": "Overlord helmet character",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_char_overlord.glb",
+      "dimensions": {
+        "widthX": 1.502,
+        "heightY": 1.409,
+        "depthZ": 1.408
+      },
+      "triangles": 26826,
+      "materials": [
+        "HW_Gold",
+        "HW_PaintCharcoal",
+        "HW_ItemRed",
+        "HW_VisorShine",
+        "HW_FacePanel",
+        "HW_EyeAmberDeep",
+        "HW_EyeAmber",
+        "HW_EyeCore",
+        "HW_PaintYellow"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "helmet centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 621236
+    },
+    {
+      "id": "hw_boomstick",
+      "name": "Boomstick with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_boomstick.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.406,
+        "depthZ": 1.375
+      },
+      "triangles": 7432,
+      "materials": [
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_EnergyOrange",
+        "HW_PaintTint",
+        "HW_PaintOrange",
+        "HW_PaintRed",
+        "HW_PaintYellow",
+        "HW_PaintSteel",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 158712
+    },
+    {
+      "id": "hw_longshot",
+      "name": "Longshot with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_longshot.glb",
+      "dimensions": {
+        "widthX": 0.296,
+        "heightY": 0.53,
+        "depthZ": 1.718
+      },
+      "triangles": 8264,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_EnergyCyan",
+        "HW_PaintOrange",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 178696
+    },
+    {
+      "id": "hw_blaster",
+      "name": "Ripper with gloves",
+      "category": "helmet",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/characters.py",
+      "productionFile": "assets/characters/helmets/hw_blaster.glb",
+      "dimensions": {
+        "widthX": 0.283,
+        "heightY": 0.53,
+        "depthZ": 1.302
+      },
+      "triangles": 7236,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintTint",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_EnergyOrange",
+        "HW_PaintOrange",
+        "HW_PaintSteel",
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "receiver centre (origin)"
+      ],
+      "status": "Optimized",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 155628
+    },
+    {
+      "id": "hw_container_closed",
+      "name": "Shipping container",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_container_closed.glb",
+      "dimensions": {
+        "widthX": 10.06,
+        "heightY": 3.19,
+        "depthZ": 3.65
+      },
+      "triangles": 4548,
+      "materials": [
+        "HW_PaintTintDark",
+        "HW_PaintTint",
+        "HW_PaintCharcoal",
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 262896
+    },
+    {
+      "id": "hw_crate_wood",
+      "name": "Wooden crate",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_crate_wood.glb",
+      "dimensions": {
+        "widthX": 2.69,
+        "heightY": 2.4,
+        "depthZ": 2.69
+      },
+      "triangles": 3416,
+      "materials": [
+        "HW_CrateGap",
+        "HW_CrateYellow",
+        "HW_CrateYellowDeep",
+        "HW_CrateTrim",
+        "HW_DarkMetal",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 194360
+    },
+    {
+      "id": "hw_crate_metal",
+      "name": "Metal crate",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_crate_metal.glb",
+      "dimensions": {
+        "widthX": 2.69,
+        "heightY": 2.4,
+        "depthZ": 2.69
+      },
+      "triangles": 3416,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_WallLight",
+        "HW_Wall",
+        "HW_PaintSteel",
+        "HW_DarkMetal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 193604
+    },
+    {
+      "id": "hw_barrier_concrete",
+      "name": "Concrete barrier",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_barrier_concrete.glb",
+      "dimensions": {
+        "widthX": 5.96,
+        "heightY": 1.5,
+        "depthZ": 1.2
+      },
+      "triangles": 172,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_Concrete"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 10660
+    },
+    {
+      "id": "hw_barrel_hazard",
+      "name": "Hazard barrel",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_barrel_hazard.glb",
+      "dimensions": {
+        "widthX": 1.5,
+        "heightY": 1.79,
+        "depthZ": 1.5
+      },
+      "triangles": 648,
+      "materials": [
+        "HW_PaintOrange",
+        "HW_PaintOffWhite",
+        "HW_DarkMetal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 23052
+    },
+    {
+      "id": "hw_drum",
+      "name": "Drum",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_drum.glb",
+      "dimensions": {
+        "widthX": 1.2,
+        "heightY": 1.595,
+        "depthZ": 1.2
+      },
+      "triangles": 708,
+      "materials": [
+        "HW_PaintTint",
+        "HW_DarkMetal",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 25024
+    },
+    {
+      "id": "hw_ibc_tote",
+      "name": "IBC tote",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_ibc_tote.glb",
+      "dimensions": {
+        "widthX": 2.2,
+        "heightY": 2.29,
+        "depthZ": 2.2
+      },
+      "triangles": 624,
+      "materials": [
+        "HW_DarkMetal",
+        "HW_PaintOffWhite",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 34692
+    },
+    {
+      "id": "hw_ramp_metal",
+      "name": "Metal ramp",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_ramp_metal.glb",
+      "dimensions": {
+        "widthX": 8,
+        "heightY": 4,
+        "depthZ": 6.19
+      },
+      "triangles": 1200,
+      "materials": [
+        "HW_WallLight",
+        "HW_PaintSteel",
+        "HW_PaintOrange",
+        "HW_RoofDark"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 73076
+    },
+    {
+      "id": "hw_stairs",
+      "name": "Stairs with handrails",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_stairs.glb",
+      "dimensions": {
+        "widthX": 9.02,
+        "heightY": 5.101,
+        "depthZ": 3.83
+      },
+      "triangles": 2388,
+      "materials": [
+        "HW_Wall",
+        "HW_WallLight",
+        "HW_PaintSteel",
+        "HW_PaintYellow",
+        "HW_RoofDark",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 140180
+    },
+    {
+      "id": "hw_catwalk",
+      "name": "Walkway section",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_catwalk.glb",
+      "dimensions": {
+        "widthX": 8,
+        "heightY": 3.605,
+        "depthZ": 3.71
+      },
+      "triangles": 1420,
+      "materials": [
+        "HW_Wall",
+        "HW_WallLight",
+        "HW_RoofDark",
+        "HW_PaintOrange",
+        "HW_LampWarm",
+        "HW_PaintSteel",
+        "HW_PaintYellow",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 83508
+    },
+    {
+      "id": "hw_railing",
+      "name": "Railing",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_railing.glb",
+      "dimensions": {
+        "widthX": 4,
+        "heightY": 1.095,
+        "depthZ": 0.24
+      },
+      "triangles": 440,
+      "materials": [
+        "HW_PaintYellow"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 26744
+    },
+    {
+      "id": "hw_wall_industrial",
+      "name": "Perimeter wall section",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_wall_industrial.glb",
+      "dimensions": {
+        "widthX": 8,
+        "heightY": 5.805,
+        "depthZ": 1.04
+      },
+      "triangles": 648,
+      "materials": [
+        "HW_Wall",
+        "HW_WallLight",
+        "HW_RoofDark",
+        "HW_PaintOrange",
+        "HW_CrateYellow",
+        "HW_DarkMetal",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 40668
+    },
+    {
+      "id": "hw_fuel_tank",
+      "name": "Fuel tank",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_fuel_tank.glb",
+      "dimensions": {
+        "widthX": 12.65,
+        "heightY": 4.2,
+        "depthZ": 4.8
+      },
+      "triangles": 3100,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_RoofDark",
+        "HW_WallLight",
+        "HW_PaintYellow",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 138180
+    },
+    {
+      "id": "hw_floodlight",
+      "name": "Floodlight mast",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_floodlight.glb",
+      "dimensions": {
+        "widthX": 2.7,
+        "heightY": 10.95,
+        "depthZ": 1.235
+      },
+      "triangles": 1192,
+      "materials": [
+        "HW_Wall",
+        "HW_RoofDark",
+        "HW_PaintCharcoal",
+        "HW_LampWarm",
+        "HW_PaintSteel",
+        "HW_PaintYellow"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 63280
+    },
+    {
+      "id": "hw_forklift",
+      "name": "Forklift (stand-in for the Meshy model)",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_forklift.glb",
+      "dimensions": {
+        "widthX": 4.575,
+        "heightY": 3.09,
+        "depthZ": 2.451
+      },
+      "triangles": 2428,
+      "materials": [
+        "HW_PaintYellow",
+        "HW_Rubber",
+        "HW_PaintOffWhite",
+        "HW_RoofDark",
+        "HW_PaintSteel",
+        "HW_LampWarm",
+        "HW_ItemRed",
+        "HW_DarkMetal",
+        "HW_EnergyOrange",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Placeholder",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 118472
+    },
+    {
+      "id": "hw_tire_stack",
+      "name": "Tire stack",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_tire_stack.glb",
+      "dimensions": {
+        "widthX": 2.19,
+        "heightY": 1.35,
+        "depthZ": 2.138
+      },
+      "triangles": 756,
+      "materials": [
+        "HW_Rubber"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 19884
+    },
+    {
+      "id": "hw_pallet_stack",
+      "name": "Pallet of bricks",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_pallet_stack.glb",
+      "dimensions": {
+        "widthX": 2.4,
+        "heightY": 1.9,
+        "depthZ": 2.4
+      },
+      "triangles": 2184,
+      "materials": [
+        "HW_WoodDark",
+        "HW_Wood",
+        "HW_Sandstone",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 130652
+    },
+    {
+      "id": "hw_jump_pad",
+      "name": "Jump pad",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_jump_pad.glb",
+      "dimensions": {
+        "widthX": 4,
+        "heightY": 0.18,
+        "depthZ": 4
+      },
+      "triangles": 528,
+      "materials": [
+        "HW_WallLight",
+        "HW_PaintSteel",
+        "HW_EnergyCyan",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 27484
+    },
+    {
+      "id": "hw_emblem",
+      "name": "Helmet emblem",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_emblem.glb",
+      "dimensions": {
+        "widthX": 1.78,
+        "heightY": 1.3,
+        "depthZ": 0.045
+      },
+      "triangles": 72,
+      "materials": [
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 4832
+    },
+    {
+      "id": "hw_banner",
+      "name": "Banner",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_banner.glb",
+      "dimensions": {
+        "widthX": 3.2,
+        "heightY": 3.68,
+        "depthZ": 0.135
+      },
+      "triangles": 128,
+      "materials": [
+        "HW_RoofDark",
+        "HW_PaintOrange",
+        "HW_PaintOffWhite",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 9500
+    },
+    {
+      "id": "hw_item_health",
+      "name": "Health pack",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_health.glb",
+      "dimensions": {
+        "widthX": 1.12,
+        "heightY": 1.06,
+        "depthZ": 0.57
+      },
+      "triangles": 648,
+      "materials": [
+        "HW_ItemGreen",
+        "HW_PaintOlive",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 29732
+    },
+    {
+      "id": "hw_item_shield",
+      "name": "Shield pickup",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_shield.glb",
+      "dimensions": {
+        "widthX": 1.1,
+        "heightY": 1.14,
+        "depthZ": 0.35
+      },
+      "triangles": 420,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_ItemBlue",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 17100
+    },
+    {
+      "id": "hw_item_speed",
+      "name": "Speed pickup",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_speed.glb",
+      "dimensions": {
+        "widthX": 0.851,
+        "heightY": 1.299,
+        "depthZ": 0.35
+      },
+      "triangles": 60,
+      "materials": [
+        "HW_PaintOrange",
+        "HW_ItemYellow",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 5444
+    },
+    {
+      "id": "hw_item_jump",
+      "name": "Jump pickup",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_jump.glb",
+      "dimensions": {
+        "widthX": 1.12,
+        "heightY": 1.169,
+        "depthZ": 0.3
+      },
+      "triangles": 96,
+      "materials": [
+        "HW_ItemPurple",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 6860
+    },
+    {
+      "id": "hw_item_damage",
+      "name": "Damage pickup",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_damage.glb",
+      "dimensions": {
+        "widthX": 1.32,
+        "heightY": 1.32,
+        "depthZ": 0.2
+      },
+      "triangles": 860,
+      "materials": [
+        "HW_ItemRed",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 32880
+    },
+    {
+      "id": "hw_item_refresh",
+      "name": "Ability refresh pickup",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_refresh.glb",
+      "dimensions": {
+        "widthX": 1.09,
+        "heightY": 1.224,
+        "depthZ": 0.24
+      },
+      "triangles": 1532,
+      "materials": [
+        "HW_EnergyCyan",
+        "HW_PaintOffWhite",
+        "HW_PaintSteel",
+        "HW_PaintCharcoal",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 68368
+    },
+    {
+      "id": "hw_item_golden",
+      "name": "Golden helmet pickup",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_golden.glb",
+      "dimensions": {
+        "widthX": 1.12,
+        "heightY": 0.712,
+        "depthZ": 1.109
+      },
+      "triangles": 614,
+      "materials": [
+        "HW_ItemGold",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 18964
+    },
+    {
+      "id": "hw_item_ammo",
+      "name": "Ammo pack",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_ammo.glb",
+      "dimensions": {
+        "widthX": 1.18,
+        "heightY": 1.1,
+        "depthZ": 0.73
+      },
+      "triangles": 1424,
+      "materials": [
+        "HW_PaintOlive",
+        "HW_PaintCharcoal",
+        "HW_PaintOrange",
+        "HW_ItemGold",
+        "HW_PaintSteel",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 52788
+    },
+    {
+      "id": "hw_item_armor",
+      "name": "Armor pickup",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_armor.glb",
+      "dimensions": {
+        "widthX": 1.24,
+        "heightY": 1.075,
+        "depthZ": 0.554
+      },
+      "triangles": 524,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_PaintSteel",
+        "HW_PaintOlive",
+        "HW_ItemBlue",
+        "HW_PaintOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 33184
+    },
+    {
+      "id": "hw_station_healing",
+      "name": "Healing station",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_station_healing.glb",
+      "dimensions": {
+        "widthX": 2.4,
+        "heightY": 0.355,
+        "depthZ": 2.4
+      },
+      "triangles": 368,
+      "materials": [
+        "HW_WallLight",
+        "HW_PaintSteel",
+        "HW_EnergyCyan",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 23648
+    },
+    {
+      "id": "hw_station_ammo",
+      "name": "Ammo station",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_station_ammo.glb",
+      "dimensions": {
+        "widthX": 2.4,
+        "heightY": 0.355,
+        "depthZ": 2.4
+      },
+      "triangles": 392,
+      "materials": [
+        "HW_WallLight",
+        "HW_PaintSteel",
+        "HW_ItemYellow",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 24480
+    },
+    {
+      "id": "hw_station_weapon",
+      "name": "Weapon station",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_station_weapon.glb",
+      "dimensions": {
+        "widthX": 2.4,
+        "heightY": 0.355,
+        "depthZ": 2.4
+      },
+      "triangles": 392,
+      "materials": [
+        "HW_WallLight",
+        "HW_PaintSteel",
+        "HW_ItemPurple",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 24472
+    },
+    {
+      "id": "hw_barrel_explosive",
+      "name": "Explosive barrel",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_barrel_explosive.glb",
+      "dimensions": {
+        "widthX": 1.2,
+        "heightY": 1.69,
+        "depthZ": 1.2
+      },
+      "triangles": 824,
+      "materials": [
+        "HW_PaintRed",
+        "HW_PaintOffWhite",
+        "HW_ItemRed",
+        "HW_DarkMetal",
+        "HW_PaintYellow"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 30556
+    },
+    {
+      "id": "hw_bounce_pad",
+      "name": "Bounce pad",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_bounce_pad.glb",
+      "dimensions": {
+        "widthX": 2,
+        "heightY": 0.69,
+        "depthZ": 2
+      },
+      "triangles": 844,
+      "materials": [
+        "HW_WallLight",
+        "HW_PaintSteel",
+        "HW_PaintOrange",
+        "HW_EnergyOrange"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 47096
+    },
+    {
+      "id": "hw_zip_post",
+      "name": "Zipline post",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_zip_post.glb",
+      "dimensions": {
+        "widthX": 0.7,
+        "heightY": 3.2,
+        "depthZ": 0.7
+      },
+      "triangles": 308,
+      "materials": [
+        "HW_PaintYellow",
+        "HW_PaintSteel",
+        "HW_EnergyOrange",
+        "HW_PaintCharcoal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 21144
+    },
+    {
+      "id": "hw_item_base",
+      "name": "Pickup pedestal",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_item_base.glb",
+      "dimensions": {
+        "widthX": 1.84,
+        "heightY": 0.18,
+        "depthZ": 1.84
+      },
+      "triangles": 1196,
+      "materials": [
+        "HW_PaintCharcoal",
+        "HW_PaintTint",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 43904
+    },
+    {
+      "id": "hw_wall_pipes",
+      "name": "Wall pipe run",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_wall_pipes.glb",
+      "dimensions": {
+        "widthX": 5.96,
+        "heightY": 0.7,
+        "depthZ": 0.338
+      },
+      "triangles": 1168,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_DarkMetal",
+        "HW_PaintOrange",
+        "HW_RoofDark",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 45300
+    },
+    {
+      "id": "hw_wall_vent",
+      "name": "Wall vent",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_wall_vent.glb",
+      "dimensions": {
+        "widthX": 2.2,
+        "heightY": 1.6,
+        "depthZ": 0.25
+      },
+      "triangles": 320,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_PaintCharcoal",
+        "HW_WallLight"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 21296
+    },
+    {
+      "id": "hw_warning_sign",
+      "name": "Warning sign",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_warning_sign.glb",
+      "dimensions": {
+        "widthX": 1.4,
+        "heightY": 1.3,
+        "depthZ": 0.13
+      },
+      "triangles": 76,
+      "materials": [
+        "HW_PaintYellow",
+        "HW_PaintCharcoal",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 7036
+    },
+    {
+      "id": "hw_cable_spool",
+      "name": "Cable spool",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_cable_spool.glb",
+      "dimensions": {
+        "widthX": 1.98,
+        "heightY": 1.8,
+        "depthZ": 1.65
+      },
+      "triangles": 1348,
+      "materials": [
+        "HW_Wood",
+        "HW_DarkMetal",
+        "HW_WallLight",
+        "HW_PaintCharcoal",
+        "HW_PaintOrange",
+        "HW_WoodDark"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 54624
+    },
+    {
+      "id": "hw_workbench",
+      "name": "Workbench",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_workbench.glb",
+      "dimensions": {
+        "widthX": 3,
+        "heightY": 1.335,
+        "depthZ": 1.2
+      },
+      "triangles": 636,
+      "materials": [
+        "HW_Wood",
+        "HW_DarkMetal",
+        "HW_PaintSteel",
+        "HW_PaintRed",
+        "HW_PaintOffWhite",
+        "HW_PaintTeal",
+        "HW_PaintCharcoal",
+        "HW_Sandstone"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 42112
+    },
+    {
+      "id": "hw_container_open",
+      "name": "Walk-through shipping container",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_container_open.glb",
+      "dimensions": {
+        "widthX": 10.03,
+        "heightY": 3.19,
+        "depthZ": 3.85
+      },
+      "triangles": 2200,
+      "materials": [
+        "HW_PaintTintDark",
+        "HW_PaintTint",
+        "HW_PaintSteel",
+        "HW_PaintOffWhite",
+        "HW_PaintYellow",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_LampWarm"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 124952
+    },
+    {
+      "id": "hw_shelf",
+      "name": "Warehouse shelving",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_shelf.glb",
+      "dimensions": {
+        "widthX": 3.96,
+        "heightY": 3,
+        "depthZ": 1.4
+      },
+      "triangles": 924,
+      "materials": [
+        "HW_PaintOrange",
+        "HW_DarkMetal",
+        "HW_CrateYellow",
+        "HW_CrateTrim",
+        "HW_Sandstone",
+        "HW_PaintTeal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 57380
+    },
+    {
+      "id": "hw_cone",
+      "name": "Traffic cone",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_cone.glb",
+      "dimensions": {
+        "widthX": 0.8,
+        "heightY": 1.09,
+        "depthZ": 0.8
+      },
+      "triangles": 180,
+      "materials": [
+        "HW_RoofDark",
+        "HW_PaintOrange",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 9532
+    },
+    {
+      "id": "hw_sign_a",
+      "name": "Sign A",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_sign_a.glb",
+      "dimensions": {
+        "widthX": 3,
+        "heightY": 3,
+        "depthZ": 0.145
+      },
+      "triangles": 176,
+      "materials": [
+        "HW_PaintRed",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 12132
+    },
+    {
+      "id": "hw_sign_b",
+      "name": "Sign B",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_sign_b.glb",
+      "dimensions": {
+        "widthX": 3,
+        "heightY": 3,
+        "depthZ": 0.145
+      },
+      "triangles": 396,
+      "materials": [
+        "HW_PaintRed",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 24976
+    },
+    {
+      "id": "hw_helipad",
+      "name": "Roof helipad",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_helipad.glb",
+      "dimensions": {
+        "widthX": 5.6,
+        "heightY": 0.115,
+        "depthZ": 5.6
+      },
+      "triangles": 348,
+      "materials": [
+        "HW_PaintYellow",
+        "HW_RoofDark",
+        "HW_PaintOffWhite"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 16240
+    },
+    {
+      "id": "hw_wall_lamp",
+      "name": "Wall lamp",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_wall_lamp.glb",
+      "dimensions": {
+        "widthX": 1.2,
+        "heightY": 0.5,
+        "depthZ": 0.46
+      },
+      "triangles": 132,
+      "materials": [
+        "HW_RoofDark",
+        "HW_LampWarm"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 9620
+    },
+    {
+      "id": "hw_gate",
+      "name": "Chain-link gate",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_gate.glb",
+      "dimensions": {
+        "widthX": 8,
+        "heightY": 3,
+        "depthZ": 0.15
+      },
+      "triangles": 748,
+      "materials": [
+        "HW_PaintSteel",
+        "HW_WallLight"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 43208
+    },
+    {
+      "id": "hw_pipe_elbow",
+      "name": "Pipe elbow",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_pipe_elbow.glb",
+      "dimensions": {
+        "widthX": 3.657,
+        "heightY": 2.507,
+        "depthZ": 1.04
+      },
+      "triangles": 848,
+      "materials": [
+        "HW_WallLight",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 28524
+    },
+    {
+      "id": "hw_crane_platform",
+      "name": "Crane platform",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_crane_platform.glb",
+      "dimensions": {
+        "widthX": 20.1,
+        "heightY": 4,
+        "depthZ": 19.1
+      },
+      "triangles": 7688,
+      "materials": [
+        "HW_RoofDark",
+        "HW_Wall",
+        "HW_WallLight",
+        "HW_PaintOrange",
+        "HW_LampWarm",
+        "HW_PaintYellow",
+        "HW_PaintCharcoal",
+        "HW_PaintSteel"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 415712
+    },
+    {
+      "id": "hw_crane",
+      "name": "Tower crane (stand-in for the Meshy model)",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_crane.glb",
+      "dimensions": {
+        "widthX": 27.53,
+        "heightY": 19.53,
+        "depthZ": 4.43
+      },
+      "triangles": 5280,
+      "materials": [
+        "HW_RoofDark",
+        "HW_Wall",
+        "HW_PaintYellow",
+        "HW_PaintOrange",
+        "HW_Visor",
+        "HW_PaintSteel",
+        "HW_CrateYellow",
+        "HW_CrateTrim",
+        "HW_DarkMetal",
+        "HW_PaintCharcoal",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Placeholder",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 300924
+    },
+    {
+      "id": "hw_warehouse_north",
+      "name": "North warehouse",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_warehouse_north.glb",
+      "dimensions": {
+        "widthX": 19.23,
+        "heightY": 9.17,
+        "depthZ": 11.795
+      },
+      "triangles": 9836,
+      "materials": [
+        "HW_WallLight",
+        "HW_RoofDark",
+        "HW_Wall",
+        "HW_PaintOrange",
+        "HW_LampWarm",
+        "HW_PaintSteel",
+        "HW_PaintYellow",
+        "HW_PaintCharcoal",
+        "HW_DarkMetal",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 545160
+    },
+    {
+      "id": "hw_warehouse_east",
+      "name": "East warehouse",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/scrapyard_assets.py",
+      "productionFile": "assets/environments/scrapyard/hw_warehouse_east.glb",
+      "dimensions": {
+        "widthX": 14.795,
+        "heightY": 9.17,
+        "depthZ": 22.83
+      },
+      "triangles": 11024,
+      "materials": [
+        "HW_WallLight",
+        "HW_RoofDark",
+        "HW_Wall",
+        "HW_PaintOrange",
+        "HW_PaintYellow",
+        "HW_LampWarm",
+        "HW_PaintSteel",
+        "HW_PaintCharcoal",
+        "HW_Visor",
+        "HW_DarkMetal",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 614792
+    },
+    {
+      "id": "hw_dune_rock",
+      "name": "Sandstone rock block",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_rock.glb",
+      "dimensions": {
+        "widthX": 3.99,
+        "heightY": 3.4,
+        "depthZ": 3.99
+      },
+      "triangles": 2124,
+      "materials": [
+        "HW_RockDeep",
+        "HW_RockRed",
+        "HW_Sandstone"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 126600
+    },
+    {
+      "id": "hw_dune_temple",
+      "name": "Temple block",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_temple.glb",
+      "dimensions": {
+        "widthX": 4,
+        "heightY": 3.4,
+        "depthZ": 4
+      },
+      "triangles": 4984,
+      "materials": [
+        "HW_SandstoneDark",
+        "HW_SandstoneLight",
+        "HW_Sandstone",
+        "HW_TileTeal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 285600
+    },
+    {
+      "id": "hw_dune_deck",
+      "name": "Stone roof section",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_deck.glb",
+      "dimensions": {
+        "widthX": 4,
+        "heightY": 1,
+        "depthZ": 4
+      },
+      "triangles": 660,
+      "materials": [
+        "HW_WoodDark",
+        "HW_SandstoneDark",
+        "HW_Sandstone",
+        "HW_SandstoneLight"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 41860
+    },
+    {
+      "id": "hw_dune_adobe",
+      "name": "Adobe wall section",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_adobe.glb",
+      "dimensions": {
+        "widthX": 4,
+        "heightY": 3.6,
+        "depthZ": 0.6
+      },
+      "triangles": 1988,
+      "materials": [
+        "HW_Adobe",
+        "HW_SandstoneDark",
+        "HW_SandstoneLight",
+        "HW_WoodDark",
+        "HW_Sandstone"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 115060
+    },
+    {
+      "id": "hw_dune_roof",
+      "name": "Plank roof section",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_roof.glb",
+      "dimensions": {
+        "widthX": 4,
+        "heightY": 0.4,
+        "depthZ": 4
+      },
+      "triangles": 628,
+      "materials": [
+        "HW_WoodDark",
+        "HW_Wood",
+        "HW_SandstoneLight"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 39108
+    },
+    {
+      "id": "hw_dune_stairs",
+      "name": "Stone stairs",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_stairs.glb",
+      "dimensions": {
+        "widthX": 9.02,
+        "heightY": 4.918,
+        "depthZ": 3.6
+      },
+      "triangles": 1192,
+      "materials": [
+        "HW_SandstoneDark",
+        "HW_SandstoneLight",
+        "HW_Sandstone"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 71420
+    },
+    {
+      "id": "hw_dune_ramp",
+      "name": "Stone ramp",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_ramp.glb",
+      "dimensions": {
+        "widthX": 8,
+        "heightY": 4.035,
+        "depthZ": 6.011
+      },
+      "triangles": 736,
+      "materials": [
+        "HW_Sandstone",
+        "HW_Sand",
+        "HW_SandstoneLight",
+        "HW_SandstoneDark",
+        "HW_RockRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 45464
+    },
+    {
+      "id": "hw_dune_rail",
+      "name": "Rope fence",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_rail.glb",
+      "dimensions": {
+        "widthX": 4.04,
+        "heightY": 1.1,
+        "depthZ": 0.24
+      },
+      "triangles": 312,
+      "materials": [
+        "HW_WoodDark",
+        "HW_Wood",
+        "HW_Rope"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 19708
+    },
+    {
+      "id": "hw_dune_post",
+      "name": "Stone pillar",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_post.glb",
+      "dimensions": {
+        "widthX": 1.2,
+        "heightY": 3.6,
+        "depthZ": 1.2
+      },
+      "triangles": 364,
+      "materials": [
+        "HW_SandstoneDark",
+        "HW_Sandstone",
+        "HW_SandstoneLight"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 14068
+    },
+    {
+      "id": "hw_dune_wall",
+      "name": "Desert boundary wall",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_wall.glb",
+      "dimensions": {
+        "widthX": 8.39,
+        "heightY": 5,
+        "depthZ": 1
+      },
+      "triangles": 2564,
+      "materials": [
+        "HW_Sandstone",
+        "HW_SandstoneDark",
+        "HW_TileTeal",
+        "HW_RockRed",
+        "HW_SandstoneLight"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 153680
+    },
+    {
+      "id": "hw_dune_boulder",
+      "name": "Boulder cover",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_boulder.glb",
+      "dimensions": {
+        "widthX": 3.084,
+        "heightY": 1.49,
+        "depthZ": 2.349
+      },
+      "triangles": 308,
+      "materials": [
+        "HW_RockDeep",
+        "HW_RockRed",
+        "HW_Sandstone"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 20624
+    },
+    {
+      "id": "hw_dune_cactus",
+      "name": "Cactus",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_cactus.glb",
+      "dimensions": {
+        "widthX": 1.171,
+        "heightY": 2.6,
+        "depthZ": 1.12
+      },
+      "triangles": 512,
+      "materials": [
+        "HW_Sand",
+        "HW_Cactus",
+        "HW_ItemRed"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 22024
+    },
+    {
+      "id": "hw_dune_jars",
+      "name": "Clay jars",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_jars.glb",
+      "dimensions": {
+        "widthX": 1.564,
+        "heightY": 1.4,
+        "depthZ": 1.402
+      },
+      "triangles": 948,
+      "materials": [
+        "HW_Clay",
+        "HW_SandstoneDark",
+        "HW_TileTeal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 32536
+    },
+    {
+      "id": "hw_dune_obelisk",
+      "name": "Obelisk",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_obelisk.glb",
+      "dimensions": {
+        "widthX": 1.6,
+        "heightY": 9,
+        "depthZ": 1.6
+      },
+      "triangles": 986,
+      "materials": [
+        "HW_SandstoneDark",
+        "HW_SandstoneLight",
+        "HW_Sandstone",
+        "HW_Gold",
+        "HW_TileTeal"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 61872
+    },
+    {
+      "id": "hw_dune_palm",
+      "name": "Palm tree",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_palm.glb",
+      "dimensions": {
+        "widthX": 6.512,
+        "heightY": 9.68,
+        "depthZ": 6.441
+      },
+      "triangles": 1564,
+      "materials": [
+        "HW_WoodDark",
+        "HW_PalmTrunk",
+        "HW_PalmLeafDark",
+        "HW_PalmLeaf"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 66720
+    },
+    {
+      "id": "hw_dune_brazier",
+      "name": "Fire bowl",
+      "category": "environment",
+      "creator": "Claude (procedural)",
+      "sourceTool": "Blender 5.3 + Python",
+      "sourceFile": "tools/blender/desert_assets.py",
+      "productionFile": "assets/environments/dunes/hw_dune_brazier.glb",
+      "dimensions": {
+        "widthX": 0.951,
+        "heightY": 1.54,
+        "depthZ": 1
+      },
+      "triangles": 254,
+      "materials": [
+        "HW_SandstoneDark",
+        "HW_Sandstone",
+        "HW_DarkMetal",
+        "HW_Gold",
+        "HW_Flame"
+      ],
+      "textures": 0,
+      "attachmentPoints": [
+        "footprint centre on the ground (origin)"
+      ],
+      "status": "Integrated",
+      "license": "Original work made for Helmet Wars",
+      "dependencies": [
+        "shared/constants/materials.json"
+      ],
+      "fileBytes": 15048
+    },
+    {
+      "id": "body-universal",
+      "name": "Universal character body",
+      "category": "character",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_body_universal_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Height 1.50 m to the top of the head stub (1.60 m once helmeted). Width at most 0.80 m.",
+      "triangles": null,
+      "triangleTarget": "2,000-6,000",
+      "materials": "Painted armour plates, fabric undersuit, rubber gloves and boot soles, each clearly separated so they can be recoloured.",
+      "textures": null,
+      "attachmentPoints": "Standard humanoid layout for rigging: clear neck/head socket at 1.25 m, chest, shoulders, hands, boots and upper back unobstructed.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/body-universal.md"
+      ],
+      "requiredForBeta": true
+    },
+    {
+      "id": "helmet-trooper",
+      "name": "Trooper helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_trooper_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Painted metal shell, rubber trim, dark glass visor.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-trooper.md"
+      ],
+      "requiredForBeta": true
+    },
+    {
+      "id": "helmet-astronaut",
+      "name": "Astronaut helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_astronaut_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Painted shell, glossy reflective visor, steel neck ring.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-astronaut.md"
+      ],
+      "requiredForBeta": true
+    },
+    {
+      "id": "helmet-knight",
+      "name": "Knight helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_knight_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Forged painted metal, dark metal faceplate.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-knight.md"
+      ],
+      "requiredForBeta": true
+    },
+    {
+      "id": "helmet-samurai",
+      "name": "Samurai helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_samurai_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Lacquered plates, metal crest, fabric cord details.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-samurai.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "helmet-racing",
+      "name": "Racing helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_racing_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Glossy plastic shell, tinted glass visor.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-racing.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "helmet-cyber",
+      "name": "Cyber helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_cyber_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Smooth plastic and dark metal, emissive screen and accents.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-cyber.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "helmet-construction",
+      "name": "Construction helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_construction_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Tough plastic, rubber ear defenders, metal lamp bracket.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-construction.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "helmet-viking",
+      "name": "Viking helmet",
+      "category": "helmet",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_helmet_viking_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Envelope 0.70 W x 0.72 D x 0.62 H m. Decorative protrusions may reach 0.85 m wide at most.",
+      "triangles": null,
+      "triangleTarget": "500-2,000",
+      "materials": "Hammered painted metal, matte horn, leather strap.",
+      "textures": null,
+      "attachmentPoints": "Origin at the head socket (centre of the head volume, 1.25 m above the character feet). Helmet spans about -0.30 to +0.35 m vertically around it. Open underside.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/helmet-viking.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "weapon-ripper",
+      "name": "Ripper (Assault rifle)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_ripper_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 0.75 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Painted metal, dark metal barrel, rubber grips.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-ripper.md"
+      ],
+      "requiredForBeta": true
+    },
+    {
+      "id": "weapon-buzz",
+      "name": "Buzz (Submachine gun)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_buzz_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 0.50 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Painted metal, plastic shell, rubber grip.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-buzz.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "weapon-boomstick",
+      "name": "Boomstick (Shotgun)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_boomstick_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 0.80 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Painted metal, wood, rubber butt pad.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-boomstick.md"
+      ],
+      "requiredForBeta": true
+    },
+    {
+      "id": "weapon-longshot",
+      "name": "Longshot (Sniper rifle)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_longshot_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 1.05 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Painted metal, dark metal barrel, glass scope lens.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-longshot.md"
+      ],
+      "requiredForBeta": true
+    },
+    {
+      "id": "weapon-popper",
+      "name": "Popper (Pistol)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_popper_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 0.30 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Painted metal and plastic.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-popper.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "weapon-shredder",
+      "name": "Shredder (Minigun)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_shredder_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 0.95 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Dark metal barrels, painted housing.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-shredder.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "weapon-kaboom",
+      "name": "Kaboom (Launcher)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_kaboom_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 0.90 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Painted metal, rubber pad.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-kaboom.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "weapon-glitch",
+      "name": "Glitch (Energy blaster)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_glitch_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 0.65 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Smooth plastic, dark metal, emissive cell.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-glitch.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "weapon-bonker",
+      "name": "Bonker (Combat hammer)",
+      "category": "weapon",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_weapon_bonker_meshy.glb",
+      "productionFile": null,
+      "dimensions": "Overall length about 1.00 m.",
+      "triangles": null,
+      "triangleTarget": "1,500-5,000 first-person (a 500-1,500 third-person version is made in Blender)",
+      "materials": "Painted metal head, wood or metal shaft, fabric wrap.",
+      "textures": null,
+      "attachmentPoints": "Origin at the right-hand grip. Leave room for a left-hand grip, a top accessory rail, a muzzle point, and a magazine or cell that reads as a separate part.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/weapon-bonker.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "scrapyard-crane",
+      "name": "Industrial crane",
+      "category": "landmark",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_scrapyard_crane_meshy.glb",
+      "productionFile": null,
+      "dimensions": "About 14 H x 14 L (jib) x 3 W m. Jib must sit above 8 m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Painted metal, dark metal cables, glass cab windows.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/scrapyard-crane.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "scrapyard-forklift",
+      "name": "Forklift",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_scrapyard_forklift_meshy.glb",
+      "productionFile": null,
+      "dimensions": "2.4 L x 1.3 W x 2.0 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Painted metal, rubber tyres.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/scrapyard-forklift.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "scrapyard-generator",
+      "name": "Industrial generator",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_scrapyard_generator_meshy.glb",
+      "productionFile": null,
+      "dimensions": "2.4 L x 1.2 W x 1.5 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Painted metal, dark metal grilles.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/scrapyard-generator.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "scrapyard-machinery",
+      "name": "Scrap machinery",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_scrapyard_machinery_meshy.glb",
+      "productionFile": null,
+      "dimensions": "3.5 L x 2.2 W x 2.6 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Painted metal, dark metal, rubber hoses.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/scrapyard-machinery.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "neon-vehicle",
+      "name": "Futuristic vehicle",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_neon_vehicle_meshy.glb",
+      "productionFile": null,
+      "dimensions": "3.6 L x 1.8 W x 1.4 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Glossy painted metal, glass, emissive strips.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/neon-vehicle.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "neon-drone",
+      "name": "Surveillance drone",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_neon_drone_meshy.glb",
+      "productionFile": null,
+      "dimensions": "0.9 W x 0.9 D x 0.4 H m.",
+      "triangles": null,
+      "triangleTarget": "500-1,500",
+      "materials": "Plastic, dark metal, emissive lens.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/neon-drone.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "dust-rock",
+      "name": "Sandstone rock formation",
+      "category": "terrain",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_dust_rock_meshy.glb",
+      "productionFile": null,
+      "dimensions": "4 W x 3 D x 2.5 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Matte sandstone.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/dust-rock.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "dust-cliff",
+      "name": "Large cliff formation",
+      "category": "terrain",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_dust_cliff_meshy.glb",
+      "productionFile": null,
+      "dimensions": "12 W x 4 D x 10 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Matte sandstone.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/dust-cliff.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "dust-vehicle",
+      "name": "Abandoned off-road vehicle",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_dust_vehicle_meshy.glb",
+      "productionFile": null,
+      "dimensions": "3.4 L x 1.9 W x 1.6 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Faded paint, rubber, dark metal.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/dust-vehicle.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "zero-spacecraft",
+      "name": "Spacecraft",
+      "category": "landmark",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_zero_spacecraft_meshy.glb",
+      "productionFile": null,
+      "dimensions": "7 L x 5 W x 2.6 H m.",
+      "triangles": null,
+      "triangleTarget": "500-3,000",
+      "materials": "Painted hull panels, glass, emissive engines.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/zero-spacecraft.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "zero-robot",
+      "name": "Maintenance robot",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_zero_robot_meshy.glb",
+      "productionFile": null,
+      "dimensions": "1.0 W x 1.0 D x 1.3 H m.",
+      "triangles": null,
+      "triangleTarget": "500-1,500",
+      "materials": "Plastic, metal, emissive eye.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/zero-robot.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "zero-equipment",
+      "name": "Astronaut equipment",
+      "category": "prop",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_zero_equipment_meshy.glb",
+      "productionFile": null,
+      "dimensions": "1.4 W x 0.7 D x 1.5 H m.",
+      "triangles": null,
+      "triangleTarget": "500-1,500",
+      "materials": "Painted metal, fabric, plastic.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the footprint, on the ground.",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/zero-equipment.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "accessory-backpack",
+      "name": "Tactical backpack",
+      "category": "accessory",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_accessory_backpack_meshy.glb",
+      "productionFile": null,
+      "dimensions": "0.40 W x 0.22 D x 0.42 H m.",
+      "triangles": null,
+      "triangleTarget": "300-1,200",
+      "materials": "Fabric, rubber, plastic buckles.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the face that touches the character back (upper-back socket).",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/accessory-backpack.md"
+      ],
+      "requiredForBeta": false
+    },
+    {
+      "id": "accessory-jetpack",
+      "name": "Futuristic jetpack",
+      "category": "accessory",
+      "creator": "Meshy (to be generated)",
+      "sourceTool": "Meshy",
+      "sourceFile": "assets/source/meshy/hw_accessory_jetpack_meshy.glb",
+      "productionFile": null,
+      "dimensions": "0.45 W x 0.25 D x 0.45 H m.",
+      "triangles": null,
+      "triangleTarget": "300-1,200",
+      "materials": "Painted metal, emissive nozzles.",
+      "textures": null,
+      "attachmentPoints": "Origin at the centre of the face that touches the character back (upper-back socket).",
+      "status": "Awaiting Meshy",
+      "license": "Pending: depends on the Meshy plan used (see LICENSES.md)",
+      "dependencies": [
+        "prompts/meshy/accessory-jetpack.md"
+      ],
+      "requiredForBeta": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Hosting description for Render (https://render.com). Not yet used or tried: deploying needs the
+# owner's account and approval. It builds the Dockerfile and checks /health.
+services:
+  - type: web
+    name: helmet-wars
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: false

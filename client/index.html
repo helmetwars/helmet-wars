@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helmet Wars</title>
+    <link rel="icon" type="image/png" href="/ui/icon.png" />
+    <style>
+      html, body { margin: 0; background: #11141f; }
+      #splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(circle at 50% 42%, #2a3256, #11141f 68%); color: #f6f5f0; font: 700 15px system-ui, sans-serif; transition: opacity 0.4s; }
+      #splash.gone { opacity: 0; pointer-events: none; }
+      #splash img { width: min(360px, 70vw); height: auto; animation: splash-bob 1.8s ease-in-out infinite; }
+      #splash .track { width: min(360px, 70vw); height: 14px; padding: 3px; border-radius: 12px; background: rgb(0 0 0 / 0.45); border: 1px solid rgb(255 255 255 / 0.14); }
+      #splash-bar { width: 3%; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #ff7d1f, #ffc23a); transition: width 0.25s; }
+      #splash small { opacity: 0.6; font-weight: 600; }
+      @keyframes splash-bob { 50% { transform: translateY(-8px); } }
+      @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="splash" role="status">
+      <img src="/ui/logo.png" alt="Helmet Wars" />
+      <div class="track"><div id="splash-bar"></div></div>
+      <span id="splash-text">Loading…</span>
+      <small>Getting everything ready so you can jump straight in.</small>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": ["shared/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["**/node_modules", "tests/collision.test.ts", "tests/connection.test.ts"]
+}

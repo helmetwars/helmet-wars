@@ -1,0 +1,99 @@
+import { GRENADES, type GrenadeKind, type HelmetId, type ToolId, type WeaponId } from '@helmet-wars/shared';
+import { useEffect, useState } from 'react';
+import * as THREE from 'three';
+import { WEAPON_MODELS, loadModel, type Paint } from '../game/player/helmet';
+
+/** Small pictures for the menus, rendered once from the game's own models. */
+export interface Look {
+  helmet?: HelmetId;
+  weapon?: WeaponId;
+  /** A helmet posed with this weapon, its colours in `gunPaint`. */
+  holding?: WeaponId;
+  gunPaint?: Paint;
+  grenade?: GrenadeKind;
+  /** A melee tool's shape. */
+  tool?: ToolId;
+  /** Repaint: library material name to colour. */
+  paint?: Paint;
+  /** Which way a helmet faces, radians; positive turns toward the right. */
+  turn?: number;
+}
+
+const SIZE = 384;
+const cache = new Map<string, Promise<string>>();
+let renderer: THREE.WebGLRenderer | null = null;
+/** One picture at a time through the one renderer. */
+let queue: Promise<unknown> = Promise.resolve();
+
+async function draw(look: Look): Promise<string> {
+  // Weapons are pictured without the gloves, side on.
+  const model = look.tool
+    ? await loadModel(`hw_tool_${look.tool}_icon`, undefined, look.paint ?? { HW_PaintTint: '#ff7924' })
+    : look.weapon
+    ? await loadModel(`${WEAPON_MODELS[look.weapon]}_icon`, undefined, look.paint ?? { HW_PaintTint: '#ff7924' })
+    : look.grenade
+      ? await loadModel(GRENADES[look.grenade].model, undefined, look.paint)
+      : await loadModel(`hw_char_${look.helmet ?? 'striker'}`, undefined, look.paint);
+  const holder = new THREE.Group().add(model);
+  if (look.holding) {
+    const gun = await loadModel(WEAPON_MODELS[look.holding], '#ff7924', look.gunPaint);
+    const side = (look.turn ?? -0.42) > 0 ? -1 : 1;
+    gun.position.set(0.2 * side, -0.52, 0.84);
+    gun.rotation.set(0.06, 0.82 * side, 0);
+    gun.scale.setScalar(1.12);
+    holder.add(gun);
+  }
+  if (!renderer) {
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.toneMapping = THREE.NeutralToneMapping;
+  }
+  // Weapons are long, so their pictures are wide.
+  const aspect = look.weapon ? 1.9 : 1;
+  renderer.setSize(SIZE * (look.weapon ? 1.4 : 1), (SIZE * (look.weapon ? 1.4 : 1)) / aspect, false);
+  const scene = new THREE.Scene();
+  const key = new THREE.DirectionalLight('#fff0da', 2.6);
+  key.position.set(-2, 3, 3);
+  const rim = new THREE.DirectionalLight('#9cc6ff', 2.2);
+  rim.position.set(3, 1, -2);
+  holder.rotation.set(look.weapon ? 0.16 : 0, look.weapon ? 1.25 : look.tool ? 1.3 : (look.turn ?? -0.42), look.grenade ? -0.3 : look.tool ? -0.75 : 0);
+  scene.add(new THREE.HemisphereLight('#e4ecff', '#8a6a60', 1.7), key, rim, holder);
+  // Frame the model tightly from slightly above.
+  const box = new THREE.Box3().setFromObject(holder, true);
+  const centre = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const camera = new THREE.PerspectiveCamera(24, aspect, 0.05, 60);
+  const reach = (Math.max(size.x / aspect, size.y) * 0.54) / Math.tan((camera.fov * Math.PI) / 360) + size.z / 2;
+  camera.position.set(centre.x, centre.y + reach * 0.16, centre.z + reach);
+  camera.lookAt(centre);
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL();
+}
+
+function thumbnail(look: Look): Promise<string> {
+  const key = JSON.stringify(look);
+  let picture = cache.get(key);
+  if (!picture) {
+    const next = queue.then(() => draw(look));
+    queue = next.catch(() => {});
+    cache.set(key, (picture = next));
+    picture.catch(() => cache.delete(key));
+  }
+  return picture;
+}
+
+/** The picture's address once drawn, or an empty string until then. */
+export function useThumbnail(look: Look): string {
+  const [url, setUrl] = useState('');
+  const key = JSON.stringify(look);
+  useEffect(() => {
+    let live = true;
+    thumbnail(JSON.parse(key) as Look).then(
+      (picture) => live && setUrl(picture),
+      (error) => console.warn('Could not draw a menu picture:', error),
+    );
+    return () => {
+      live = false;
+    };
+  }, [key]);
+  return url;
+}

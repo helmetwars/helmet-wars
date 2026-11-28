@@ -1,0 +1,115 @@
+{
+  "comment": "Dimensions shared by the map collision (scrapyard.ts) and the Blender models (tools/blender). Offsets are metres from each structure's footprint centre, in game axes (x east, z south).",
+  "warehouses": [
+    {
+      "model": "hw_warehouse_north",
+      "centre": [-18.7, -34.5],
+      "size": [18.4, 7.6, 11],
+      "sign": {
+        "side": "south",
+        "offset": -6.5
+      },
+      "doors": [
+        {
+          "side": "south",
+          "offset": 0,
+          "width": 7,
+          "height": 4.2
+        },
+        {
+          "side": "east",
+          "offset": 1,
+          "width": 3.4,
+          "height": 3.4
+        },
+        {
+          "side": "west",
+          "offset": 0,
+          "width": 3.4,
+          "height": 3.4
+        }
+      ],
+      "roofPlant": {
+        "units": [
+          [-5.7, -0.9],
+          [5.5, -0.9]
+        ],
+        "vents": [
+          [-7.3, 3.1],
+          [7.3, 3.1]
+        ],
+        "mast": [7.3, -3.1]
+      }
+    },
+    {
+      "model": "hw_warehouse_east",
+      "centre": [33, 15],
+      "size": [14, 7.6, 22],
+      "sign": {
+        "side": "west",
+        "offset": -7.6
+      },
+      "doors": [
+        {
+          "side": "west",
+          "offset": 0,
+          "width": 7,
+          "height": 4.2
+        },
+        {
+          "side": "north",
+          "offset": -2,
+          "width": 3.4,
+          "height": 3.4
+        },
+        {
+          "side": "south",
+          "offset": -2,
+          "width": 3.4,
+          "height": 3.4
+        }
+      ],
+      "roofPlant": {
+        "units": [
+          [0.8, 6.8],
+          [-1.5, -6.9]
+        ],
+        "vents": [
+          [-3.9, 8.8],
+          [-3.9, -8.8]
+        ],
+        "mast": [-5.6, -2]
+      },
+      "roofAccess": {
+        "comment": "Indoor stair along the back wall up through a roof hatch.",
+        "stair": {
+          "x": [3, 6.4],
+          "z": [-5, 9]
+        },
+        "hatch": {
+          "x": [3, 6.4],
+          "z": [-5, 0.5]
+        }
+      }
+    }
+  ],
+  "cranePlatform": {
+    "centre": [0, -1],
+    "size": [20, 19],
+    "deckTop": 4,
+    "deckThickness": 0.6,
+    "pillars": [
+      [-9.4, -8.9],
+      [-9.4, 0],
+      [-9.4, 8.9],
+      [-4.6, -8.9],
+      [-4.6, 8.9],
+      [4.6, -8.9],
+      [4.6, 8.9],
+      [9.4, -8.9],
+      [9.4, 0],
+      [9.4, 8.9]
+    ],
+    "pillarSize": 1.2
+  }
+}

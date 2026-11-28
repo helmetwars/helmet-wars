@@ -1,0 +1,36 @@
+{
+  "name": "helmet-wars",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w client",
+    "build": "npm run typecheck && npm run build -w client && npm run build -w server",
+    "preview": "npm run preview -w client",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p client/tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test",
+    "nav": "node tools/map/gen-nav.mjs",
+    "blueprint": "node tools/map/blueprint.mjs",
+    "prompts": "node tools/asset-processing/gen-meshy-prompts.mjs",
+    "assets:validate": "node tools/validation/validate-assets.mjs",
+    "screenshots": "node tools/map/screenshots.mjs && sh tools/map/contact.sh",
+    "server": "npm run build -w server && npm start -w server",
+    "online": "npm run build -w client && npm run server",
+    "start": "npm start -w server"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

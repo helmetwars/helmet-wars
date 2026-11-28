@@ -1,0 +1,129 @@
+import { ABILITIES, COSMETICS, HELMETS, LOADOUT_OPTIONS, WEAPONS, cosmetic, hitsToKill, type Cosmetic, type WeaponId } from '@helmet-wars/shared';
+import { useEffect, useState } from 'react';
+import { Icon } from '../icons';
+import { ItemArt, Picture, Rail, Title, describe, equip, equipped, owns, previewOf, sourceOf, type MenuProps } from './common';
+
+type Section = 'helmet' | 'weapon' | 'emotes' | 'tools' | 'effects';
+
+export function LockerPage(props: MenuProps) {
+  const { settings, change, profile, open, preview } = props;
+  const [section, setSection] = useState<Section>('helmet');
+  /** The item being looked at; empty shows what is equipped. */
+  const [picked, setPicked] = useState('');
+  useEffect(() => () => preview(null), [preview]);
+
+  // With nothing picked, the details show what you have equipped in this section.
+  const worn = { helmet: `helmet:${settings.helmet}`, weapon: settings.weaponSkins[settings.loadout[0]!] || settings.wrap, emotes: settings.emote, tools: settings.tool, effects: settings.tracer }[section];
+  const item = cosmetic(picked) ?? cosmetic(worn) ?? cosmetic(`helmet:${settings.helmet}`)!;
+  const have = owns(profile.wallet, item.id);
+  const look = (next: Cosmetic) => {
+    setPicked(next.id);
+    preview(previewOf(next));
+  };
+  const original = () => {
+    setPicked('');
+    preview(null);
+    change(section === 'weapon' ? { wrap: '', weaponSkins: {} } : { skins: { ...settings.skins, [settings.helmet]: undefined } });
+  };
+
+  const shelf =
+    section === 'helmet'
+      ? [...COSMETICS.filter((c) => c.type === 'helmet'), ...COSMETICS.filter((c) => c.type === 'skin' && c.helmet === settings.helmet)]
+      : section === 'weapon'
+        ? COSMETICS.filter((c) => c.type === 'wrap' || c.type === 'weapon')
+        : section === 'emotes'
+          ? COSMETICS.filter((c) => c.type === 'emote')
+          : section === 'tools'
+            ? COSMETICS.filter((c) => c.type === 'tool')
+            : COSMETICS.filter((c) => c.type === 'tracer' || c.type === 'finisher');
+  const paint = cosmetic(settings.wrap)?.paint;
+
+  return (
+    <>
+      <Title name="Locker" note="Customize your helmet, weapon and style." />
+      <Rail<Section>
+        value={section}
+        pick={(next) => {
+          setSection(next);
+          setPicked('');
+          preview(null);
+        }}
+        options={[['helmet', 'Helmet', 'helmet'], ['weapon', 'Weapon', 'gun'], ['emotes', 'Emotes', 'sparkle'], ['tools', 'Tools', 'pickaxe'], ['effects', 'Effects', 'flag']]}
+      />
+
+      <aside className="detail">
+        <h2 className="display">{item.name}</h2>
+            <span className={`rarity ${item.rarity}`}>{item.rarity}</span>
+            <p>
+              {describe(item)}
+              {item.type === 'helmet' && ` Ability on X: ${ABILITIES[HELMETS[item.helmet!].ability].name}. ${ABILITIES[HELMETS[item.helmet!].ability].note}`}
+            </p>
+            {have ? (
+              <button className="secondary display" disabled={equipped(settings, item)} onClick={() => change(equip(settings, item))}>
+                {equipped(settings, item) ? (
+                  <>
+                    <Icon name="check" /> Equipped
+                  </>
+                ) : (
+                  'Equip'
+                )}
+              </button>
+            ) : (
+              <button className="primary display" onClick={() => open(sourceOf(item))}>
+                <Icon name="lock" /> Get it in the {sourceOf(item) === 'shop' ? 'shop' : 'pass'}
+              </button>
+            )}
+      </aside>
+
+      <section className="shelf-row">
+        <h3 className="display">{{ helmet: 'Helmets', weapon: 'Wraps and skins', emotes: 'Emotes (B in a match)', tools: 'Tools (V in a match)', effects: 'Trails and effects' }[section]}</h3>
+        <div>
+          {section === 'weapon' && (
+            <button className="tile" aria-pressed={!settings.wrap && !Object.values(settings.weaponSkins).some(Boolean)} onClick={original}>
+              <Picture look={{ weapon: settings.loadout[0] }} />
+              <small>Original</small>
+            </button>
+          )}
+          {shelf.map((next) => (
+            <button
+              key={next.id}
+              className={owns(profile.wallet, next.id) ? `tile tier ${next.rarity}` : `tile tier ${next.rarity} locked`}
+              aria-pressed={equipped(settings, next)}
+              aria-current={item.id === next.id}
+              title={next.name}
+              onClick={() => {
+                look(next);
+                if (owns(profile.wallet, next.id)) change(equip(settings, next));
+              }}
+            >
+              <ItemArt item={next} />
+              {!owns(profile.wallet, next.id) && <Icon name="lock" />}
+              <small>{next.name}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="shelf-row weapons">
+        <h3 className="display">
+          Weapon <em>(loadout)</em>
+        </h3>
+        <div>
+          {LOADOUT_OPTIONS.flatMap((options, slot) => options.map((id: WeaponId) => (
+            <button
+              key={id}
+              className="tile gun"
+              aria-pressed={settings.loadout[slot] === id}
+              title={`${WEAPONS[id].name}: ${hitsToKill(WEAPONS[id])} hits to eliminate, key ${slot + 1}`}
+              onClick={() => change({ loadout: settings.loadout.map((now, i) => (i === slot ? id : now)) })}
+            >
+              <Picture look={{ weapon: id, paint }} />
+              <b className="display">{WEAPONS[id].name}</b>
+              <small>{hitsToKill(WEAPONS[id])} hits</small>
+            </button>
+          )))}
+        </div>
+      </section>
+    </>
+  );
+}

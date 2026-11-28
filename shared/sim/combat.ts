@@ -1,0 +1,96 @@
+import { HITBOX } from '../game-config/helmets';
+import type { WeaponConfig } from '../game-config/weapons';
+import type { Vec3 } from '../types';
+import { MELEE } from '../game-config/melee';
+import { clamp, distance, lerp, spreadDirection, vec3 } from './math';
+import { hasLineOfSight, raycastSolid, raycastWorld, type Solid } from './world';
+
+export interface HitTarget {
+  id: string;
+  position: Vec3;
+  height: number;
+}
+
+export interface PelletResult {
+  end: Vec3;
+  normal: Vec3 | null;
+  targetId: string | null;
+  damage: number;
+  crit: boolean;
+}
+
+export function damageFalloff(cfg: WeaponConfig, dist: number): number {
+  const t = clamp((dist - cfg.falloffStart) / (cfg.falloffEnd - cfg.falloffStart), 0, 1);
+  return lerp(1, cfg.minDamage, t);
+}
+
+export function hitboxOf(t: HitTarget): Solid {
+  const h = HITBOX.halfWidth;
+  const p = t.position;
+  return { kind: 'crate', min: vec3(p.x - h, p.y, p.z - h), max: vec3(p.x + h, p.y + t.height, p.z + h) };
+}
+
+/** Server-side hit resolution for one trigger pull. Targets must exclude the shooter. */
+export function resolveShot(
+  solids: Solid[],
+  targets: HitTarget[],
+  origin: Vec3,
+  aim: Vec3,
+  cfg: WeaponConfig,
+  spread: number,
+  rng: () => number,
+): PelletResult[] {
+  const results: PelletResult[] = [];
+  for (let i = 0; i < cfg.pellets; i++) {
+    const dir = spreadDirection(aim, spread, rng);
+    const wall = raycastWorld(solids, origin, dir, cfg.range);
+    let nearest = wall ? wall.distance : cfg.range;
+    let victim: HitTarget | null = null;
+    for (const t of targets) {
+      const hit = raycastSolid(origin, dir, hitboxOf(t), nearest);
+      if (hit && hit.distance < nearest) {
+        nearest = hit.distance;
+        victim = t;
+      }
+    }
+    const end = vec3(origin.x + dir.x * nearest, origin.y + dir.y * nearest, origin.z + dir.z * nearest);
+    let damage = 0;
+    let crit = false;
+    if (victim) {
+      crit = end.y >= victim.position.y + victim.height * HITBOX.critFrom;
+      damage = cfg.damage * damageFalloff(cfg, nearest) * (crit ? cfg.critMultiplier : 1);
+    }
+    results.push({
+      end,
+      normal: victim || !wall ? null : wall.normal,
+      targetId: victim?.id ?? null,
+      damage,
+      crit,
+    });
+  }
+  return results;
+}
+
+/**
+ * The nearest of these that a tool swung from `eye` along `dir` would strike: close, in front and
+ * with nothing in between.
+ */
+export function meleeReach<T>(solids: Solid[], eye: Vec3, dir: Vec3, list: readonly T[], middle: (item: T) => Vec3): T | null {
+  let best: T | null = null;
+  let nearest: number = MELEE.range;
+  for (const item of list) {
+    const to = middle(item);
+    const d = distance(eye, to);
+    if (d >= nearest) continue;
+    // Compared level, so the height of what you face does not matter.
+    const flat = Math.hypot(to.x - eye.x, to.z - eye.z) * Math.hypot(dir.x, dir.z) || 1;
+    const facing = ((to.x - eye.x) * dir.x + (to.z - eye.z) * dir.z) / flat;
+    if (facing < MELEE.cone || !hasLineOfSight(solids, eye, to)) continue;
+    best = item;
+    nearest = d;
+  }
+  return best;
+}
+
+/** Where a swing aims on a person. */
+export const chestOf = (t: HitTarget): Vec3 => vec3(t.position.x, t.position.y + t.height * 0.6, t.position.z);

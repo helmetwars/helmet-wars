@@ -1,0 +1,378 @@
+import { MAPS, MAP_IDS, cosmetic, owns, type Activity, type NetProfile } from '@helmet-wars/shared';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { sound } from '../game/audio/sound';
+import { KillBanner } from '../ui/KillBanner';
+import { Game, type Kill, type Downed, type HudState, type MatchResult, type ShotFeedback } from '../game/core/Game';
+import { preloadFiles } from '../game/core/preload';
+import { loadProfile, recordActivity, recordResult } from '../game/core/progress';
+import { splashDone, splashProgress } from '../game/core/splash';
+import { RemoteMatch } from '../game/networking/remoteMatch';
+import { Session } from '../game/networking/session';
+import { loadSettings, saveSettings, type Settings } from '../game/core/settings';
+import type { HeroPlace } from '../game/player/menuHero';
+import { Hud } from '../ui/Hud';
+import type { Preview, Tab } from '../ui/menu/common';
+import { Menu } from '../ui/menu/Menu';
+import { Pause } from '../ui/Pause';
+import { Redeploy } from '../ui/Redeploy';
+import { Results } from '../ui/Results';
+import { Stage } from '../ui/Stage';
+
+type Phase = 'loading' | 'menu' | 'playing' | 'paused' | 'down' | 'results';
+
+/** Settings with anything you do not own taken off. */
+function ownedOnly(settings: Settings): Settings {
+  const { wallet } = loadProfile();
+  const has = (id: string) => !!cosmetic(id) && owns(wallet, id);
+  return {
+    ...settings,
+    helmet: has(`helmet:${settings.helmet}`) ? settings.helmet : 'striker',
+    skins: Object.fromEntries(Object.entries(settings.skins).filter(([, id]) => id && has(id))),
+    wrap: has(settings.wrap) ? settings.wrap : '',
+    weaponSkins: Object.fromEntries(Object.entries(settings.weaponSkins).filter(([, id]) => id && has(id))),
+    emote: has(settings.emote) ? settings.emote : 'emote:nod',
+    tool: has(settings.tool) ? settings.tool : 'tool:wrench',
+    tracer: has(settings.tracer) ? settings.tracer : 'tracer:default',
+    finisher: has(settings.finisher) ? settings.finisher : 'finisher:default',
+  };
+}
+
+/** How others see you online. */
+function netProfile(): NetProfile {
+  const s = ownedOnly(loadSettings());
+  return { name: s.name, helmet: s.helmet, skin: s.skins[s.helmet] ?? '', wrap: s.wrap, tool: s.tool, tracer: s.tracer, finisher: s.finisher, loadout: s.loadout };
+}
+
+/** A room code in the address, from an invite link. */
+const invited = () => (new URLSearchParams(window.location.search).get('room') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+
+export function App() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const game = useRef<Game | null>(null);
+  const [phase, setPhase] = useState<Phase>('loading');
+  const [tab, setTab] = useState<Tab>(() => (invited() ? 'online' : 'home'));
+  const session = useRef<Session>(null!);
+  session.current ??= new Session();
+  const [net, setNet] = useState(session.current.state);
+  const [code, setCode] = useState(invited);
+  /** The current match is running on the server. */
+  const [remote, setRemote] = useState(false);
+  const [hud, setHud] = useState<HudState | null>(null);
+  const [settings, setSettings] = useState(() => ownedOnly(loadSettings()));
+  const [profile, setProfile] = useState(loadProfile);
+  const [problem, setProblem] = useState('');
+  const [hit, setHit] = useState<(ShotFeedback & { id: number }) | null>(null);
+  const [hurt, setHurt] = useState<{ id: number; angle: number } | null>(null);
+  const [down, setDown] = useState<Downed | null>(null);
+  /** The menu opened over the respawn screen. */
+  const [overDown, setOverDown] = useState(false);
+  const [kill, setKill] = useState<(Kill & { id: number }) | null>(null);
+  const [result, setResult] = useState<MatchResult | null>(null);
+  /** Whether the current session is a match rather than practice. */
+  const inMatch = useRef(true);
+
+  const pause = useCallback(() => {
+    const g = game.current;
+    if (!g?.input.enabled) return;
+    // In a match, pausing eliminates you and shows the respawn screen (owner's rule).
+    setOverDown(false);
+    if (g.forfeit()) return;
+    // Practice and the tutorial simply stop.
+    g.input.enabled = false;
+    g.input.reset();
+    g.paused = true;
+    setPhase('paused');
+  }, []);
+
+  useEffect(() => {
+    let instance: Game;
+    try {
+      instance = new Game(canvas.current!, ownedOnly(loadSettings()));
+    } catch (error) {
+      setProblem(`Could not start 3D graphics: ${String(error)}`);
+      splashDone();
+      return;
+    }
+    game.current = instance;
+    const free = () => document.pointerLockElement && document.exitPointerLock();
+    instance.onHud = setHud;
+    let hits = 0;
+    instance.onHit = (shot) => {
+      // An elimination has its own sound.
+      if (!shot.destroyed) sound.hit();
+      setHit({ ...shot, id: ++hits });
+    };
+    instance.onHurt = (angle) => setHurt({ angle, id: ++hits });
+    instance.onKill = (made) => setKill({ ...made, id: ++hits });
+    instance.onActivity = (activity: Activity) => setProfile(recordActivity(activity));
+    instance.onDown = (by) => {
+      setDown(by);
+      setPhase('down');
+      // Free the mouse for the respawn screen. Input is already off, so this does not pause.
+      free();
+    };
+    instance.onResult = (finished) => {
+      setProfile(recordResult(finished));
+      if (!finished.finished) return;
+      instance.input.enabled = false;
+      instance.input.reset();
+      setResult(finished);
+      sound.result(finished.won);
+      setPhase('results');
+      free();
+    };
+    instance.onView = (view) => {
+      const next = { ...loadSettings(), view };
+      saveSettings(next);
+      setSettings(next);
+    };
+    instance.onToggleDusk = () => {
+      const next = loadSettings();
+      next.dusk = !next.dusk;
+      saveSettings(next);
+      setSettings(next);
+      instance.applySettings(next);
+    };
+    // Everything is fetched and built behind the loading screen, so the menu opens ready to play.
+    const load = async () => {
+      await preloadFiles((share) => splashProgress(share * 0.85, 'Downloading'));
+      if (game.current !== instance) return [];
+      splashProgress(0.88, 'Building the yard');
+      const missing = await instance.start();
+      for (const [i, map] of MAP_IDS.entries()) {
+        splashProgress(0.92 + (i / MAP_IDS.length) * 0.08, 'Building the maps');
+        await instance.preload(map);
+      }
+      return missing;
+    };
+    load().then(
+      (missing) => {
+        if (game.current !== instance) return;
+        if (missing.length) setProblem(`${missing.length} models not built yet: showing block placeholders.`);
+        setPhase('menu');
+        setHud(instance.hud());
+        splashProgress(1, 'Ready');
+        splashDone();
+      },
+      (error) => {
+        setProblem(`Could not load the map: ${String(error)}`);
+        splashDone();
+      },
+    );
+    // Losing pointer lock (Escape) pauses the game.
+    const lockChanged = () => !document.pointerLockElement && pause();
+    const escape = (e: KeyboardEvent) => e.code === 'Escape' && pause();
+    document.addEventListener('pointerlockchange', lockChanged);
+    window.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerlockchange', lockChanged);
+      window.removeEventListener('keydown', escape);
+      instance.dispose();
+      game.current = null;
+    };
+  }, [pause]);
+
+  // Others see changes you make to your look while waiting in a room.
+  useEffect(() => {
+    if (session.current.state.status === 'lobby') session.current.profile(netProfile());
+  }, [settings.name, settings.helmet, settings.skins, settings.wrap, settings.tool, settings.tracer, settings.finisher, settings.loadout]);
+
+  // Get the room's map ready while waiting, so the match starts at once.
+  const roomMap = net.room?.settings.map;
+  useEffect(() => {
+    if (roomMap) game.current?.preload(roomMap);
+  }, [roomMap]);
+
+  // A soft click for every button.
+  useEffect(() => {
+    const click = (e: MouseEvent) => (e.target as Element).closest?.('button, select, input[type=checkbox]') && sound.click();
+    window.addEventListener('click', click, true);
+    return () => window.removeEventListener('click', click, true);
+  }, []);
+
+  const home = phase === 'menu' || phase === 'loading';
+  useEffect(() => {
+    game.current?.showMenu(home);
+    // The home screen is quiet.
+    sound.mute(home);
+  }, [home]);
+  useEffect(() => {
+    document.documentElement.classList.toggle('calm', settings.reduceMotion);
+  }, [settings.reduceMotion]);
+
+  const resume = useCallback(() => {
+    const g = game.current;
+    if (!g) return;
+    (document.activeElement as HTMLElement | null)?.blur();
+    g.paused = false;
+    g.input.enabled = true;
+    setPhase('playing');
+    // Refusal is fine: drag-to-look still works.
+    Promise.resolve(canvas.current!.requestPointerLock()).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const link = session.current;
+    link.onChange = setNet;
+    link.onStart = async (start) => {
+      const g = game.current;
+      if (!g) return;
+      const match = new RemoteMatch(link, link.state.you, start.mode, start.scoreLimit, start.state, MAPS[start.map]);
+      g.applySettings(ownedOnly(loadSettings()));
+      await g.useMap(start.map);
+      // You may have left while the map was loading.
+      if (game.current !== g || link.state.status === 'idle') return;
+      g.beginOnline(match);
+      setRemote(true);
+      setHit(null);
+      setHurt(null);
+      setResult(null);
+      g.setPreview(null);
+      g.showMenu(false);
+      resume();
+    };
+    link.onReturn = () => {
+      const g = game.current;
+      if (g) {
+        g.input.enabled = false;
+        g.begin(false);
+      }
+      document.pointerLockElement && document.exitPointerLock();
+      setRemote(false);
+      setTab('online');
+      setPhase((now) => (now === 'loading' ? now : 'menu'));
+    };
+    link.onLost = () => {
+      const g = game.current;
+      if (g) {
+        g.input.enabled = false;
+        g.begin(false);
+      }
+      document.pointerLockElement && document.exitPointerLock();
+      setRemote(false);
+      setTab('online');
+      setPhase((now) => (now === 'loading' ? now : 'menu'));
+    };
+    return () => link.leave();
+  }, [resume]);
+  // Saved at once, so starting a match straight after a change sees it.
+  const change = useCallback((patch: Partial<Settings>) => {
+    const next = { ...loadSettings(), ...patch };
+    saveSettings(next);
+    setSettings(next);
+    game.current?.applySettings(next);
+  }, []);
+
+  /** Starts a match or practice with the saved settings. */
+  const play = async (match: boolean, lesson = false) => {
+    const g = game.current;
+    if (!g) return;
+    inMatch.current = match;
+    // Starting a match of your own leaves any online room.
+    session.current.leave();
+    setRemote(false);
+    const latest = ownedOnly(loadSettings());
+    g.applySettings(latest);
+    try {
+      await g.useMap(latest.map);
+    } catch (error) {
+      setProblem(`Could not load the map: ${String(error)}`);
+      return;
+    }
+    if (lesson) g.beginTutorial();
+    else g.begin(match);
+    setHit(null);
+    setHurt(null);
+    setKill(null);
+    g.setPreview(null);
+    g.showMenu(false);
+    resume();
+  };
+
+  const deploy = useCallback(() => {
+    setOverDown(false);
+    game.current?.redeploy();
+    setHit(null);
+    setHurt(null);
+    resume();
+  }, [resume]);
+
+  /** Changes sides and drops back into the match. */
+  const switchTeam = () => {
+    game.current?.switchTeam();
+    setHurt(null);
+    resume();
+  };
+
+  const leave = () => {
+    const g = game.current;
+    if (g) {
+      g.report(false);
+      g.begin(false);
+    }
+    if (remote) session.current.leave();
+    setRemote(false);
+    setTab('home');
+    setPhase('menu');
+  };
+
+  /** After an online match: back to the room you are still in. */
+  const rejoin = () => {
+    game.current?.begin(false);
+    setRemote(false);
+    setTab('online');
+    setPhase('menu');
+  };
+
+  const place = useCallback((at: HeroPlace | null) => game.current?.placeHero(at), []);
+  const preview = useCallback((p: Preview) => game.current?.setPreview(p), []);
+
+  return (
+    <main>
+      <canvas ref={canvas} />
+      {problem && phase !== 'playing' && <p className="problem">{problem}</p>}
+      {phase === 'playing' && hud && <Hud hud={hud} />}
+      {phase === 'playing' && hurt && (
+        <div key={hurt.id} className="hurt" style={{ rotate: `${hurt.angle}rad` }}>
+          <i />
+        </div>
+      )}
+      {/* The key restarts the fade for every hit. */}
+      {phase === 'playing' && hit && (
+        <div key={hit.id} className={hit.destroyed ? 'hit destroyed' : 'hit'}>
+          <i />
+          <i />
+          <b>{hit.damage}</b>
+        </div>
+      )}
+      {net.reconnecting && remote && (
+        <p className="reconnect" role="status">
+          Reconnecting…
+        </p>
+      )}
+      {phase === 'playing' && kill && <KillBanner key={kill.id} kill={kill} />}
+      {home && (
+        <Stage>
+          <Menu
+            tab={tab}
+            open={setTab}
+            profile={profile}
+            refresh={() => setProfile(loadProfile())}
+            loading={phase === 'loading'}
+            play={play}
+            settings={settings}
+            change={change}
+            preview={preview}
+            online={{ state: net, session: session.current, code, setCode, you: netProfile }}
+            place={place}
+            drag={(dx, dy) => game.current?.hero.drag(dx, dy)}
+          />
+        </Stage>
+      )}
+      {phase === 'down' && down && <Redeploy down={down} settings={settings} change={change} deploy={deploy} leave={leave} switchTeam={switchTeam} watch={(on) => game.current?.watch(on) ?? null} skip={() => game.current?.skipReplay()} menu={() => setOverDown(true)} covered={overDown} code={remote ? net.room?.code : undefined} />}
+      {phase === 'down' && overDown && <Pause settings={settings} change={change} resume={() => setOverDown(false)} leave={leave} online={remote} code={remote ? net.room?.code : undefined} act={(action) => game.current?.adminAction(action) ?? ''} />}
+      {phase === 'results' && result && <Results result={result} again={remote ? rejoin : () => play(inMatch.current)} leave={leave} />}
+      {phase === 'paused' && <Pause settings={settings} change={change} resume={resume} leave={leave} online={remote} code={net.room?.code} switchTeam={game.current?.canSwitchTeam ? switchTeam : undefined} act={(action) => game.current?.adminAction(action) ?? ''} />}
+    </main>
+  );
+}

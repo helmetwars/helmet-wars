@@ -1,0 +1,551 @@
+import { HELMET_IDS } from '../game-config/helmets';
+import { FREE_FOR_ALL, OBJECTIVES, modeLoadout, type MatchConfig } from '../game-config/match';
+import { LOADOUT } from '../game-config/weapons';
+import { ITEM_RULES } from '../game-config/items';
+import { MOVEMENT } from '../game-config/movement';
+import { emptyInput, type HelmetId, type InputCommand, type Vec3, type WeaponId } from '../types';
+import { clamp, createRng, distance, lookDirection, vec3 } from './math';
+import {
+  createMoveState,
+  eyeHeight,
+  horizontalSpeed,
+  playerHeight,
+  stepMovement,
+  type MoveEvents,
+  type MoveState,
+} from './movement';
+import { chestOf, meleeReach, resolveShot, type HitTarget, type PelletResult } from './combat';
+import { MELEE } from '../game-config/melee';
+import { ABILITY_RULES, type AbilityId } from '../game-config/abilities';
+import { abilityImpulse, abilityOf, stepAbility, useAbility } from './abilities';
+import { createWeaponState, currentWeapon, evolve, stepWeapon, tierFor, type WeaponState } from './weapons';
+import { createObjective, stepDrops, stepObjective, type Drop, type Objective } from './objectives';
+import type { Smoke } from './grenades';
+import { hasLineOfSight, type MapDefinition, type Solid, type SpawnPoint } from './world';
+
+export interface PlayerState {
+  id: string;
+  name: string;
+  helmet: HelmetId;
+  isBot: boolean;
+  /** Moved and armed outside the match (the local player); the caller keeps its position current. */
+  external: boolean;
+  /** Teammates cannot hurt each other. Null: everyone for themselves. */
+  team: number | null;
+  /** The weapons the player picked; a mode may hand out others. */
+  chosen: readonly WeaponId[];
+  /** Who last damaged this player in the current life. */
+  hurtBy: string | null;
+  /** Seconds left wearing the Overlord helmet. */
+  overlord: number;
+  /** Seconds since the last damage. */
+  sinceHurt: number;
+  /** Seconds until the tool can be swung again. */
+  meleeWait: number;
+  /** Seconds until the helmet's ability is ready, and how long its effects last. */
+  abilityWait: number;
+  cloak: number;
+  slow: number;
+  /** Damage the ability's shield will still soak up. */
+  guard: number;
+  guardTime: number;
+  move: MoveState;
+  weapon: WeaponState;
+  yaw: number;
+  pitch: number;
+  health: number;
+  alive: boolean;
+  respawnTimer: number;
+  protection: number;
+  kills: number;
+  deaths: number;
+  /** Eliminations during the current life. Drives evolution and streaks. */
+  streak: number;
+  /** Your own helmet; a stolen one lasts until you fall. */
+  home: HelmetId;
+  /** Score from holding an objective, in modes scored that way. */
+  points: number;
+  /** How many times the usual health: only the boss has more than 1. */
+  vigor: number;
+}
+
+export type MatchEvent =
+  | { type: 'shot'; playerId: string; weapon: WeaponId; origin: Vec3; pellets: PelletResult[] }
+  | { type: 'damage'; attackerId: string; victimId: string; amount: number; crit: boolean }
+  | { type: 'eliminated'; attackerId: string | null; victimId: string; weapon: WeaponId | null; crit: boolean; melee?: boolean }
+  | { type: 'swing'; playerId: string }
+  | { type: 'emote'; playerId: string; emote: string }
+  | { type: 'ability'; playerId: string; ability: AbilityId }
+  | { type: 'spawn'; playerId: string }
+  | { type: 'movement'; playerId: string; events: MoveEvents }
+  | { type: 'reload'; playerId: string; finished: boolean }
+  | { type: 'switch'; playerId: string; weapon: WeaponId }
+  | { type: 'ended'; winnerIds: string[] }
+  | { type: 'steal'; playerId: string; from: string; helmet: HelmetId }
+  | { type: 'evolve'; playerId: string; tier: number }
+  | { type: 'objective'; action: 'held' | 'taken' | 'dropped' | 'returned' | 'scored'; playerId: string; team: number | null };
+
+/** Remembers that an elimination came from a tool, for the kill feed. */
+const byTool = (events: MatchEvent[]): MatchEvent[] => events.map((e) => (e.type === 'eliminated' ? { ...e, melee: true } : e));
+
+/**
+ * Authoritative Free-for-All rules. Runs locally for the offline prototype;
+ * the Colyseus room will own an instance of this in the multiplayer phase.
+ */
+/** The pickups bots go looking for. */
+export type BotGoal = 'health' | 'golden' | 'ammo';
+
+export class Match {
+  readonly players = new Map<string, PlayerState>();
+  timeLeft: number;
+  ended = false;
+  /** Fallen helmets, waiting to be taken. */
+  drops: Drop[] = [];
+  private dropped = 0;
+  /** What the mode is fought over. */
+  readonly objective: Objective;
+  /** Admin, offline only: whose every hit eliminates. */
+  lethal: string | null = null;
+  /** Eliminations made for each side. */
+  readonly teamScores = [0, 0];
+  /** Things that block people and shots but come and go, such as breakable crates. */
+  extraSolids: Solid[] = [];
+  /** Smoke clouds that bots cannot see through. */
+  smokes: readonly Smoke[] = [];
+  /** Places a bot may want to run to right now. */
+  goals: { kind: BotGoal; position: Vec3 }[] = [];
+  private readonly rng: () => number;
+
+  constructor(
+    readonly map: MapDefinition,
+    readonly config: MatchConfig = FREE_FOR_ALL,
+    seed = 1,
+  ) {
+    this.rng = createRng(seed);
+    this.timeLeft = config.durationSeconds;
+    this.objective = createObjective(map, config.rules);
+  }
+
+  /** The most health this player can have. */
+  healthOf(p: PlayerState): number {
+    return this.config.maxHealth * p.vigor;
+  }
+
+  /** Makes one player the boss: the Overlord, far tougher, alone on the red side. */
+  crown(id: string): void {
+    const boss = this.players.get(id)!;
+    this.objective.boss = id;
+    boss.team = 1;
+    boss.vigor = OBJECTIVES.bossHealth + OBJECTIVES.bossHealthEach * Math.max(0, this.players.size - 2);
+    boss.health = this.healthOf(boss);
+    boss.overlord = Infinity;
+    boss.name = `Boss ${boss.name}`;
+  }
+
+  get solids(): Solid[] {
+    return this.extraSolids.length ? [...this.map.solids, ...this.extraSolids] : this.map.solids;
+  }
+
+  /** True if the two are on the same side (and not the same player). */
+  allies(a: PlayerState, b: PlayerState): boolean {
+    return a !== b && a.team !== null && a.team === b.team;
+  }
+
+  /** Eliminations by side, for team modes; each player alone otherwise. */
+  score(p: PlayerState): number {
+    if (p.team !== null) return this.teamScores[p.team]!;
+    return this.config.rules === 'hill' ? p.points : p.kills;
+  }
+
+  /** Brings an eliminated outside player back when they choose to. */
+  deploy(id: string): void {
+    const p = this.players.get(id);
+    if (p && !p.alive && !this.ended) this.spawn(p);
+  }
+
+  addPlayer(
+    id: string,
+    name: string,
+    options: { isBot?: boolean; external?: boolean; team?: number | null; helmet?: HelmetId; loadout?: readonly WeaponId[] } = {},
+  ): PlayerState {
+    const helmet = options.helmet ?? HELMET_IDS[this.players.size % HELMET_IDS.length]!;
+    const player: PlayerState = {
+      id,
+      name,
+      helmet,
+      isBot: options.isBot ?? false,
+      external: options.external ?? false,
+      team: options.team ?? null,
+      chosen: options.loadout ? [...options.loadout] : [...LOADOUT],
+      hurtBy: null,
+      overlord: 0,
+      sinceHurt: 0,
+      meleeWait: 0,
+      abilityWait: 0,
+      home: helmet,
+      points: 0,
+      vigor: 1,
+      cloak: 0,
+      slow: 0,
+      guard: 0,
+      guardTime: 0,
+      move: createMoveState(vec3()),
+      weapon: createWeaponState(0, modeLoadout(this.config.rules, options.loadout ?? LOADOUT)),
+      yaw: 0,
+      pitch: 0,
+      health: this.config.maxHealth,
+      alive: false,
+      respawnTimer: 0,
+      protection: 0,
+      kills: 0,
+      deaths: 0,
+      streak: 0,
+    };
+    this.players.set(id, player);
+    this.spawn(player);
+    return player;
+  }
+
+  removePlayer(id: string): void {
+    this.players.delete(id);
+  }
+
+  /** Players ordered best first. */
+  standings(): PlayerState[] {
+    // On the hill, points decide; everywhere else, eliminations.
+    const main = (p: PlayerState) => (this.config.rules === 'hill' ? p.points : p.kills);
+    return [...this.players.values()].sort((a, b) => main(b) - main(a) || b.kills - a.kills || a.deaths - b.deaths || a.name.localeCompare(b.name));
+  }
+
+  step(inputs: ReadonlyMap<string, InputCommand>, dt: number): MatchEvent[] {
+    const events: MatchEvent[] = [];
+    if (this.ended) return events;
+
+    // 1. Respawns and movement for everyone, so shots resolve against this tick's positions.
+    const solids = this.solids;
+    const shooters: { p: PlayerState; input: InputCommand }[] = [];
+    const swingers: PlayerState[] = [];
+    for (const p of this.players.values()) {
+      if (!p.alive && p.external) {
+        // The countdown runs; the player decides when to come back.
+        p.respawnTimer = Math.max(0, p.respawnTimer - dt);
+        continue;
+      }
+      if (!p.alive) {
+        p.respawnTimer -= dt;
+        if (p.respawnTimer <= 0) {
+          this.spawn(p);
+          events.push({ type: 'spawn', playerId: p.id });
+        }
+        continue;
+      }
+      p.overlord = Math.max(0, p.overlord - dt);
+      if (p.id === this.objective.boss) p.overlord = Infinity;
+      stepAbility(p, dt);
+      if (p.external) {
+        p.protection = Math.max(0, p.protection - dt);
+        continue;
+      }
+      p.sinceHurt += dt;
+      const recovery = this.config.recovery;
+      if (recovery && p.sinceHurt >= recovery.delay) p.health = Math.min(this.healthOf(p), p.health + recovery.perSecond * dt);
+      const input = sanitizeInput(inputs.get(p.id) ?? emptyInput(p.yaw));
+      if (this.config.singleWeapon) input.slot = -1;
+      p.yaw = input.yaw;
+      p.pitch = input.pitch;
+      p.protection = Math.max(0, p.protection - dt);
+
+      const cfg = currentWeapon(p.weapon);
+      if (input.ability) {
+        const used = useAbility(this, p);
+        if (used) {
+          abilityImpulse(abilityOf(p), p.move, input);
+          events.push(used);
+        }
+      }
+      const moveEvents = stepMovement(p.move, input, solids, dt, {
+        speedMultiplier:
+          (input.ads ? cfg.adsMoveMultiplier : 1) * (p.overlord > 0 ? ITEM_RULES.speedFactor : 1) * (p.slow > 0 ? ABILITY_RULES.shockSlow : 1),
+        canSprint: !input.ads && !input.fire,
+      }, this.map.jumpPads, undefined, this.map.ladders);
+      if (moveEvents.jumped || moveEvents.doubleJumped || moveEvents.slideStarted || moveEvents.launched || moveEvents.landed > 0) {
+        events.push({ type: 'movement', playerId: p.id, events: moveEvents });
+      }
+
+        p.meleeWait = Math.max(0, p.meleeWait - dt);
+      if (input.melee && p.meleeWait <= 0) {
+        p.meleeWait = MELEE.cooldown;
+        p.weapon.equip = Math.max(p.weapon.equip, MELEE.recover);
+        p.protection = 0;
+        p.cloak = 0;
+        swingers.push(p);
+        events.push({ type: 'swing', playerId: p.id });
+      }
+
+      const weaponEvents = stepWeapon(p.weapon, input, dt);
+      if (weaponEvents.switched) events.push({ type: 'switch', playerId: p.id, weapon: currentWeapon(p.weapon).id });
+      if (weaponEvents.reloadStarted) events.push({ type: 'reload', playerId: p.id, finished: false });
+      if (weaponEvents.reloadFinished) events.push({ type: 'reload', playerId: p.id, finished: true });
+      if (weaponEvents.fired && this.config.rules !== 'tools') {
+        p.protection = 0;
+        p.cloak = 0;
+        shooters.push({ p, input });
+      }
+    }
+
+    // 2. Resolve every shot before applying damage, so simultaneous eliminations trade fairly.
+    const hits: { attacker: PlayerState; weapon: WeaponId | null; victimId: string; amount: number; crit: boolean }[] = [];
+    for (const p of swingers) {
+      const eye = vec3(p.move.position.x, p.move.position.y + eyeHeight(p.move), p.move.position.z);
+      const victim = meleeReach(solids, eye, lookDirection(p.yaw, p.pitch), this.targetsOf(p), chestOf);
+      if (victim) hits.push({ attacker: p, weapon: null, victimId: victim.id, amount: this.meleeDamage, crit: false });
+    }
+    for (const { p, input } of shooters) {
+      const cfg = currentWeapon(p.weapon);
+      const origin = vec3(p.move.position.x, p.move.position.y + eyeHeight(p.move), p.move.position.z);
+      const targets = this.targetsOf(p);
+      const moving = !p.move.grounded ? 1 : p.move.sliding ? 0.4 : clamp(horizontalSpeed(p.move) / MOVEMENT.sprintSpeed, 0, 1);
+      const spread = (input.ads ? cfg.spreadAds : cfg.spreadHip) + p.weapon.bloom + cfg.movementSpread * moving;
+      p.weapon.bloom = Math.min(cfg.bloomMax, p.weapon.bloom + cfg.bloomPerShot);
+
+      const pellets = resolveShot(solids, targets, origin, lookDirection(p.yaw, p.pitch), cfg, spread, this.rng);
+      events.push({ type: 'shot', playerId: p.id, weapon: cfg.id, origin, pellets });
+
+      const byVictim = new Map<string, { amount: number; crit: boolean }>();
+      for (const pellet of pellets) {
+        if (!pellet.targetId) continue;
+        const total = byVictim.get(pellet.targetId) ?? { amount: 0, crit: false };
+        total.amount += pellet.damage;
+        total.crit ||= pellet.crit;
+        byVictim.set(pellet.targetId, total);
+      }
+      for (const [victimId, hit] of byVictim) hits.push({ attacker: p, weapon: cfg.id, victimId, ...hit });
+    }
+
+    for (const hit of hits) {
+      const boost = hit.attacker.overlord > 0 ? ITEM_RULES.damageFactor : 1;
+      const done = this.wound(hit.attacker.id, hit.victimId, hit.amount * boost, hit.crit, hit.weapon);
+      events.push(...(hit.weapon ? done : byTool(done)));
+    }
+
+    this.reward(events);
+    for (const p of this.players.values()) {
+      if (p.alive && p.move.position.y < this.config.killPlaneY) this.eliminate(p, null, null, false, events);
+    }
+
+    stepDrops(this, dt, events);
+    stepObjective(this, dt, events);
+
+    // 3. Win conditions.
+    this.timeLeft = Math.max(0, this.timeLeft - dt);
+    if (this.objective.boss !== undefined) {
+      const boss = this.players.get(this.objective.boss ?? '');
+      if (boss && !boss.alive) this.teamScores[0] = this.config.scoreLimit;
+      // Surviving to the end is the boss's win.
+      else if (this.timeLeft <= 0) this.teamScores[1] = this.config.scoreLimit;
+    }
+    const standings = this.standings();
+    const top = standings[0];
+    const leader = standings.reduce<PlayerState | undefined>((best, p) => (!best || this.score(p) > this.score(best) ? p : best), undefined);
+    if (top && leader && (this.score(leader) >= this.config.scoreLimit || this.timeLeft <= 0)) {
+      this.ended = true;
+      const winnerIds = standings
+        .filter((p) => (leader.team === null ? this.score(p) === this.score(top) && p.deaths === top.deaths : p.team === leader.team))
+        .map((p) => p.id);
+      events.push({ type: 'ended', winnerIds });
+    }
+    return events;
+  }
+
+  /** Everyone a player's attacks can hit. */
+  private targetsOf(p: PlayerState): HitTarget[] {
+    return [...this.players.values()]
+      .filter((t) => t !== p && t.alive && !this.allies(p, t))
+      .map((t) => ({ id: t.id, position: t.move.position, height: playerHeight(t.move) }));
+  }
+
+  /** What a player carries right now. */
+  loadoutFor(p: PlayerState): readonly WeaponId[] {
+    return modeLoadout(this.config.rules, p.chosen);
+  }
+
+  get meleeDamage(): number {
+    return this.config.rules === 'tools' ? MELEE.brawlDamage : MELEE.damage;
+  }
+
+  /** Whether one person leaving this side would leave it two short. */
+  private uneven(from: number): boolean {
+    const size = (team: number) => [...this.players.values()].filter((o) => o.team === team).length;
+    return size(1 - from) + 1 - (size(from) - 1) > 1;
+  }
+
+  /** Whether this player may change sides fairly: the sides stay even, or a bot can trade places. */
+  canSwitch(id: string): boolean {
+    const p = this.players.get(id);
+    if (!p || p.team === null || this.ended) return false;
+    return !this.uneven(p.team) || [...this.players.values()].some((o) => o.isBot && o.team === 1 - p.team!);
+  }
+
+  /**
+   * Moves a player to the other side and brings them back at a fresh spawn. A bot comes the other
+   * way if needed to keep the sides even. False if there is no fair way to do it.
+   */
+  switchTeam(id: string): boolean {
+    if (!this.canSwitch(id)) return false;
+    const p = this.players.get(id)!;
+    const from = p.team!;
+    const to = 1 - from;
+    if (this.uneven(from)) {
+      const bot = [...this.players.values()].find((o) => o.isBot && o.team === to)!;
+      bot.team = from;
+      this.spawn(bot);
+    }
+    p.team = to;
+    this.spawn(p);
+    return true;
+  }
+
+  /** Applies damage from a player or the world, with any elimination that follows. */
+  damage(attackerId: string | null, victimId: string, raw: number, crit = false, weapon: WeaponId | null = null): MatchEvent[] {
+    const events = this.wound(attackerId, victimId, raw, crit, weapon);
+    this.reward(events);
+    return events;
+  }
+
+  /** A blow from a tool: damage like any other, remembered as such if it eliminates. */
+  melee(attackerId: string, victimId: string): MatchEvent[] {
+    return byTool(this.damage(attackerId, victimId, this.meleeDamage));
+  }
+
+  /** An elimination restores the attacker's full health, if they survived it. */
+  private reward(events: MatchEvent[]): void {
+    for (const event of events) {
+      if (event.type !== 'eliminated' || !event.attackerId) continue;
+      const attacker = this.players.get(event.attackerId);
+      // The boss does not heal by eliminating: it would never fall.
+      if (attacker?.alive && attacker.id !== this.objective.boss) attacker.health = this.healthOf(attacker);
+    }
+  }
+
+  private wound(attackerId: string | null, victimId: string, raw: number, crit: boolean, weapon: WeaponId | null): MatchEvent[] {
+    const events: MatchEvent[] = [];
+    const victim = this.players.get(victimId);
+    const attacker = (attackerId && this.players.get(attackerId)) || null;
+    if (!victim?.alive || victim.protection > 0 || this.ended || (attacker && this.allies(attacker, victim))) return events;
+    const eased = attacker?.isBot && !victim.isBot ? (this.config.botDamage ?? 1) : 1;
+    let incoming = attackerId === this.lethal && attacker !== victim ? 10_000 : Math.round(raw * eased);
+    // A shield takes the blow first.
+    const soaked = Math.min(victim.guard, incoming);
+    victim.guard -= soaked;
+    incoming -= soaked;
+    const amount = Math.min(victim.health, incoming);
+    victim.health -= amount;
+    victim.sinceHurt = 0;
+    victim.hurtBy = attacker?.id ?? null;
+    events.push({ type: 'damage', attackerId: attacker?.id ?? victim.id, victimId, amount, crit });
+    if (victim.health <= 0) {
+      // Hurting yourself counts as a death for you and a point for nobody.
+      this.eliminate(victim, attacker === victim ? null : attacker, weapon, crit, events);
+    }
+    return events;
+  }
+
+  /** Gives up your life: pausing does this. It counts as a death and nobody's elimination. */
+  forfeit(id: string): MatchEvent[] {
+    const events: MatchEvent[] = [];
+    const player = this.players.get(id);
+    // Spawn protection and shields make no difference: you chose to step out.
+    if (player?.alive && !this.ended) this.eliminate(player, null, null, false, events);
+    return events;
+  }
+
+  private eliminate(
+    victim: PlayerState,
+    attacker: PlayerState | null,
+    weapon: WeaponId | null,
+    crit: boolean,
+    events: MatchEvent[],
+  ): void {
+    victim.alive = false;
+    victim.health = 0;
+    victim.deaths++;
+    victim.streak = 0;
+    victim.respawnTimer = this.config.respawnDelay;
+    if (attacker) {
+      attacker.kills++;
+      const bySides = !this.objective.hill && !this.objective.flags && this.objective.boss === undefined;
+      if (attacker.team !== null && bySides) this.teamScores[attacker.team]!++;
+      // A trade can credit a player who has just been eliminated; their new life starts at zero.
+      if (attacker.alive) {
+        attacker.streak++;
+        if (this.config.rules !== 'tools' && evolve(attacker.weapon, tierFor(attacker.streak))) events.push({ type: 'evolve', playerId: attacker.id, tier: attacker.weapon.tier });
+      }
+    }
+    events.push({ type: 'eliminated', attackerId: attacker?.id ?? null, victimId: victim.id, weapon, crit });
+    // The helmet stays behind. The Overlord's is not for taking.
+    if (victim.id !== this.objective.boss && this.config.rules !== 'boss') {
+      this.drops.push({ id: ++this.dropped, helmet: victim.helmet, owner: victim.id, position: { ...victim.move.position }, ttl: OBJECTIVES.stealSeconds });
+    }
+  }
+
+  private spawn(p: PlayerState): void {
+    const spawn = this.pickSpawn(p);
+    p.move = createMoveState(spawn.position);
+    p.move.grounded = true;
+    p.weapon = createWeaponState(p.weapon.slot < this.loadoutFor(p).length ? p.weapon.slot : 0, this.loadoutFor(p));
+    p.yaw = spawn.yaw;
+    p.pitch = 0;
+    p.helmet = p.home;
+    p.health = this.healthOf(p);
+    p.alive = true;
+    p.respawnTimer = 0;
+    p.protection = this.config.spawnProtection;
+    p.streak = 0;
+    p.overlord = 0;
+    p.sinceHurt = 0;
+    p.meleeWait = 0;
+    p.abilityWait = 0;
+    p.cloak = p.slow = p.guard = p.guardTime = 0;
+    p.hurtBy = null;
+  }
+
+  /** Prefers spawns far from living enemies and out of their sight, with a little randomness. */
+  pickSpawn(forPlayer: PlayerState): SpawnPoint {
+    const enemies = [...this.players.values()].filter((p) => p !== forPlayer && p.alive && !this.allies(forPlayer, p));
+    const scored = this.map.spawns.map((spawn) => {
+      const eye = vec3(spawn.position.x, spawn.position.y + MOVEMENT.standEye, spawn.position.z);
+      let nearest = 100;
+      let seen = false;
+      for (const e of enemies) {
+        const d = distance(spawn.position, e.move.position);
+        nearest = Math.min(nearest, d);
+        const enemyEye = vec3(e.move.position.x, e.move.position.y + eyeHeight(e.move), e.move.position.z);
+        if (d < 40 && hasLineOfSight(this.map.solids, eye, enemyEye)) seen = true;
+      }
+      return { spawn, score: nearest - (seen ? 30 : 0) - (nearest < 6 ? 100 : 0) };
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const pool = scored.slice(0, 3).filter((s) => s.score >= scored[0]!.score - 15);
+    return pool[Math.floor(this.rng() * pool.length)]!.spawn;
+  }
+}
+
+/** Never let malformed numbers into the simulation (matters once inputs arrive over the network). */
+export function sanitizeInput(input: InputCommand): InputCommand {
+  const num = (v: number, min: number, max: number) => (Number.isFinite(v) ? clamp(v, min, max) : 0);
+  return {
+    moveX: num(input.moveX, -1, 1),
+    moveZ: num(input.moveZ, -1, 1),
+    yaw: Number.isFinite(input.yaw) ? input.yaw : 0,
+    pitch: num(input.pitch, -1.55, 1.55),
+    jump: input.jump === true,
+    sprint: input.sprint === true,
+    crouch: input.crouch === true,
+    fire: input.fire === true,
+    ads: input.ads === true,
+    reload: input.reload === true,
+    ability: input.ability === true,
+    melee: input.melee === true,
+    slot: Number.isInteger(input.slot) ? input.slot : -1,
+  };
+}

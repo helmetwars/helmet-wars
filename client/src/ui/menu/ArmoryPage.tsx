@@ -1,0 +1,82 @@
+import { LOADOUT_OPTIONS, WEAPONS, cosmetic, hitsToKill, type WeaponConfig, type WeaponId } from '@helmet-wars/shared';
+import { useState } from 'react';
+import { Icon } from '../icons';
+import { Picture, type MenuProps } from './common';
+
+const ORDER: readonly WeaponId[] = LOADOUT_OPTIONS.flat();
+
+const FILTERS: [WeaponConfig['category'] | 'all', string][] = [
+  ['all', 'All'], ['rifle', 'Rifles'], ['smg', 'SMGs'], ['shotgun', 'Shotguns'], ['sniper', 'Snipers'], ['pistol', 'Pistols'], ['lmg', 'Heavy'],
+];
+
+const degrees = (radians: number) => (radians * 180) / Math.PI;
+
+/** Bars from 0 to 1, worked out from the numbers the game really uses, so they cannot drift apart. */
+function ratings(w: WeaponConfig): [string, number][] {
+  return [
+    ['Damage', Math.sqrt((w.damage * w.pellets) / WEAPONS.longshot.damage)],
+    ['Fire Rate', Math.sqrt(WEAPONS.zipper.fireInterval / w.fireInterval)],
+    ['Range', Math.sqrt(w.falloffStart / WEAPONS.longshot.falloffStart)],
+    ['Control', 1 / (1 + 0.5 * degrees(w.recoilPitch + w.recoilYaw) + 0.15 * degrees(w.movementSpread))],
+  ];
+}
+
+export function ArmoryPage({ settings, change }: MenuProps) {
+  const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>('all');
+  const paint = cosmetic(settings.wrap)?.paint;
+
+  return (
+    <>
+      <div className="armory-title">
+        <h1 className="display">Armory</h1>
+        <p className="display">All weapons available in Helmet Wars.</p>
+      </div>
+      <div className="filters" role="tablist">
+        {FILTERS.map(([id, label]) => (
+          <button key={id} role="tab" className="display" aria-selected={filter === id} onClick={() => setFilter(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="rack">
+        {ORDER.filter((id) => filter === 'all' || WEAPONS[id].category === filter).map((id) => {
+          const weapon = WEAPONS[id];
+          const sidearm = weapon.category === 'pistol';
+          const slot = sidearm ? 1 : 0;
+          const chosen = settings.loadout[slot] === id;
+          return (
+            <button
+              key={id}
+              className={sidearm ? 'arm sidearm' : 'arm'}
+              aria-pressed={chosen}
+              title={`${hitsToKill(weapon)} hits to eliminate · ${weapon.magazine} rounds · click to equip on key ${slot + 1}`}
+              onClick={() => change({ loadout: settings.loadout.map((now, i) => (i === slot ? id : now)) })}
+            >
+              {chosen && (
+                <i className="chosen">
+                  <Icon name="check" />
+                </i>
+              )}
+              {sidearm && <em className="display">Sidearm · key 2</em>}
+              <Picture look={{ weapon: id, paint }} />
+              <span className="label">
+                <b className="display">{weapon.name}</b>
+                <small className="display">{weapon.kind}</small>
+              </span>
+              <dl>
+                {ratings(weapon).map(([name, value]) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd>
+                      <i style={{ width: `${Math.round(Math.min(1, value) * 100)}%` }} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}

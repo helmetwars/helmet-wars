@@ -1,0 +1,14 @@
+{
+  "name": "@helmet-wars/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@helmet-wars/shared": "*",
+    "ws": "^8.23.1"
+  }
+}

@@ -1,0 +1,140 @@
+import type { WeaponId } from '../types';
+export interface MatchConfig {
+  durationSeconds: number;
+  scoreLimit: number;
+  maxHealth: number;
+  respawnDelay: number;
+  spawnProtection: number;
+  /** Share of their damage that bots do to people. Absent: full damage. Bot against bot is unchanged. */
+  botDamage?: number;
+  /** How weapons are handed out. */
+  rules?: ModeRules;
+  /** Players below this height are eliminated. */
+  killPlaneY: number;
+  /** Everyone keeps the first weapon: no switching. */
+  singleWeapon?: boolean;
+  /** Health creeps back after a while without being hit. Absent: only medkits heal. */
+  recovery?: HealthRecovery;
+}
+
+export interface HealthRecovery {
+  /** Seconds without damage before health starts to return. */
+  delay: number;
+  perSecond: number;
+}
+
+export type HealthMode = 'medkits' | 'recover';
+export const HEALTH_MODES: Record<HealthMode, { name: string; note: string; recovery?: HealthRecovery }> = {
+  medkits: { name: 'Medkits only', note: 'Lost health stays lost until you pick up a health pack or stand on the healing station.' },
+  recover: { name: 'Recovers', note: 'Health also climbs back by itself after 5 s without being hit.', recovery: { delay: 5, perSecond: 6 } },
+};
+
+export const FREE_FOR_ALL: MatchConfig = {
+  durationSeconds: 5 * 60,
+  scoreLimit: 20,
+  maxHealth: 125,
+  respawnDelay: 3,
+  spawnProtection: 1.5,
+  killPlaneY: -10,
+};
+
+export interface BotDifficulty {
+  reactionTime: number;
+  turnSpeed: number;
+  /** Aim error in radians when a target is first seen, and after settling. */
+  aimErrorStart: number;
+  aimErrorSettled: number;
+  settleTime: number;
+  sightRange: number;
+  /** Seconds of firing, then of holding back, with automatic weapons. */
+  burst: number;
+  pause: number;
+  /** How hard the bot dodges sideways in a fight, 0..1. */
+  dodge: number;
+  /** Chance per tick of a combat jump. */
+  jumpiness: number;
+  /** Share of aim attempts that go for the helmet's weak spot. */
+  headAim: number;
+  /** Goes looking for health below this. */
+  retreatHealth: number;
+  /** Chance per tick, in a fight, of using its helmet's ability when ready. */
+  ability: number;
+  /** Chance per tick of swinging its tool at someone within reach. */
+  melee: number;
+  /** Whether it follows an enemy who has just slipped out of sight. */
+  chases: boolean;
+}
+
+export const BOT_EASY: BotDifficulty = {
+  reactionTime: 1.2, turnSpeed: 2.4, aimErrorStart: 0.28, aimErrorSettled: 0.13, settleTime: 3, sightRange: 28,
+  burst: 0.4, pause: 1, dodge: 0.35, jumpiness: 0.002, headAim: 0, retreatHealth: 20, melee: 0.02, ability: 0.002, chases: false,
+};
+
+export const BOT_NORMAL: BotDifficulty = {
+  reactionTime: 0.75, turnSpeed: 4, aimErrorStart: 0.18, aimErrorSettled: 0.065, settleTime: 1.8, sightRange: 42,
+  burst: 0.6, pause: 0.55, dodge: 0.75, jumpiness: 0.007, headAim: 0.05, retreatHealth: 40, melee: 0.04, ability: 0.007, chases: true,
+};
+
+export const BOT_HARD: BotDifficulty = {
+  reactionTime: 0.4, turnSpeed: 6.5, aimErrorStart: 0.1, aimErrorSettled: 0.028, settleTime: 1, sightRange: 56,
+  burst: 0.55, pause: 0.3, dodge: 1, jumpiness: 0.012, headAim: 0.25, retreatHealth: 55, melee: 0.14, ability: 0.02, chases: true,
+};
+
+export type DifficultyId = 'easy' | 'normal' | 'hard';
+export const DIFFICULTIES: Record<DifficultyId, { name: string; bot: BotDifficulty; damageToPeople: number }> = {
+  easy: { name: 'Easy', bot: BOT_EASY, damageToPeople: 0.2 },
+  normal: { name: 'Normal', bot: BOT_NORMAL, damageToPeople: 0.3 },
+  hard: { name: 'Hard', bot: BOT_HARD, damageToPeople: 0.45 },
+};
+
+/** Offline battle against bots: everyone carries all three weapons. */
+export const BOT_BATTLE: MatchConfig = { ...FREE_FOR_ALL };
+
+export type ModeId = 'ffa' | 'teams' | 'hill' | 'capture' | 'boss' | 'snipers' | 'tools' | 'custom';
+
+/** How a mode arms people. `standard` lets everyone choose. */
+export type ModeRules = 'standard' | 'hill' | 'capture' | 'boss' | 'snipers' | 'tools';
+
+export const OBJECTIVES = {
+  hillRadius: 5,
+  flagReach: 1.6,
+  /** Seconds a dropped helmet waits before going home. */
+  flagReturn: 15,
+  stealReach: 1.3,
+  /** Seconds a fallen helmet lies there, and the longest wait for a stolen ability. */
+  stealSeconds: 15,
+  stolenWait: 2,
+  /** How many times a normal player's health the boss has, and per extra opponent. */
+  bossHealth: 4,
+  bossHealthEach: 0.8,
+} as const;
+
+export interface ModeConfig {
+  name: string;
+  note: string;
+  /** Two sides, chosen by the game; anyone may switch. */
+  teams: boolean;
+  rules: ModeRules;
+  /** Eliminations that win, counted by side in team modes. */
+  scoreLimit: number;
+}
+
+/** The weapons a player carries under a mode's rules. */
+export function modeLoadout(rules: ModeRules | undefined, chosen: readonly WeaponId[]): readonly WeaponId[] {
+  if (rules === 'snipers') return ['longshot'];
+  // Nothing is fired in a brawl; the pistol only fills the empty hand in menus.
+  if (rules === 'tools') return ['sidekick'];
+  return chosen;
+}
+
+/** Playable now against bots; online against people once the multiplayer server exists. */
+export const MODES: Record<ModeId, ModeConfig> = {
+  ffa: { name: 'Free for all', note: 'Everyone for themselves', teams: false, rules: 'standard', scoreLimit: 20 },
+  teams: { name: 'Team battle', note: 'Two sides, first to 30', teams: true, rules: 'standard', scoreLimit: 30 },
+  snipers: { name: 'Sharpshooters', note: 'Sniper rifles only', teams: true, rules: 'snipers', scoreLimit: 20 },
+  tools: { name: 'Tool brawl', note: 'No guns, only your tool', teams: false, rules: 'tools', scoreLimit: 15 },
+  hill: { name: 'King of the Hill', note: 'Hold the circle to score', teams: false, rules: 'hill', scoreLimit: 60 },
+  capture: { name: 'Capture the Helmet', note: 'Steal theirs, first to 3', teams: true, rules: 'capture', scoreLimit: 3 },
+  boss: { name: 'Boss battle', note: 'All against a giant boss', teams: true, rules: 'boss', scoreLimit: 1 },
+  custom: { name: 'Custom', note: 'Your own setup', teams: false, rules: 'standard', scoreLimit: 20 },
+};

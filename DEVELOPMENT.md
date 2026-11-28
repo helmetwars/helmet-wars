@@ -1,0 +1,176 @@
+# Development log
+
+Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment).
+
+## Done and checked
+
+- Shared simulation: movement (sprint, jump, double jump, slide, ramps, jump pads, shot-through railings), weapons, combat, match, grenades, shop rules. 291 tests pass.
+- Scrapyard rebuilt at 80 x 80 m from the owner's references (`references/maps/`): crane deck with passage underneath, two warehouses, 14 containers, three wall walkways, a container top, two jump pads, cover and scenery.
+- Practice movement settings in the menu: gravity, jump strengths, extra jumps, speeds, slide boost, air control, with Standard and Low gravity presets.
+- Items from the owner's items sheet (practice mode): 15 pickups, three stations, six breakable crates, four explosive barrels, two ziplines, four jump pads and two bounce pads, with health, shield, ammo and timed boosts. Rules in `shared/game-config/items.ts`.
+- Temporary test blaster (click or F, R reloads) so items can be broken. It is not one of the planned weapons.
+- The forklift is parked scenery (owner's request). The driving code in `shared/sim/vehicle.ts` remains but no map uses it.
+- Detail pass: scrap piles, shelving, cones, A/B signs, roof helipad, wall lamps, gates, pipes, hazard stripes, drains, extra ground markings.
+- Lighting: day and evening (L key), three real lamps plus drawn light pools, contact shading, optional glow. 60 fps on foot and about 53 while driving in the desktop Browser pane.
+- Blender environment models plus the helmet characters and blaster. All pass `npm run assets:validate`.
+- Sky, clouds, mountains, painted ground, warm sun with cool shade, lamp glow.
+- Movement client loads the models. Checked in the browser by scripted input.
+- 32 Meshy prompts. Nothing generated, no credits spent.
+
+- Detail pass: bolts, plates, vents, windows, pipes and hazard stripes on the models; painted bays, arrows, tracks and cracks on the ground; wall pipes, vents, signs, cable spools and workbenches. Background buildings and far cranes removed at the owner's request.
+- Code changes now reload the whole page in development, because hot-swapping the 3D scene left it half updated.
+
+- Visual pass toward the references: rounded two-step bevels, soft sky reflections, warmer sun with blue shade, bevelled ground slabs, colour grade, redesigned pickups with pedestals and light columns, cleaner models (small dots and stickers removed), framed stair and ramp sides.
+- `tests/collision.test.ts` fails if any model can be walked through (0.42 m tolerance, ankle height to 7 m).
+- Optional ambient occlusion ("Extra soft shading"), off by default because it was too slow.
+- 60 fps at 1280 x 800 in the desktop Browser pane (about 380k triangles, 305-330 draw calls, evening lighting).
+
+### Map update (owner's improvement list)
+
+- Containers and warehouses remodelled (ridged walls, framed doors, pillars, roof lip, windows).
+- Three doors per warehouse; three walk-through containers; an indoor stair to the east warehouse roof with a hatch, parapet and rooftop cover; a third zipline from the crane deck to that roof.
+- Added barriers and crates in open lanes and on the crane deck. Longer-than-30 m ground views fell from 10.3% to 8.7% of rays; spawn pairs that see each other rose from 6 to 8 of 66 (not yet addressed).
+- Floor markings and patches, hazier sky with a sun, distant tanks, silos, chimneys, cranes, pylons and container stacks (no buildings).
+- Name tags on pickups. Calmer light and glow, with a brightness slider.
+- Yard car and scrap piles deleted at the owner's request.
+- `tests/routes.test.ts` walks every ramp both ways, every jump pad, both directions of every zipline, every warehouse door, the open containers and the rooftop route.
+
+### Characters and shooting (owner's character sheet V1)
+
+- Six floating helmet characters (Striker, Titan, Phantom, Volt, Jet, Overlord) and a matching blaster with gloved hands, built in `tools/blender/characters.py`. Choose one in the menu; T shows it in third person; a live portrait sits in the corner.
+- Idle float, movement tilt and bob, jump stretch and landing squash. No dash animation.
+- Weapons use their configured fire rate, spread, bloom and recoil; muzzle flash, tracers, impact marks, hit marker, damage numbers and a spreading crosshair.
+- Ziplines can be joined at either end or part-way (jump near the cable and press E; you travel the way you face).
+- The owner chose to keep the 0.9 m shot hitbox although the helmets are drawn 1.4 m wide.
+- On-screen map (M enlarges it), kept simple: buildings, containers, decks, jump pads, ziplines, health, shield, ammo, Overlord, you, and whoever holds the Overlord helmet with a pulsing ring, timer and a gold beam in the world. Only you can hold it until multiplayer exists.
+- Environment models now have square, lightly chamfered edges (owner's request); characters stay rounded, as on the sheet.
+- The Overlord pickup gives +25% speed and damage for 15 s. The other five abilities are not built.
+
+- Crates rebuilt with separate boards, raised braces and corner plates; container doors and blaster sights redrawn.
+
+## Current game (2026-11-28)
+
+- Modes: Free for all (first to 20), Team battle (30), King of the Hill, Capture the Helmet, Boss battle, Sharpshooters (teams, Longshot only), Tool brawl (no guns), and a custom room. The game picks your side (or the one you prefer on the Play page) and you can switch from the pause or elimination screen; the button shows only when the sides stay even or a bot can trade places. Easy, Normal, Hard bots. `shared/game-config/match.ts`.
+- Online play with room codes and invite links (`server/`, `shared/sim/arena.ts`, `docs/ONLINE.md`): server-run matches with up to eight people and bots, client prediction, and lag compensation. Tested with two headless browsers on one computer and automated tests. No public server is deployed. Accounts and friend lists do not exist.
+- Connections (2026-11-28): WebSocket, falling back by itself to ordinary web requests where WebSockets are blocked, and automatic reconnect to the same place within 25 s. Tested with automated tests and two local browsers (blocking and an offline spell simulated). Still no public server: playing over the internet needs one (owner's account and approval).
+- Loadout: a primary (key 1) and a sidearm (key 2), wheel to swap. All free. Body hits to eliminate (125 health): Ripper 16, Zipper 21, Boomstick 5, Longshot 3, Tagger 16, Stinger 16, Hauler 16, Eagle 6, Whisper 18, Thumper 8, Buzzsaw 25; sidearms Sidekick 7, Cannon 4.
+- Gun names are made up for this game (owner's choice, 2026-11-27, replacing the real firearm names in the armory picture).
+- Eagle (scoped marksman rifle), Whisper (suppressed SMG, red dot), Thumper (drum shotgun), Buzzsaw (minigun) and Cannon (revolver) added 2026-11-28; models in `tools/blender/characters.py`. Tagger, Stinger, Hauler and the new five have first-guess numbers, not balance-tested. The Whisper's shot sounds suppressed.
+- Reload animations in first person: magazines drop and are replaced, shotgun pump, Longshot bolt, Sidekick slide, Cannon cylinder swing-out, Buzzsaw barrels spin. Moving parts are cut from the baked models at load (`client/src/game/weapons/parts.ts`); after changing a gun model, check its part box. Other players' guns do not animate.
+- Armory page: all thirteen weapons, class filters, click to equip either slot. Stat bars are calculated from the weapon config.
+- Aim: Shift or right click. Moving forward runs unless aiming. Sniper scope with two zooms (wheel), sway, hold breath (C), range readout.
+- Grenades (frag, impulse, smoke) are map pickups; Q throws.
+- Elimination screen: killer, weapon, sidearm and helmet choice, watch other players, switch team, leave match, respawn when you like. Results screen after a match.
+- Kill feed: small lines with who, which weapon (or Tool / Blast) and whom.
+- Menus follow the owner's mockups: Home, Play, Custom room, Armory, Locker, Shop, Battle pass, Career, Settings. A simpler redesign was tried and reverted at the owner's request (2026-11-27).
+- The owner rejected a second simpler redesign (the written UI brief, 2026-11-28) the same day: it was fully reverted, including its room rules, public rooms, Quick match and weapon preview. Keep the mockup design and keep bots as Quick play unless the owner asks otherwise.
+- Shop (Elite Pack, skins, weapon skins, emotes, daily shop; four bundles) and a 25-tier battle pass with a free and a premium track. Premium costs 750 gems, which are only earned by playing; it adds 50% XP and gives instant rewards. Prices are far above the earlier scale; the earning rate was not changed. Everything shown can be used: eight melee tool shapes in fifteen variants, bullet trails, elimination effects, seven packs, and a coins and gems page that only swaps in-game currency (plus a free daily gift). There is still no way to pay real money.
+- Helmets fall apart as their wearer loses health: sixteen real holes open through the shell, growing as they go, with scraps falling off; whole again on healing. Shown on other helmets, your portrait and third-person view; nothing covers your screen. `client/src/game/player/breakage.ts`.
+- Bots wear random skins, wraps, tools, bullet trails and elimination effects.
+- Bots do reduced damage to people (owner's request): 20% on Easy, 30% on Normal, 45% on Hard (`DIFFICULTIES.damageToPeople`), and since 2026-11-28 they also react later, aim worse, fire shorter bursts and go for the helmet less (`BOT_EASY`/`NORMAL`/`HARD`). Bot against bot damage is unchanged. Not yet judged by a person.
+- Helmet abilities on key X: Dash, Shield, Cloak, Shock and Boost (`shared/game-config/abilities.ts`). Each is on one free starting helmet, so a bought helmet gives nothing extra. Bots use them. Numbers are first guesses.
+- Twenty-four helmets to choose from, plus the Overlord. Remodelled on 2026-11-28 at the owner's request (`tools/blender/helmets.py`): each has its own shell shape, visor and eyes, with curved smooth parts; 15 to 33 thousand triangles each. Removed as repetitive: Pilot, Ninja, Firefighter, Panda, Goalie, Imp, Head Chef, Tiger, Penguin, Patrol, Stinger Bee, Rhino (the Pilot pass reward is now Alley Cat). The Trooper and older concept sheets no longer describe these models. Frame rate with eight of the new helmets is not measured on low-end hardware.
+- Second polish pass the same day: soft contact shading baked into helmet vertex colours (`shade` in `helmets.py`, used by `loadModel`), eyes with a deeper halo (repainted eye skins recolour it too), glass reflections on the visor, accent trims and small details; the menu weapon floats lower so the face stays clear.
+- Third pass (owner: still too geometric): every helmet is reshaped by `sculpt` (brow overhang, jutting chin, tapered jaw, swept-back crown) and painted with edge highlights (`paint`, both in `helmets.py`). Striker is now one seamless sculpted skin (`tools/blender/striker_sculpt.py`). The owner approved this look (2026-11-28): do not restyle helmets unless asked.
+- Each weapon has its own crosshair shape. Shotgun crosshairs are compact (owner's request, 2026-11-28): the ring shows less than the real pellet cone; the spread itself is unchanged.
+- The owner's logo (`references/interface/helmet-wars-logo.webp`) is in the menu header and, helmet only, the browser tab (`client/public/ui/`). The in-game Striker helmet differs from the logo's.
+- Admin (owner's request, 2026-11-28): code `00000` (box at the bottom of every menu screen and of the pause menu, and in Settings) unlocks everything and an Admin tab (money, level, pass rewards, daily reset, progress reset) with offline match cheats (god mode, endless ammo, one-hit, freeze bots, speed, jump, grenades, no cooldown; instant actions in the pause menu). Online matches ignore all of it. **The code ships in the client: remove admin and `redeem` before any public release.**
+- Online rooms also run inside the development server, so `npm run dev` alone is enough on one computer.
+- The yard was thinned out at the owner's request (2026-11-28): scenery props, most loose crates and barrels, wall pipes and vents, bounce pads, most painted markings and about half the pickups (11 left, healing station only) are gone; pickup names show only up close. Structures, routes, ladders, ziplines and jump pads are unchanged. Sightlines are longer than before and not re-balanced.
+- Simpler game screen: health colored green above 60%, amber above 30%, red below; grenades always shown with their count; one-line score; smaller map and helmet picture.
+- Melee (V): 35 damage, about 2.4 m, every tool hits the same (`shared/game-config/melee.ts`). Bots use it too, and sometimes rush to. The map overview moved from V to O.
+- Eliminations take more hits (owner's request); the counts are in the loadout line above.
+- Jump pads throw you the way you are moving, in any direction, at 11 m/s or your own speed if faster; stand still to go straight up (owner's request, 2026-11-28). Their arrows point all four ways.
+- Five ladders (`ladders` in `scrapyard.ts`): both warehouse roofs and three containers. Forward climbs, back goes down, jump leaps off. Bots climb them (nav nodes at each foot and top; `npm run nav`). The north warehouse roof is newly reachable and its sightlines are not reviewed.
+- Emotes are spoken lines (GG, You lose!, Too easy, Well played, ...) in a bubble over the helmet with a motion; key B. Seen by others online (server passes on only real emote ids). Bots sometimes taunt after an elimination.
+- Rarity: Common, Uncommon, Rare, Epic, Legendary, Mythic. Priced items take their rarity from the price; Rare opens at level 3, Epic 6, Legendary 10, Mythic 15 (`RARITIES` in `cosmetics.ts`). The level check runs in the browser only until accounts exist. Shop lists are grouped by rarity; a purchase shows a celebration with Equip or Not now.
+- Coins, gems, challenges, career and achievements work from offline play, saved in the browser only. No payments. The online game must move this to the server and not import these balances.
+- An elimination restores the attacker to full health, for you and for bots. It is applied after all hits in a tick, so two lethal shots still trade.
+- Helmets and the six guns remodelled with more detail (rims, ear pods, jaw slots, rails, screws, vents, triggers). Striker is yellow with orange stripes; the earlier orange look is the free "Classic Orange" skin. Guns are 3-4k triangles; budgets in `validate-assets.mjs` were raised to match. Frame rate with several detailed bots on low-end hardware is not measured.
+- Home screen follows the owner's latest picture: slow aerial view of the yard in soft focus, helmet facing left, mode cards, party, daily quests, and battle pass, shop and locker panels.
+- Not built: key rebinding, colorblind mode, effects and banners, helmet abilities except the Overlord pickup.
+- Not tested by a person: the new balance, bot difficulty feel, scope feel, reload feel, narrow-window layout of the new screens.
+
+### Added 2026-11-28 (the owner's "yes do all of that" list and follow-ups)
+
+- Harder to eliminate: everyone has 125 health.
+- Sound and music, all made by the game's own code (`client/src/game/audio/`: `synth.ts` gunfire, blasts and reloads; `foley.ts` everything else; `music.ts` an eight-bar action score rendered in a worker). Volume sliders in Settings and the pause menu. The owner has twice called sounds too robotic; this is the second rewrite and **has not been judged by ear**. Previews: `docs/audio/`. Truly natural sound would need licensed recordings, which needs the owner's approval.
+- Elimination banner with streaks, hit sound, and a short replay of who got you (Skip button).
+- Helmet stealing (walk over a fallen helmet to take its ability) and weapon evolution (every two eliminations in a life, twice).
+- New modes: King of the Hill, Capture the Helmet, Boss battle. Modes without teams list everyone's kills under the map (points too on the hill).
+- Locked crates: four on the map, each opened only by one family of tools with two swings of V. Wrench, Crowbar, Fire Axe and Pickaxe are free (the last three used to be sold), so nothing paid opens anything extra. Tool choice is on the respawn screen too. Bots ignore crates. The Builder Pack now holds Hammer, Gold Wrench and Toxic Bar.
+- Match setup uses game-styled dropdowns and a bots On/Off switch with a count (custom room and play with friends). A team mode alone with a bot keeps at least one.
+- Tutorial (Play page): twelve steps in practice, N skips one.
+- Second map **Frostbite** (`frostbite.ts`, snow theme, same from both ends): built, bot-tested and seen in the browser, then **switched off at the owner's request**. To release it, add `'frostbite'` to `MAP_IDS` in `shared/game-config/maps/index.ts`; the map pickers appear by themselves.
+- Network protocol version 2: pages and server must be from the same build.
+
+### Added later on 2026-11-28 (owner's requests)
+
+- Ammo is limited: each weapon starts a life with a magazine and a set of spares (`reserve` in `weapons.ts`), refilled by ammo packs (six on Scrapyard), the ammo station or a crate drop. Empty shows "Out of ammo". Bots obey the same rules, go looking for packs and use their tool meanwhile. First-guess amounts, not playtested.
+- Both shotguns hold two shells, also when evolved. Their damage and reload times are unchanged, so the Boomstick (5 hits) cannot finish a full-health player in one load: awaiting the owner's decision.
+- The home screen and menus are silent; sound and music play in matches only.
+- Gun Game removed at the owner's request; its home card is now King of the Hill.
+- Home screen restyled with nothing removed (end of `styles.css`), plus a Season tag and a name plate under the helmet. The owner found the first rich version too crowded the same day: it is now a calm grid (one left column, helmet in the middle, one right column, three equal panels) without looping animations. Keep it calm.
+- Network protocol version 3.
+
+### Added the same evening (owner's requests)
+
+- Boomstick damage 3 to 8 per pellet: two close blasts eliminate (owner approved). The Thumper is unchanged (8 hits, 2 shells).
+- Tool swing redrawn as a smooth wind-up, strike and follow-through, alternating sides (`swingPose.ts`).
+- Online: friends can join a running match with the code or link (a bot makes way if full); the pause menu shows the code with Copy code and Copy link. The link uses this computer's address, so it only works where the server can be reached.
+- Camera views on T: first person, over right or left shoulder, far behind (`views.ts`; also in Settings). Shots still leave from your eyes toward the crosshair.
+- Emotes: new moves and floating symbols, shown over your portrait without changing your view.
+- Shop: one small "Do you want to buy this?" box with Yes and No replaces the two-click Confirm.
+- Pausing in a match, offline or online, eliminates you and shows the respawn screen (owner's rule): a death, no point to anyone. This includes the pause from switching away from the window. Practice and the tutorial still just stop. The respawn screen has Settings and, online, the room code. Network protocol version 4.
+
+### Sunscorch, hosting and loading (2026-11-28)
+
+- Second playable map **Sunscorch** (`shared/game-config/maps/dunes.ts`, desert theme, same from both ends): a temple with crossing tunnels and an open shaft, two tunnelled mesas, rope bridges, a gatehouse, a village with walkable roofs, two watchtowers with ladders and ziplines, oases, pyramids beyond the walls. Sixteen new Blender models (`tools/blender/desert_assets.py`, `assets/environments/dunes/`); long surfaces repeat a model instead of stretching it (`tiled` in `kit.ts`). Keep real lights to four or fewer (each one costs frame rate): 53 to 56 fps against 60 on Scrapyard in the same headless test. Routes, ladders, ziplines, art-against-collision and bot matches are tested. Not played by a person; balance and sightlines unreviewed. `npm run nav` after any change.
+- Loading screen (`index.html`, `preload.ts`): every model and picture is fetched and both maps built before the menu appears.
+- Live at https://helmet-wars.vercel.app (owner's Vercel account, static build only). Deploy: `npm run build`, copy `client/dist/` into `deploy/helmet-wars/`, then `npx vercel deploy --prod` from there. **Online rooms do not work there** (no game server), and the admin code ships in the build.
+- Code: private GitHub repository `helmet-wars`.
+
+## How the map is built
+
+`shared/game-config/maps/scrapyard.ts` places collision and model together. `scrapyard-structures.json` holds sizes used by both the map and Blender (warehouses, crane deck). After a map change: `npm run check`, `npm run blueprint`, then `npm run screenshots` (dev server running).
+
+Models are built windowless:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python tools/blender/scrapyard_assets.py
+```
+
+## Differences from the references
+
+- Layout follows the clean top-down view in `scrapyard-views-and-props.webp`, scaled by eye. It is not a pixel copy.
+- Not built: underground tunnel, curved ramp.
+- From the items sheet, not built: grenades (explosive, impulse, smoke), weapon pickups, golden helmet abilities (replaced by the Overlord in the character sheet). The ability refresh can be collected but does nothing yet; the damage boost only affects the test blaster against crates and barrels; the weapon station is decoration.
+- The items sheet was shared in chat and is not saved in `references/`; ask the owner to add it as `references/gameplay/scrapyard-items.png`.
+- Real-time lighting has no bounced light, ambient occlusion or bloom beyond simple stand-ins.
+- Crane and forklift are Blender stand-ins for planned Meshy models.
+
+## Next
+
+1. Deploy the server to a public host so any Wi-Fi can connect (needs the owner's account and approval).
+2. Playtest online with real people over the internet.
+3. Reconnecting, joining mid-match, accounts and server-kept progress.
+4. Weapon pickups and helmet abilities; `README.md` and `LICENSES.md`.
+
+## Not started
+
+Vehicle collisions with players, vehicle damage and server-side vehicle validation. Bounties, server-kept progression.
+
+## Known issues and debt
+
+- The owner reported glitching in the browser. Live updates during editing were one likely cause (fixed); not confirmed with the owner. Several models exceed the first triangle budgets after the detail pass.
+
+- The map is no longer mirrored, so sides are not guaranteed to be balanced.
+- Some ground sightlines reach about 90 m (see `docs/scrapyard-analysis.md`).
+- Frame rate measured only in the desktop Browser pane (figures above). Low-end hardware untested. The container, crane and platform exceed the first triangle budgets.
+- Mouse look and pointer lock are untested by a person. Controls are rebindable in code only. Item and vehicle state is local; the server will need to own it.
+- The old open Blender window froze on a Desktop permission; quit it before using Blender MCP again. The add-on reported data collection on although the server config disables it.
+
+## Decisions awaiting the owner
+
+- The Meshy list still names the old Trooper, Knight and Astro helmets and a universal body; it should be rewritten for the new sheet before any generation.
+- Which abilities to build; Meshy generation and plan.
