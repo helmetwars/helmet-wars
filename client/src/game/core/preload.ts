@@ -11,20 +11,28 @@ export async function preloadFiles(progress: (share: number) => void): Promise<v
   let done = 0;
   const waiting = [...files];
   const base = import.meta.env.BASE_URL;
-  // A few at a time: all at once would stall slow connections.
+  // Many small files, so fetch plenty side by side; all at once would stall slow connections.
   const worker = async () => {
     for (let file = waiting.shift(); file; file = waiting.shift()) {
       const url = `${base}${file.path}`;
-      try {
-        if (file.path.endsWith('.glb')) await new THREE.FileLoader().setResponseType('arraybuffer').loadAsync(url);
-        else await fetch(url).then((r) => r.blob());
-      } catch (error) {
-        // Whatever needs it asks again later, and says so if it still fails.
-        console.warn(`Could not preload ${file.path}:`, error);
+      // A dropped connection is common on weak Wi-Fi: try a few times, waiting longer each time.
+      for (let attempt = 1; ; attempt++) {
+        try {
+          if (file.path.endsWith('.glb')) await new THREE.FileLoader().setResponseType('arraybuffer').loadAsync(url);
+          else await fetch(url).then((r) => r.blob());
+          break;
+        } catch (error) {
+          if (attempt === 4) {
+            // Whatever needs it asks again later, and says so if it still fails.
+            console.warn(`Could not preload ${file.path}:`, error);
+            break;
+          }
+          await new Promise((resolve) => setTimeout(resolve, attempt * 700));
+        }
       }
       done += file.bytes;
       progress(total ? done / total : 1);
     }
   };
-  await Promise.all(Array.from({ length: 6 }, worker));
+  await Promise.all(Array.from({ length: 16 }, worker));
 }

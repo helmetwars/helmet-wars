@@ -145,7 +145,7 @@ for (const s of [1, -1]) {
   stone('hw_dune_jars', -14, -15, [1.7, 1.5, 1.7]);
   stone('hw_dune_jars', -23, 12.5, [1.7, 1.5, 1.7]);
   stone('hw_dune_jars', 1.5, -21, [1.7, 1.5, 1.7]);
-  stone('hw_dune_cactus', -36, -35, [1.1, 2.6, 1.1]);
+  stone('hw_dune_cactus', -30, -37, [1.1, 2.6, 1.1]);
   stone('hw_dune_cactus', 36, -14, [1.1, 2.6, 1.1]);
   stone('hw_dune_cactus', -14, 31, [1.1, 2.6, 1.1]);
   // Fallen walls.
