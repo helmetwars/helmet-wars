@@ -128,7 +128,7 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 - Second playable map **Sunscorch** (`shared/game-config/maps/dunes.ts`, desert theme, same from both ends): a temple with crossing tunnels and an open shaft, two tunnelled mesas, rope bridges, a gatehouse, a village with walkable roofs, two watchtowers with ladders and ziplines, oases, pyramids beyond the walls. Sixteen new Blender models (`tools/blender/desert_assets.py`, `assets/environments/dunes/`); long surfaces repeat a model instead of stretching it (`tiled` in `kit.ts`). Keep real lights to four or fewer (each one costs frame rate): 53 to 56 fps against 60 on Scrapyard in the same headless test. Routes, ladders, ziplines, art-against-collision and bot matches are tested. Not played by a person; balance and sightlines unreviewed. `npm run nav` after any change.
 - Loading screen (`index.html`, `preload.ts`): every model and picture is fetched and both maps built before the menu appears.
 - Live at https://helmet-wars.vercel.app (owner's Vercel account, static build only). Deploy: `npm run build`, copy `client/dist/` into `deploy/helmet-wars/`, then `npx vercel deploy --prod` from there. **Online rooms do not work there** (no game server), and the admin code ships in the build.
-- Code: private GitHub repository `helmet-wars`.
+- Code: private GitHub repository `helmetwars/helmet-wars` (moved from `rb1-com` on 2026-11-28 at the owner's request).
 
 ### Phone controls (owner's request, 2026-11-28)
 
