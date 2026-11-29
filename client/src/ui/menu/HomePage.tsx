@@ -2,6 +2,7 @@ import { ABILITIES, COSMETICS, HELMETS, PASS_REWARDS, QUESTS, XP_PER_LEVEL, cosm
 import { useEffect, useState } from 'react';
 import { claimDaily, levelOf } from '../../game/core/progress';
 import { Icon } from '../icons';
+import { QuickMaps } from './QuickMaps';
 import { Bar, Currency, ItemArt, Panel, Picture, RewardArt, equip, owns, rewardName, type MenuProps } from './common';
 
 function untilMidnight(): string {
@@ -37,6 +38,8 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
     const timer = setInterval(() => setLeft(untilMidnight()), 30000);
     return () => clearInterval(timer);
   }, []);
+  /** Quick play is asking which map. */
+  const [choosing, setChoosing] = useState(false);
   const { level, xp } = levelOf(profile);
   const { wallet } = profile;
   const rewards = PASS_REWARDS.map((reward, i) => ({ reward, level: i + 1 }))
@@ -68,7 +71,18 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
         </p>
       </div>
 
-      <button className="quick display" disabled={loading} onClick={() => start('ffa')}>
+      {choosing && (
+        <QuickMaps
+          last={settings.map}
+          close={() => setChoosing(false)}
+          pick={(map) => {
+            change({ map });
+            start('ffa');
+          }}
+        />
+      )}
+
+      <button className="quick display" disabled={loading} onClick={() => setChoosing(true)}>
         <i className="badge">
           <Icon name="play" />
         </i>

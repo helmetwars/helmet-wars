@@ -136,6 +136,8 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 - The match display shrinks and moves out from under the thumbs; menus use the scrolling layout; portrait shows a turn-sideways notice; phones start on medium graphics without shadows.
 - No aim assist (it would change fairness: ask the owner). Tested only with an emulated 844 x 390 touch screen in headless Chrome: **not on a real phone**, so feel, button sizes, frame rate, iPhone full screen and sound are unconfirmed.
 
+- Quick play (home and Play page) first asks which map, with the last one highlighted and a Surprise me choice (owner's request, 2026-11-28). Mode cards and the custom room keep using the saved map.
+
 ## How the map is built
 
 `shared/game-config/maps/scrapyard.ts` places collision and model together. `scrapyard-structures.json` holds sizes used by both the map and Blender (warehouses, crane deck). After a map change: `npm run check`, `npm run blueprint`, then `npm run screenshots` (dev server running).

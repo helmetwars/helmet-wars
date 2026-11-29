@@ -1,11 +1,15 @@
+import { useState } from 'react';
 import { MODES, NET, type ModeId } from '@helmet-wars/shared';
 import { Icon, type IconName } from '../icons';
 import { MapCards } from './choices';
+import { QuickMaps } from './QuickMaps';
 import { TeamChoice, Title, type MenuProps } from './common';
 
 const LIST: [ModeId, IconName][] = [['ffa', 'crown'], ['teams', 'people'], ['hill', 'pin'], ['capture', 'flag'], ['boss', 'crown'], ['snipers', 'target'], ['tools', 'pickaxe'], ['custom', 'settings']];
 
 export function PlayPage({ settings, change, open, loading, play, online }: MenuProps) {
+  /** Quick play is asking which map. */
+  const [choosing, setChoosing] = useState(false);
   return (
     <>
       <Title name="Play" note="Jump into a match, or set up your own." />
@@ -61,7 +65,18 @@ export function PlayPage({ settings, change, open, loading, play, online }: Menu
 
       {MODES[settings.mode].teams && <TeamChoice settings={settings} change={change} />}
 
-      <button className="primary quick-play display" disabled={loading} onClick={() => (settings.mode === 'custom' ? open('room') : play(true))}>
+      {choosing && (
+        <QuickMaps
+          last={settings.map}
+          close={() => setChoosing(false)}
+          pick={(map) => {
+            change({ map });
+            play(true);
+          }}
+        />
+      )}
+
+      <button className="primary quick-play display" disabled={loading} onClick={() => (settings.mode === 'custom' ? open('room') : setChoosing(true))}>
         <Icon name="play" /> Quick play
       </button>
       <p className="quick-note">

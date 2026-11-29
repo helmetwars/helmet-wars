@@ -1316,3 +1316,24 @@ button.flat.danger { border-color: #d83a30; color: #ff9a90; }
   .touch .redeploy .swap img, .touch .redeploy .swap .picture-wait { height: 36px; }
   .touch .redeploy .swap.helmets img, .touch .redeploy .swap.helmets .picture-wait { height: 44px; }
 }
+
+/* Quick play: which map? */
+.closer.quick-maps .panel { width: 760px; gap: 16px; animation: stamp 0.28s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.quick-maps h2 { font-size: 36px; text-transform: uppercase; }
+.quick-maps .places { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; width: 100%; }
+.quick-maps .places button { position: relative; height: 230px; padding: 0; border-radius: 14px; overflow: hidden; border: 3px solid var(--line); text-align: left; color: var(--off-white); transition: transform 0.12s, border-color 0.12s; }
+.quick-maps .places button:hover, .quick-maps .places button:focus-visible { border-color: #fff; transform: translateY(-4px); }
+.quick-maps .places button.last { border-color: var(--orange-lit); }
+.quick-maps img { width: 100%; height: 100%; object-fit: cover; }
+.quick-maps .places b, .quick-maps .places small { position: absolute; left: 14px; text-shadow: 0 1px 6px #000, 0 0 3px #000; }
+.quick-maps .places b { bottom: 30px; font-size: 32px; text-transform: uppercase; }
+.quick-maps .places small { bottom: 10px; font: 600 14px system-ui, sans-serif; }
+.closer .panel .surprise { width: 300px; height: 50px; font-size: 21px; }
+.stage.compact .closer.quick-maps .panel { width: min(760px, 94%); }
+@media (max-height: 640px) {
+  .touch .closer.quick-maps .panel { zoom: 0.62; }
+}
+
+/* In the scrolling layout, pop-up boxes still cover the screen, and the admin button sits at the end. */
+.stage.compact .screen > .closer, .stage.compact .screen > .celebrate { position: fixed; inset: 0; width: auto; height: auto; }
+.stage.compact > .admin-code { position: static; translate: none; flex-shrink: 0; justify-content: center; margin: 12px auto; }
