@@ -190,7 +190,8 @@ export class Arena {
     );
     this.world = createPracticeState(map);
     this.rng = createRng(seed * 31 + 7);
-    this.throwers = options.difficulty !== 'easy';
+    // Where there are no grenades to find, the bots have none either.
+    this.throwers = options.difficulty !== 'easy' && map.items.some((i) => i.kind === 'frag');
     // People get the side they asked for while it has room; everyone else fills the smaller side.
     const half = Math.ceil((people.length + bots) / 2);
     const sizes = [0, 0];

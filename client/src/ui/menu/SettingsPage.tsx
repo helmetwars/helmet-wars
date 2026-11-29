@@ -10,7 +10,7 @@ type Section = 'general' | 'controls' | 'audio' | 'graphics' | 'access' | 'accou
 
 export const CONTROLS: [string, string][] = [
   ['Move (runs forward)', 'W A S D'], ['Aim (hold)', 'Shift / right click'], ['Jump', 'Space'], ['Slide / hold breath', 'C / Ctrl'], ['Shoot', 'Left click / F'],
-  ['Scope zoom', 'Wheel'], ['Weapons', '1 · 2 · wheel'], ['Grenade', 'Q'], ['Tool swing', 'V'], ['Helmet ability', 'X'], ['Emote', 'B'], ['Reload', 'R'],
+  ['Scope zoom', 'Wheel'], ['Weapons', '1 · 2 · wheel'], ['Tool swing', 'V'], ['Helmet ability', 'X'], ['Emote', 'B'], ['Reload', 'R'],
   ['Zipline', 'E'], ['Large map', 'M'], ['Change camera view', 'T'], ['Day / evening', 'L'], ['Pause', 'Esc'],
 ];
 

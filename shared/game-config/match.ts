@@ -13,7 +13,7 @@ export interface MatchConfig {
   killPlaneY: number;
   /** Everyone keeps the first weapon: no switching. */
   singleWeapon?: boolean;
-  /** Health creeps back after a while without being hit. Absent: only medkits heal. */
+  /** Health creeps back after a while without being hit. Absent: only eliminations heal. */
   recovery?: HealthRecovery;
 }
 
@@ -23,9 +23,9 @@ export interface HealthRecovery {
   perSecond: number;
 }
 
-export type HealthMode = 'medkits' | 'recover';
+export type HealthMode = 'kills' | 'recover';
 export const HEALTH_MODES: Record<HealthMode, { name: string; note: string; recovery?: HealthRecovery }> = {
-  medkits: { name: 'Medkits only', note: 'Lost health stays lost until you pick up a health pack or stand on the healing station.' },
+  kills: { name: 'Eliminations only', note: 'Lost health comes back only when you eliminate someone.' },
   recover: { name: 'Recovers', note: 'Health also climbs back by itself after 5 s without being hit.', recovery: { delay: 5, perSecond: 6 } },
 };
 

@@ -53,8 +53,8 @@ describe('health modes', () => {
     return s.health;
   };
 
-  it('keeps health where it is with medkits only', () => {
-    expect(wait('medkits', 30)).toBe(65);
+  it('keeps health where it is with eliminations only', () => {
+    expect(wait('kills', 30)).toBe(65);
   });
 
   it('recovers after a pause, up to full', () => {
@@ -64,7 +64,7 @@ describe('health modes', () => {
   });
 
   it('applies the same rule inside a match', () => {
-    for (const [mode, healed] of [['medkits', false], ['recover', true]] as const) {
+    for (const [mode, healed] of [['kills', false], ['recover', true]] as const) {
       const match = new Match(SCRAPYARD, { ...FREE_FOR_ALL, recovery: HEALTH_MODES[mode].recovery }, 3);
       const player = match.addPlayer('a', 'A');
       player.health = 40;

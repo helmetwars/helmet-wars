@@ -95,7 +95,7 @@ export class Skirmish {
     },
   ) {
     const seed = options.seed ?? 1;
-    const recovery = HEALTH_MODES[options.health ?? 'medkits'].recovery;
+    const recovery = HEALTH_MODES[options.health ?? 'recover'].recovery;
     const mode = MODES[options.mode ?? 'ffa'];
     const config = options.config ?? BOT_BATTLE;
     const scoreLimit = options.config ? config.scoreLimit : mode.scoreLimit;
@@ -105,7 +105,8 @@ export class Skirmish {
     const yours = mode.teams ? (options.team ?? (createRng(seed * 17 + 3)() < 0.5 ? 0 : 1)) : null;
     this.you = this.match.addPlayer(YOU, options.name ?? 'You', { external: true, helmet: options.helmet, team: yours, loadout: options.loadout });
     // Easy bots do not use grenades.
-    this.throwers = options.difficulty !== 'easy';
+    // Where there are no grenades to find, the bots have none either.
+    this.throwers = options.difficulty !== 'easy' && map.items.some((i) => i.kind === 'frag');
     const sizes = [yours === 0 ? 1 : 0, yours === 1 ? 1 : 0];
     /** Each bot joins the smaller side; on a tie, the side against you. */
     const side = () => {

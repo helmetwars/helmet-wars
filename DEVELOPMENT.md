@@ -138,6 +138,12 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 
 - Quick play (home and Play page) first asks which map, with the last one highlighted and a Surprise me choice (owner's request, 2026-11-28). Mode cards and the custom room keep using the saved map.
 
+### Ammo only (owner's request, 2026-11-28)
+
+- The only pickups are ammo packs: health, shield, speed, jump, damage, armor, the Overlord pickup, grenades and the healing station are gone from every map as played (`PICKUPS` in `maps/index.ts`; the map files still place them). Crates and locked chests drop ammo. Bots have no grenades. The Overlord remains only as the Boss battle's boss.
+- Health now recovers by default (5 s without being hit); the other choice is "Eliminations only". **A balance change, not playtested.**
+- Overlapping faces in the Sunscorch models were removed (they flickered), and two walls and a crate that sat inside other objects were moved.
+
 ## How the map is built
 
 `shared/game-config/maps/scrapyard.ts` places collision and model together. `scrapyard-structures.json` holds sizes used by both the map and Blender (warehouses, crane deck). After a map change: `npm run check`, `npm run blueprint`, then `npm run screenshots` (dev server running).

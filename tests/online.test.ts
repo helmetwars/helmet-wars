@@ -21,7 +21,7 @@ const open = { ...SCRAPYARD, solids: SCRAPYARD.solids.filter((s) => s.min.y < -0
 const input = (patch: Partial<NetInput> = {}): NetInput => ({ ...emptyInput(), aimYaw: 0, aimPitch: 0, interact: false, toss: false, melee: false, ...patch });
 const person = (id: string) => ({ id, name: id, helmet: 'striker' as const, loadout: ['ripper', 'sidekick'] as const });
 const arena = (mode: 'ffa' | 'teams' = 'ffa', bots = 0) =>
-  new Arena(open, [person('a'), person('b')], { mode, difficulty: 'normal', bots, health: 'medkits', seed: 3 });
+  new Arena(open, [person('a'), person('b')], { mode, difficulty: 'normal', bots, health: 'kills', seed: 3 });
 
 /** Stands two people facing each other in open ground, ready to fight. */
 function faceOff(game: Arena) {

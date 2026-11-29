@@ -4201,7 +4201,7 @@
       "productionFile": "assets/environments/dunes/hw_dune_temple.glb",
       "dimensions": {
         "widthX": 4,
-        "heightY": 3.4,
+        "heightY": 3.38,
         "depthZ": 4
       },
       "triangles": 4984,
@@ -4220,7 +4220,7 @@
       "dependencies": [
         "shared/constants/materials.json"
       ],
-      "fileBytes": 285600
+      "fileBytes": 285684
     },
     {
       "id": "hw_dune_deck",
@@ -4313,7 +4313,7 @@
       "dependencies": [
         "shared/constants/materials.json"
       ],
-      "fileBytes": 39108
+      "fileBytes": 39192
     },
     {
       "id": "hw_dune_stairs",
@@ -4355,8 +4355,8 @@
       "productionFile": "assets/environments/dunes/hw_dune_ramp.glb",
       "dimensions": {
         "widthX": 8,
-        "heightY": 4.035,
-        "depthZ": 6.011
+        "heightY": 4.064,
+        "depthZ": 5.99
       },
       "triangles": 736,
       "materials": [
@@ -4375,7 +4375,7 @@
       "dependencies": [
         "shared/constants/materials.json"
       ],
-      "fileBytes": 45464
+      "fileBytes": 45496
     },
     {
       "id": "hw_dune_rail",
@@ -4446,11 +4446,11 @@
       "sourceFile": "tools/blender/desert_assets.py",
       "productionFile": "assets/environments/dunes/hw_dune_wall.glb",
       "dimensions": {
-        "widthX": 8.39,
+        "widthX": 8,
         "heightY": 5,
         "depthZ": 1
       },
-      "triangles": 2564,
+      "triangles": 2388,
       "materials": [
         "HW_Sandstone",
         "HW_SandstoneDark",
@@ -4467,7 +4467,7 @@
       "dependencies": [
         "shared/constants/materials.json"
       ],
-      "fileBytes": 153680
+      "fileBytes": 143440
     },
     {
       "id": "hw_dune_boulder",

@@ -14,7 +14,7 @@ const FILL: Partial<Record<SolidKind, string>> = {
 };
 
 /** The only pickups worth finding on a map. */
-const SHOWN: ItemKind[] = ['health', 'shield', 'ammo', 'golden'];
+const SHOWN: ItemKind[] = ['ammo'];
 
 /** The yard itself never changes, so it is drawn once, from the same data as the collision. */
 function drawYard(id: MapId): HTMLCanvasElement {
@@ -94,12 +94,7 @@ export function Minimap({ state, large }: { state: MapState; large: boolean }) {
     };
     for (const p of state.pickups) {
       if (!SHOWN.includes(p.kind)) continue;
-      if (p.kind !== 'golden') {
-        dot(p.x, p.z, 7, ITEMS[p.kind].color);
-        continue;
-      }
-      dot(p.x, p.z, 12, ITEMS.golden.color);
-      text('\u2605', at(p.x), at(p.z), 19 * k, '#ffffff');
+      dot(p.x, p.z, 7, ITEMS[p.kind].color);
     }
     if (large) {
       // A short key along the bottom, on its own strip.
@@ -111,7 +106,7 @@ export function Minimap({ state, large }: { state: MapState; large: boolean }) {
         g.arc(x, PIXELS - 22, 8, 0, Math.PI * 2);
         g.fillStyle = ITEMS[kind].color;
         g.fill();
-        text(kind === 'golden' ? 'Overlord' : kind[0]!.toUpperCase() + kind.slice(1), x + 58, PIXELS - 21, 17, '#ffffff');
+        text(ITEMS[kind].name, x + 70, PIXELS - 21, 17, '#ffffff');
       });
     }
 

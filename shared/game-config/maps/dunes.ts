@@ -149,10 +149,10 @@ for (const s of [1, -1]) {
   stone('hw_dune_cactus', 36, -14, [1.1, 2.6, 1.1]);
   stone('hw_dune_cactus', -14, 31, [1.1, 2.6, 1.1]);
   // Fallen walls.
-  tiled('barrier', 'hw_dune_boulder', range(-31, -30), [0, 1.4], range(-6, -1));
-  tiled('barrier', 'hw_dune_boulder', range(10, 15), [0, 1.4], range(-12.6, -11.4));
+  tiled('barrier', 'hw_dune_boulder', range(-34.5, -33.5), [0, 1.4], range(-12, -7));
+  tiled('barrier', 'hw_dune_boulder', range(7, 11), [0, 1.4], range(-13, -11.8));
   crate(s * -16.5, s * -22, 2.4);
-  crate(s * 35, s * -3, 2.4);
+  crate(s * 35.5, s * 1.5, 2.4);
   crate(s * -6.5, s * 22, 2.2);
 
   // Obelisks, palms and fires.

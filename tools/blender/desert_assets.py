@@ -42,7 +42,8 @@ def rock():
     """A block of layered sandstone, 4 x 3.4 x 4: bands of colour, ledges and a few broken stones."""
     a = Asset("hw_dune_rock")
     rng = random.Random(7)
-    a.box((3.6, 3.6, 3.36), (0, 0, 1.69), DEEP)
+    # Kept well inside the slabs, so no two faces share a plane and flicker.
+    a.box((3.4, 3.4, 3.34), (0, 0, 1.68), DEEP)
     z = 0.0
     for height, mat, inset in ((0.62, DEEP, 0.0), (0.5, ROCK, 0.1), (0.2, STONE, 0.02), (0.78, ROCK, 0.12), (0.18, DEEP, 0.04), (0.62, STONE, 0.14), (0.5, ROCK, 0.0)):
         # Each band is a few slabs, none quite flush with its neighbours.
@@ -67,7 +68,7 @@ def rock():
 def temple():
     """Carved temple blockwork, 4 x 3.4 x 4: a plinth, courses of stone, pilasters and a tiled band."""
     a = Asset("hw_dune_temple")
-    a.box((3.6, 3.6, 3.36), (0, 0, 1.68), DARK)
+    a.box((3.5, 3.5, 3.34), (0, 0, 1.68), DARK)
     a.box((4.0, 4.0, 0.34), (0, 0, 0.17), DARK, bevel=0.06)
 
     def dressed(at, size, half):
@@ -86,13 +87,15 @@ def temple():
         for i in range(8):
             x = -half + 0.55 + i * (half * 2 - 1.1) / 7
             a.box(size(0.24, 0.06, 0.2), at(x, 0.05, 2.72), TILE, bevel=0.015)
-        a.box(size(half * 2, 0.3, 0.46), at(0, 0.15, 3.17), LIGHT, bevel=0.05)
+        # Between the pilasters and just behind their faces.
+        a.box(size(half * 2 - 1.04, 0.3, 0.44), at(0, 0.19, 3.16), LIGHT, bevel=0.05)
 
     faces(a, 2.0, dressed)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            a.box((0.52, 0.52, 3.4), (sx * 1.74, sy * 1.74, 1.7), LIGHT, bevel=0.07)
-            a.box((0.6, 0.6, 0.18), (sx * 1.7, sy * 1.7, 2.86), DARK, bevel=0.03)
+            # Standing on the plinth, the band around each a touch prouder than the pillar.
+            a.box((0.5, 0.5, 3.04), (sx * 1.73, sy * 1.73, 1.86), LIGHT, bevel=0.07)
+            a.box((0.56, 0.56, 0.18), (sx * 1.72, sy * 1.72, 2.86), DARK, bevel=0.03)
     return a.finish()
 
 
@@ -132,7 +135,7 @@ def adobe():
 def roof():
     """A flat plank roof, 4 x 0.4 x 4, with a stone rim."""
     a = Asset("hw_dune_roof")
-    a.box((4.0, 4.0, 0.18), (0, 0, 0.09), WOODDARK)
+    a.box((3.7, 3.7, 0.18), (0, 0, 0.1), WOODDARK)
     for i in range(10):
         a.box((3.7, 0.36, 0.14), (0, -1.71 + i * 0.38, 0.32), WOOD if i % 2 else WOODDARK, bevel=0.025)
     for s in (-1, 1):
@@ -164,17 +167,19 @@ def stairs():
 def ramp():
     """8 long x 6 wide x 4 high, rising toward +X: packed sand and paving between stone kerbs."""
     a = Asset("hw_dune_ramp")
-    a.prism([(-4, 0), (4, 0), (4, 3.96)], -2.78, 2.78, STONE, axis="y")
+    # The core slope sits just under the paving, never level with it.
+    a.prism([(-4, 0), (4, 0), (4, 3.88)], -2.72, 2.72, STONE, axis="y")
     angle = math.atan2(4, 8)
     for i in range(10):
         t = (i + 0.5) / 10
-        a.box((0.78, 5.0, 0.06), (-4 + 8 * t, 0, 4 * t - 0.035), LIGHT if i % 2 else SAND, bevel=0.015, rot=(0, -angle, 0))
+        a.box((0.74, 5.0, 0.1), (-4 + 8 * t, 0, 4 * t - 0.055), LIGHT if i % 2 else SAND, bevel=0.015, rot=(0, -angle, 0))
     for y in (-2.86, 2.86):
-        a.prism([(-4, 0), (4, 0), (4, 4.0), (-4, 0.22)], y - 0.14, y + 0.14, DARK, axis="y", bevel=0.04)
+        edge = math.copysign(2.84, y)
+        a.prism([(-4, 0), (4, 0), (4, 4.0), (-4, 0.22)], edge - 0.12, edge + 0.12, DARK, axis="y", bevel=0.04)
         for k in range(3):
             x = -2.0 + k * 2.4
             z = (x + 4) / 8 * 4
-            a.box((1.3, 0.32, 0.5), (x, y * 0.995, max(0.26, z - 1.0)), ROCK, bevel=0.05)
+            a.box((1.3, 0.28, 0.5), (x, math.copysign(2.855, y), max(0.28, z - 1.0)), ROCK, bevel=0.05)
     return a.finish()
 
 
@@ -213,11 +218,13 @@ def wall():
         for row in range(4):
             for k in range(6):
                 x = -3.45 + k * 1.38 + (0.35 if row % 2 else 0)
-                if abs(x) < 3.9 and (row + k) % 3 == 0:
+                # Never past the end of the section, where the next one begins.
+                if abs(x) + 0.55 <= 3.98 and (row + k) % 3 == 0:
                     a.box((1.1, 0.06, 0.52), (x, s * 0.37, 1.1 + row * 0.62), LIGHT if row % 2 else ROCK, bevel=0.03)
     for x in (-3.65, 0, 3.65):
-        a.box((0.7, 1.0, 4.5), (x, 0, 2.25), LIGHT, bevel=0.07)
-        a.box((0.78, 1.0, 0.24), (x, 0, 4.42), DARK, bevel=0.04)
+        # Stops where its cap begins: sharing faces made the tops flicker.
+        a.box((0.68, 0.98, 4.3), (x, 0, 2.15), LIGHT, bevel=0.07)
+        a.box((0.7, 1.0, 0.24), (x, 0, 4.42), DARK, bevel=0.04)
     for i in range(5):
         a.box((0.9, 0.7, 0.46), (-2.9 + i * 1.45, 0, 4.52), STONE, bevel=0.05)
     for x in (-3.65, 0, 3.65):

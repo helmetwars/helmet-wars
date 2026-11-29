@@ -55,7 +55,7 @@ export interface Settings {
   movement: MovementOverrides;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'medkits', admin: false, volume: { master: 0.8, music: 0.35, effects: 0.8 }, cheats: NO_CHEATS, brightness: 1, shadows: true, glow: true, extraShading: false, dusk: false, movement: {} };
+export const DEFAULT_SETTINGS: Settings = { sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', admin: false, volume: { master: 0.8, music: 0.35, effects: 0.8 }, cheats: NO_CHEATS, brightness: 1, shadows: true, glow: true, extraShading: false, dusk: false, movement: {} };
 
 const KEY = 'helmet-wars.settings';
 

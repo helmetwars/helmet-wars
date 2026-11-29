@@ -82,7 +82,7 @@ describe('helmet abilities', () => {
   });
 
   it('predicts a dash online exactly as the server applies it', () => {
-    const game = new Arena(open, [{ id: 'a', name: 'a', helmet: 'striker', loadout: ['ripper', 'sidekick'] }], { mode: 'ffa', difficulty: 'normal', bots: 0, health: 'medkits' });
+    const game = new Arena(open, [{ id: 'a', name: 'a', helmet: 'striker', loadout: ['ripper', 'sidekick'] }], { mode: 'ffa', difficulty: 'normal', bots: 0, health: 'kills' });
     const body = createBody(JSON.parse(JSON.stringify(game.snapshot('a').you!.move)));
     const items = createPracticeState(open);
     for (let i = 1; i <= 60; i++) {

@@ -181,7 +181,7 @@ describe('Boss battle', () => {
 
 describe('bots in the new modes', () => {
   it.each(['hill', 'capture', 'boss'] as const)('plays a whole %s match online without breaking', (mode) => {
-    const game = new Arena(SCRAPYARD, [{ id: 'a', name: 'a', helmet: 'striker', loadout: ['ripper', 'sidekick'] }], { mode, difficulty: 'hard', bots: 7, health: 'medkits', seed: 11 });
+    const game = new Arena(SCRAPYARD, [{ id: 'a', name: 'a', helmet: 'striker', loadout: ['ripper', 'sidekick'] }], { mode, difficulty: 'hard', bots: 7, health: 'kills', seed: 11 });
     let ticks = 0;
     for (; ticks < 100 * 60 && !game.match.ended; ticks++) game.step();
     const { match } = game;

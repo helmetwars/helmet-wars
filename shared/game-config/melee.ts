@@ -24,8 +24,8 @@ export const MELEE = {
 export type CrateLock = 'pry' | 'smash' | 'chop' | 'dig';
 
 export const LOCKS: Record<CrateLock, { name: string; tools: readonly ToolId[]; needs: string; loot: readonly [ItemKind, ItemKind]; color: string }> = {
-  pry: { name: 'Supply crate', tools: ['crowbar'], needs: 'a Crowbar', loot: ['ammo', 'shield'], color: '#3d8bff' },
-  smash: { name: 'Strongbox', tools: ['wrench', 'hammer', 'bat'], needs: 'a Wrench, Hammer or Bat', loot: ['armor', 'health'], color: '#ff5a3c' },
-  chop: { name: 'Timber chest', tools: ['axe', 'katana'], needs: 'an Axe or Katana', loot: ['speed', 'jump'], color: '#47d16c' },
-  dig: { name: 'Ore box', tools: ['pickaxe', 'shovel'], needs: 'a Pickaxe or Shovel', loot: ['damage', 'frag'], color: '#c27bff' },
+  pry: { name: 'Supply crate', tools: ['crowbar'], needs: 'a Crowbar', loot: ['ammo', 'ammo'], color: '#3d8bff' },
+  smash: { name: 'Strongbox', tools: ['wrench', 'hammer', 'bat'], needs: 'a Wrench, Hammer or Bat', loot: ['ammo', 'ammo'], color: '#ff5a3c' },
+  chop: { name: 'Timber chest', tools: ['axe', 'katana'], needs: 'an Axe or Katana', loot: ['ammo', 'ammo'], color: '#47d16c' },
+  dig: { name: 'Ore box', tools: ['pickaxe', 'shovel'], needs: 'a Pickaxe or Shovel', loot: ['ammo', 'ammo'], color: '#c27bff' },
 };

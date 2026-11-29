@@ -62,7 +62,7 @@ interface Room {
   over: number;
 }
 
-const DEFAULTS: RoomSettings = { mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 3, health: 'medkits' };
+const DEFAULTS: RoomSettings = { mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 3, health: 'recover' };
 
 /** Never trust what arrives: names are trimmed, and everything else must be something real. */
 export function cleanProfile(raw: unknown): NetProfile {

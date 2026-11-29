@@ -186,19 +186,21 @@ export function Hud({ hud }: { hud: HudState }) {
       </div>
 
       <div className="arsenal">
-        <div className={grenade.count ? 'grenades' : 'grenades none'}>
-          <span>
-            <small>Grenades</small>
-            <b className="display">{grenade.count ? grenade.name : 'None'}</b>
-          </span>
-          {Array.from({ length: Math.max(GRENADE_RULES.perLife, grenade.count) }, (_, i) => (
-            <i key={i} className={i < grenade.count ? 'full' : ''}>
-              <Picture look={{ grenade: grenade.kind }} />
-            </i>
-          ))}
-          <strong className="display">{grenade.count}</strong>
-          <kbd>Q</kbd>
-        </div>
+        {grenade.count > 0 && (
+          <div className={grenade.count ? 'grenades' : 'grenades none'}>
+            <span>
+              <small>Grenades</small>
+              <b className="display">{grenade.count ? grenade.name : 'None'}</b>
+            </span>
+            {Array.from({ length: Math.max(GRENADE_RULES.perLife, grenade.count) }, (_, i) => (
+              <i key={i} className={i < grenade.count ? 'full' : ''}>
+                <Picture look={{ grenade: grenade.kind }} />
+              </i>
+            ))}
+            <strong className="display">{grenade.count}</strong>
+            <kbd>Q</kbd>
+          </div>
+        )}
         {hud.toolsOnly ? (
           <div className="ammo brawl">
             <span>

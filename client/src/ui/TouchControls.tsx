@@ -136,9 +136,11 @@ export function TouchControls({ input, hud, pause }: { input: PlayerInput; hud: 
       <Button input={input} action="reload" className="reload" label="Reload" />
       <Button input={input} action={other} className="swap" label="Swap gun" icon="gun" off={hud.weapons.length < 2} />
       <Button input={input} action="melee" className="melee" label="Tool" icon="wrench" />
-      <Button input={input} action="grenade" className="grenade" label="Grenade" off={!hud.grenade.count}>
-        <span>Nade {hud.grenade.count}</span>
-      </Button>
+      {hud.grenade.count > 0 && (
+        <Button input={input} action="grenade" className="grenade" label="Grenade">
+          <span>Nade {hud.grenade.count}</span>
+        </Button>
+      )}
       <Button input={input} action="ability" className={hud.ability.wait > 0 ? 'ability-button waiting' : 'ability-button'} label={hud.ability.name} icon="bolt">
         <span>{hud.ability.wait > 0 ? hud.ability.wait : hud.ability.name}</span>
       </Button>

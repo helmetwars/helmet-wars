@@ -11,13 +11,11 @@ const SWITCHES: [keyof Cheats, string, string][] = [
   ['freeze', 'Freeze bots', 'They stand still and hold fire'],
   ['speed', 'Super speed', 'Run much faster'],
   ['jump', 'Super jump', 'Jump much higher'],
-  ['grenades', 'Endless grenades', 'Q as often as you like'],
   ['ability', 'No ability cooldown', 'X is always ready'],
 ];
 
 const ACTIONS: [AdminAction, string][] = [
-  ['wipe', 'Eliminate all bots'], ['heal', 'Full health and shield'], ['overlord', 'Become Overlord'],
-  ['frag', 'Give frags'], ['impulse', 'Give impulse'], ['smoke', 'Give smoke'],
+  ['wipe', 'Eliminate all bots'], ['heal', 'Full health'],
 ];
 
 type Settings = Pick<MenuProps, 'settings' | 'change'>;

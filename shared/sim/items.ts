@@ -238,7 +238,8 @@ export function collectItems(map: MapDefinition, s: PracticeState, feet: Vec3 | 
   return events;
 }
 
-const DROPS: ItemKind[] = ['health', 'shield', 'speed', 'jump', 'ammo', 'armor'];
+/** What a broken crate leaves behind. */
+const DROPS: ItemKind[] = ['ammo'];
 
 /** Damages a crate or barrel; barrels explode and can set each other off. */
 function hurt(

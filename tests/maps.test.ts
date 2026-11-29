@@ -30,14 +30,16 @@ describe.each(Object.keys(MAPS) as (keyof typeof MAPS)[])('the %s map', (id) => 
     expect(map.spawns.length).toBeGreaterThanOrEqual(8);
     expect(map.nav.length).toBeGreaterThan(40);
     expect(map.destructibles.filter((d) => d.kind === 'chest')).toHaveLength(4);
-    expect(map.items.some((i) => i.kind === 'golden')).toBe(true);
+    // Only ammo lies about, and nothing heals you but your own play.
+    expect([...new Set(map.items.map((i) => i.kind))]).toEqual(['ammo']);
+    expect(map.stations).toEqual([]);
     const ids = new Set(map.nav.map((n) => n.id));
     for (const n of map.nav) for (const link of n.links) expect(ids.has(link)).toBe(true);
   });
 
   it.each(['ffa', 'teams', 'hill', 'capture', 'boss'] as ModeId[])('lets bots fight a %s match', (mode) => {
     const practice = createPracticeState(map);
-    const game = new Skirmish(map, practice, { mode, difficulty: 'hard', helmet: 'striker', health: 'medkits', bots: 7, name: 'You', seed: 5 });
+    const game = new Skirmish(map, practice, { mode, difficulty: 'hard', helmet: 'striker', health: 'kills', bots: 7, name: 'You', seed: 5 });
     const move = game.you.move;
     const from = new Map([...game.match.players.values()].map((p) => [p.id, { ...p.move.position }]));
     const far = new Map<string, number>();
@@ -58,7 +60,7 @@ describe.each(Object.keys(MAPS) as (keyof typeof MAPS)[])('the %s map', (id) => 
   });
 
   it('runs online', () => {
-    const arena = new Arena(map, [{ id: 'a', name: 'A', helmet: 'striker', loadout: [] }], { mode: 'ffa', difficulty: 'normal', bots: 3, health: 'medkits', seed: 2 });
+    const arena = new Arena(map, [{ id: 'a', name: 'A', helmet: 'striker', loadout: [] }], { mode: 'ffa', difficulty: 'normal', bots: 3, health: 'kills', seed: 2 });
     for (let i = 0; i < 600; i++) {
       arena.input('a', i + 1, { ...emptyInput(), aimYaw: 0, aimPitch: 0, interact: false, toss: false, melee: false }, arena.tick);
       arena.step();
