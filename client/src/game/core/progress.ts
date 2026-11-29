@@ -1,6 +1,5 @@
 import {
   ACTIVITY_PAY,
-  ADMIN_CODE,
   type MapId,
   PASS_REWARDS,
   PREMIUM,
@@ -15,7 +14,6 @@ import {
   claimQuest,
   createWallet,
   payActivity,
-  redeem,
   type Activity,
   type ModeId,
   type Track,
@@ -152,15 +150,6 @@ export const claimPass = (level: number, track: Track) =>
     if (reward.kind === 'xp') p.bonusXp += reward.amount;
   });
 export const exchangeCurrency = (id: string) => update((p) => void exchange(p.wallet, id));
-/** Redeems a code; true if it was accepted. The admin code also raises your level past the whole pass. */
-export function redeemCode(code: string): boolean {
-  let accepted = false;
-  update((p) => {
-    accepted = redeem(p.wallet, code);
-    if (accepted) p.bonusXp = Math.max(p.bonusXp, 60 * XP_PER_LEVEL);
-  });
-  return accepted;
-}
 export const claimDailyGift = () => update((p) => void claimGift(p.wallet, p.day));
 export const unlockPremium = () => update((p) => void buyPremium(p.wallet));
 export const claimDaily = (id: Activity) => update((p) => void claimQuest(p.wallet, id, p.daily, p.day));
@@ -170,45 +159,3 @@ export function levelOf(p: Profile): { level: number; xp: number } {
   const total = played + p.bonusXp;
   return { level: 1 + Math.floor(total / XP_PER_LEVEL), xp: total % XP_PER_LEVEL };
 }
-
-/** Admin changes to your saved progress. This browser only. */
-export const adminAddMoney = (coins: number, gems: number) =>
-  update((p) => {
-    p.wallet.coins = Math.max(0, p.wallet.coins + coins);
-    p.wallet.gems = Math.max(0, p.wallet.gems + gems);
-  });
-
-export const adminUnlockAll = () => redeemCode(ADMIN_CODE);
-
-/** Sets your level by changing the XP that did not come from playing. */
-export const adminSetLevel = (level: number) =>
-  update((p) => {
-    const played = levelOf({ ...p, bonusXp: 0 });
-    const earned = (played.level - 1) * XP_PER_LEVEL + played.xp;
-    const wanted = (Math.max(1, Math.min(100, Math.round(level))) - 1) * XP_PER_LEVEL;
-    // Never below what playing has already earned.
-    p.bonusXp = Math.max(0, wanted - earned);
-  });
-
-export const adminClaimPass = () => {
-  for (let level = 1; level <= PASS_REWARDS.length; level++) {
-    claimPass(level, 'free');
-    claimPass(level, 'premium');
-  }
-};
-
-/** Daily quests and the daily gift can be taken again. */
-export const adminResetDaily = () =>
-  update((p) => {
-    p.wallet.giftDay = '';
-    p.wallet.claimedQuests = [];
-  });
-
-/** Back to a brand-new player. */
-export const adminResetProgress = () => {
-  try {
-    localStorage.removeItem(KEY);
-  } catch {
-    // Storage can be unavailable; there is then nothing saved to clear.
-  }
-};

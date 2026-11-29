@@ -2,7 +2,6 @@ import { HELMET_IDS } from '../game-config/helmets';
 import { ITEMS, ITEM_RULES as R } from '../game-config/items';
 import { GRENADES, GRENADE_RULES } from '../game-config/grenades';
 import { LOADOUT_OPTIONS } from '../game-config/weapons';
-import type { MovementTuning } from '../game-config/movement';
 import { useAbility } from './abilities';
 import { BOT_BATTLE, DIFFICULTIES, HEALTH_MODES, MODES, type DifficultyId, type HealthMode, type MatchConfig, type ModeId } from '../game-config/match';
 import { emptyInput, type HelmetId, type Vec3, type WeaponId } from '../types';
@@ -10,7 +9,7 @@ import { BotController } from './bots';
 import { botLook, type Look } from './looks';
 import type { HitTarget } from './combat';
 import type { BotGoal } from './match';
-import { createWeaponState, currentWeapon, evolve, magazineOf, resupply, tierFor } from './weapons';
+import { createWeaponState, currentWeapon, evolve, resupply, tierFor } from './weapons';
 import { clamp, createRng, distance, vec3 } from './math';
 import { blastEffect, lobGrenade, stepGrenades, type Blast } from './grenades';
 import { blastDestructibles, damagePlayer, revive, destructibleSolids, type PracticeEvent, type PracticeState, type Shot } from './items';
@@ -20,42 +19,6 @@ import { hasLineOfSight, type MapDefinition } from './world';
 
 export const YOU = 'you';
 
-/** Admin switches for offline matches. An online server has none of these and accepts none. */
-export interface Cheats {
-  god: boolean;
-  ammo: boolean;
-  oneHit: boolean;
-  freeze: boolean;
-  speed: boolean;
-  jump: boolean;
-  grenades: boolean;
-  ability: boolean;
-}
-export const NO_CHEATS: Cheats = { god: false, ammo: false, oneHit: false, freeze: false, speed: false, jump: false, grenades: false, ability: false };
-
-/** Keeps health, ammo, grenades and the ability topped up as the switches ask. Used in practice too. */
-export function applyCheats(cheats: Cheats, practice: PracticeState): void {
-  if (cheats.god) {
-    practice.health = R.maxHealth;
-    practice.sinceHurt = 0;
-  }
-  if (cheats.ammo) {
-    const w = practice.weapon;
-    w.ammo[w.slot] = magazineOf(w);
-    w.reserve[w.slot] = currentWeapon(w).reserve;
-    w.reload = 0;
-  }
-  if (cheats.grenades) practice.carried = GRENADE_RULES.perLife;
-}
-
-/** Movement values with the admin's speed and jump switches applied. */
-export const cheatMovement = (cheats: Cheats, base: MovementTuning): MovementTuning => ({
-  ...base,
-  walkSpeed: base.walkSpeed * (cheats.speed ? 1.7 : 1),
-  sprintSpeed: base.sprintSpeed * (cheats.speed ? 1.7 : 1),
-  jumpVelocity: base.jumpVelocity * (cheats.jump ? 1.6 : 1),
-  doubleJumpVelocity: base.doubleJumpVelocity * (cheats.jump ? 1.6 : 1),
-});
 const NAMES = ['Rivet', 'Bolt', 'Sprocket', 'Crank', 'Torque', 'Gasket', 'Piston'];
 
 /**
@@ -63,9 +26,6 @@ const NAMES = ['Rivet', 'Bolt', 'Sprocket', 'Crank', 'Torque', 'Gasket', 'Piston
  * runs the bots and decides damage, eliminations, score and spawns for everyone.
  */
 export class Skirmish {
-  /** Admin: what is switched on. */
-  cheats: Cheats = NO_CHEATS;
-
   readonly match: Match;
   readonly you: PlayerState;
   private readonly bots: BotController[];
@@ -177,19 +137,6 @@ export class Skirmish {
     return useAbility(this.match, this.you);
   }
 
-  /** Admin: every opponent drops at once. */
-  wipe(): MatchEvent[] {
-    const lethal = this.match.lethal;
-    this.match.lethal = YOU;
-    const events = this.targets().flatMap((t) => {
-      this.match.players.get(t.id)!.protection = 0;
-      return this.match.damage(YOU, t.id, 1);
-    });
-    this.match.lethal = lethal;
-    this.reward(events);
-    return events;
-  }
-
   /** Applies your tool striking an opponent. */
   strike(victimId: string): MatchEvent[] {
     this.you.protection = 0;
@@ -221,13 +168,8 @@ export class Skirmish {
 
   /** Advances the bots one tick. `move` is the player's movement state, already stepped. */
   step(move: MoveState, yaw: number, dt: number): { match: MatchEvent[]; practice: PracticeEvent[]; blasts: Blast[]; push: Vec3 | null } {
-    const { match, practice, you, cheats } = this;
+    const { match, practice, you } = this;
     const own: PracticeEvent[] = [];
-    applyCheats(cheats, practice);
-    match.lethal = cheats.oneHit ? YOU : null;
-    if (cheats.ability) you.abilityWait = 0;
-    // Shots at someone protected do nothing.
-    if (cheats.god) you.protection = Math.max(you.protection, 1);
     if (you.alive) {
       you.move.position = { ...move.position };
       you.move.crouched = move.crouched;
@@ -243,12 +185,12 @@ export class Skirmish {
     match.goals = practice.pickups
       .filter((p) => p.cooldown <= 0 && (p.kind === 'health' || p.kind === 'golden' || p.kind === 'ammo'))
       .map((p) => ({ kind: p.kind as BotGoal, position: p.position }));
-    const inputs = new Map(this.bots.map((b) => [b.playerId, match.ended || cheats.freeze ? emptyInput(match.players.get(b.playerId)?.yaw) : b.update(match, dt)]));
+    const inputs = new Map(this.bots.map((b) => [b.playerId, match.ended ? emptyInput(match.players.get(b.playerId)?.yaw) : b.update(match, dt)]));
     const events = match.step(inputs, dt);
     this.reward(events);
     // A shock slows your own legs too.
     practice.slow = you.slow;
-    if (this.throwers && !match.ended && !cheats.freeze) this.lob(dt);
+    if (this.throwers && !match.ended) this.lob(dt);
     const blasts = stepGrenades(practice, match.solids, dt);
     let push: Vec3 | null = null;
     for (const blast of blasts) {

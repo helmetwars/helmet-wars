@@ -4,7 +4,6 @@ import {
   BotController,
   DIFFICULTIES,
   MELEE,
-  NO_CHEATS,
   Match,
   SCRAPYARD,
   Skirmish,
@@ -223,54 +222,5 @@ describe('skirmish', () => {
     const damage = (victim: string) => game.match.damage(first!.id, victim, 20).find((e) => e.type === 'damage');
     expect(damage(YOU)).toMatchObject({ amount: expected });
     expect(damage(second!.id)).toMatchObject({ amount: 20 });
-  });
-});
-
-describe('admin cheats (offline only)', () => {
-  const start = () => {
-    const practice = createPracticeState(SCRAPYARD);
-    const game = new Skirmish(SCRAPYARD, practice, { difficulty: 'hard', helmet: 'striker', bots: 4, seed: 5 });
-    return { practice, game };
-  };
-  const run = ({ practice, game }: ReturnType<typeof start>, ticks: number) => {
-    for (let i = 0; i < ticks; i++) game.step(game.you.move, 0, TICK_DT);
-    return practice;
-  };
-
-  it('keeps you alive, supplied and ready', () => {
-    const match = start();
-    match.game.cheats = { ...NO_CHEATS, god: true, ammo: true, grenades: true, ability: true };
-    match.practice.health = 5;
-    match.practice.weapon.ammo[0] = 0;
-    match.game.you.abilityWait = 9;
-    run(match, 1);
-    expect(match.practice.health).toBe(125);
-    expect(match.practice.weapon.ammo[0]).toBeGreaterThan(0);
-    expect(match.practice.carried).toBeGreaterThan(0);
-    expect(match.game.you.abilityWait).toBeLessThan(1);
-    expect(match.game.match.damage('bot-0', YOU, 500)).toEqual([]);
-  });
-
-  it('freezes bots where they stand', () => {
-    const match = start();
-    run(match, 30);
-    match.game.cheats = { ...NO_CHEATS, freeze: true };
-    run(match, 60);
-    const at = () => [...match.game.match.players.values()].filter((p) => p.isBot && p.alive).map((p) => `${p.id} ${p.move.position.x.toFixed(2)} ${p.move.position.z.toFixed(2)}`);
-    const before = at();
-    run(match, 60);
-    expect(at()).toEqual(before);
-  });
-
-  it('eliminates with one hit, and all at once', () => {
-    const match = start();
-    const bot = match.game.match.players.get('bot-0')!;
-    bot.protection = 0;
-    match.game.cheats = { ...NO_CHEATS, oneHit: true, freeze: true };
-    run(match, 1);
-    match.game.match.damage(YOU, bot.id, 1);
-    expect(bot.alive).toBe(false);
-    match.game.wipe();
-    expect([...match.game.match.players.values()].filter((p) => p.isBot && p.alive)).toEqual([]);
   });
 });

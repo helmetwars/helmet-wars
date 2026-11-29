@@ -1,4 +1,4 @@
-import { ACTIVITY_PAY, BUNDLES, COSMETICS, RARITIES, DAILY_GIFT, EXCHANGES, PASS_REWARDS, PREMIUM, PREMIUM_REWARDS, QUESTS, WELCOME_GIFT, cosmetic, type Activity, type Reward } from '../game-config/cosmetics';
+import { ACTIVITY_PAY, BUNDLES, RARITIES, DAILY_GIFT, EXCHANGES, PASS_REWARDS, PREMIUM, PREMIUM_REWARDS, QUESTS, WELCOME_GIFT, cosmetic, type Activity, type Reward } from '../game-config/cosmetics';
 
 /**
  * Ownership rules. In the offline prototype the browser keeps the wallet; the online game must
@@ -122,21 +122,5 @@ export function claimGift(w: Wallet, day: string): boolean {
   w.giftDay = day;
   w.coins += DAILY_GIFT.coins;
   w.gems += DAILY_GIFT.gems;
-  return true;
-}
-
-/**
- * The owner's admin code. Typed into Settings it unlocks everything and the Admin page. It is in the
- * game's own files, so anyone could find it: remove admin before any public release.
- */
-export const ADMIN_CODE = '00000';
-
-/** Redeems a code. The admin code gives every item, the premium pass and plenty to spend. */
-export function redeem(w: Wallet, code: string): boolean {
-  if (code.trim() !== ADMIN_CODE) return false;
-  w.owned = COSMETICS.map((c) => c.id);
-  w.premium = true;
-  w.coins = 999999;
-  w.gems = 999999;
   return true;
 }

@@ -104,8 +104,6 @@ export class Match {
   private dropped = 0;
   /** What the mode is fought over. */
   readonly objective: Objective;
-  /** Admin, offline only: whose every hit eliminates. */
-  lethal: string | null = null;
   /** Eliminations made for each side. */
   readonly teamScores = [0, 0];
   /** Things that block people and shots but come and go, such as breakable crates. */
@@ -433,7 +431,7 @@ export class Match {
     const attacker = (attackerId && this.players.get(attackerId)) || null;
     if (!victim?.alive || victim.protection > 0 || this.ended || (attacker && this.allies(attacker, victim))) return events;
     const eased = attacker?.isBot && !victim.isBot ? (this.config.botDamage ?? 1) : 1;
-    let incoming = attackerId === this.lethal && attacker !== victim ? 10_000 : Math.round(raw * eased);
+    let incoming = Math.round(raw * eased);
     // A shield takes the blow first.
     const soaked = Math.min(victim.guard, incoming);
     victim.guard -= soaked;

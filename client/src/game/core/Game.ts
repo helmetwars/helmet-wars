@@ -45,14 +45,10 @@ import {
   throwGrenade,
   wrapAngle,
   tuneMovement,
-  applyCheats,
   HELMETS,
   reloadOf,
   magazineOf,
   EVOLUTION,
-  cheatMovement,
-  NO_CHEATS,
-  type Cheats,
   vec3,
   type Activity,
   type Blast,
@@ -270,8 +266,6 @@ export interface ShotFeedback {
 /** Seconds on the loadout screen before you may drop back in. */
 export const REDEPLOY_DELAY = 3;
 const YOU_REPLAY = 'replay:you';
-
-export type AdminAction = 'wipe' | 'heal' | 'overlord' | 'frag' | 'impulse' | 'smoke';
 
 /**
  * Offline practice on Scrapyard: one local player running the shared simulation. Online matches
@@ -651,35 +645,6 @@ export class Game {
     return !!this.battle && this.battle.match.canSwitch(this.battle.you.id);
   }
 
-  /** The admin switches in force: none unless admin is open, and never online. */
-  private cheats(): Cheats {
-    return this.settings.admin && !this.online ? this.settings.cheats : NO_CHEATS;
-  }
-
-  /** Admin actions taken from the menu. Returns what happened, to show. */
-  adminAction(action: AdminAction): string {
-    if (!this.settings.admin) return 'Admin is locked';
-    if (this.online) return 'Admin does nothing in an online match';
-    if (action === 'wipe') {
-      if (!this.battle) return 'No opponents here';
-      const events = (this.battle as Skirmish).wipe();
-      this.react(events);
-      return 'All opponents eliminated';
-    }
-    if (action === 'heal') {
-      this.practice.health = ITEM_RULES.maxHealth;
-      this.practice.shield = ITEM_RULES.maxShield;
-      return 'Health and shield full';
-    }
-    if (action === 'overlord') {
-      this.practice.overlord = this.practice.boosts.speed = this.practice.boosts.damage = ITEM_RULES.overlordDuration;
-      return 'You are the Overlord';
-    }
-    this.practice.carried = GRENADE_RULES.perLife;
-    this.practice.carriedKind = action;
-    return `${action[0]!.toUpperCase()}${action.slice(1)} grenades ready`;
-  }
-
   /** The player followed while you are down. */
   private watched = '';
   onKill: (kill: Kill) => void = () => {};
@@ -820,7 +785,7 @@ export class Game {
     }
     if (!this.down) {
       const body = { move: this.move, zip: this.zip, zipJumpHeld: this.zipJumpHeld };
-      const tuning = cheatMovement(this.cheats(), tuneMovement(this.battle ? {} : this.settings.movement));
+      const tuning = tuneMovement(this.battle ? {} : this.settings.movement);
       const moved = stepBody(this.map, body, this.practice, input, interact, TICK_DT, tuning, this.ability());
       ({ move: this.move, zip: this.zip, zipJumpHeld: this.zipJumpHeld } = body);
       if (moved.rode) this.onActivity('rides');
@@ -855,14 +820,6 @@ export class Game {
       this.handle(stepPractice(this.map, this.practice, this.down ? null : this.move.position, TICK_DT, recovery), 'an exploding barrel');
     }
     this.messageTime = Math.max(0, this.messageTime - TICK_DT);
-    if (!this.online) {
-      const cheats = this.cheats();
-      if (this.battle) (this.battle as Skirmish).cheats = cheats;
-      // In a match the skirmish tops you up; practising alone, it happens here.
-      else applyCheats(cheats, this.practice);
-      if (cheats.ability) this.practiceWait = 0;
-    }
-
     const scroll = this.input.takeScroll();
     const sighted = SCOPES[currentWeapon(this.practice.weapon).id];
     if (this.scoped && sighted) {

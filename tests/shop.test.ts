@@ -21,7 +21,6 @@ import {
   createWallet,
   hitsToKill,
   payActivity,
-  redeem,
   owns,
   RARITIES,
   RARITY_ORDER,
@@ -116,17 +115,6 @@ describe('coins and gems', () => {
     expect(claimGift(w, 'Mon')).toBe(false);
     expect(claimGift(w, 'Tue')).toBe(true);
     expect([w.coins, w.gems]).toEqual([900, 80]);
-  });
-});
-
-describe('test code', () => {
-  it('unlocks everything, and only for the right code', () => {
-    const w = createWallet();
-    expect(redeem(w, 'nonsense')).toBe(false);
-    expect(w.coins).toBe(600);
-    expect(redeem(w, '  00000 ')).toBe(true);
-    expect(COSMETICS.filter((c) => !owns(w, c.id))).toEqual([]);
-    expect(w.premium).toBe(true);
   });
 });
 

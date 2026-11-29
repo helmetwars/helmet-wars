@@ -709,8 +709,6 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .crosshair.hauler i:nth-child(2) { left: calc(var(--spread, 8px) + 3px); bottom: calc(var(--spread, 8px) + 3px); right: auto; top: auto; border-width: 3px 3px 0 0; }
 .crosshair.hauler i:nth-child(3) { right: calc(var(--spread, 8px) + 3px); top: calc(var(--spread, 8px) + 3px); left: auto; bottom: auto; border-width: 0 0 3px 3px; }
 .crosshair.hauler i:nth-child(4) { left: calc(var(--spread, 8px) + 3px); top: calc(var(--spread, 8px) + 3px); right: auto; bottom: auto; border-width: 0 3px 3px 0; }
-.redeem { display: flex; gap: 10px; }
-.redeem input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 9px; border: 1px solid var(--line); background: #151927; color: var(--off-white); font: inherit; text-transform: uppercase; }
 
 /* Hit marker and damage number. */
 .hit { position: absolute; left: 50%; top: 50%; pointer-events: none; color: var(--off-white); animation: hit 0.45s ease-out forwards; }
@@ -979,22 +977,6 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .crosshair.cannon i { display: none; }
 .crosshair.cannon::before { display: block; width: calc(var(--spread, 8px) * 1.4 + 16px); height: calc(var(--spread, 8px) * 1.4 + 16px); translate: -50% -50%; rotate: 45deg; border: 2.5px solid var(--off-white); box-shadow: 0 0 0 1.5px rgb(20 22 28 / 0.7); }
 
-/* Admin */
-.nav.with-admin .tab { min-width: 84px; padding: 0 6px; font-size: 16px; }
-.nav.with-admin .logo { width: 236px; padding-left: 14px; }
-.admin-grid { position: absolute; left: 42px; right: 36px; top: 250px; bottom: 24px; display: grid; grid-template-columns: 1fr 1.35fr 0.65fr; gap: 20px; align-items: start; }
-.admin-grid > .panel, .admin-cheats { display: grid; gap: 12px; padding: 18px 22px; align-content: start; }
-.admin-grid > .panel { max-height: 100%; overflow-y: auto; }
-.admin-grid > .admin-cheats { grid-template-columns: 1fr 1fr; column-gap: 28px; }
-.admin-cheats > header, .admin-cheats > .note, .admin-cheats > .admin-buttons { grid-column: 1 / -1; }
-.admin-facts { font-size: 16px; line-height: 1.5; }
-.admin-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.admin-buttons .primary { width: 100%; height: 56px; font-size: 24px; }
-.admin-cheats .toggle span { display: grid; }
-.admin-cheats .toggle small { font-size: 12px; font-weight: 500; color: var(--muted); }
-button.flat.danger { border-color: #d83a30; color: #ff9a90; }
-.redeem input[type='number'] { width: 100px; flex: none; }
-.stage.compact .admin-grid, .stage.compact .admin-grid > .admin-cheats { grid-template-columns: 1fr; }
 
 /* The connection dropped and is being taken back. */
 .reconnect { position: fixed; left: 50%; top: 70px; z-index: 20; translate: -50% 0; padding: 9px 22px; border-radius: 10px; background: rgb(20 23 34 / 0.92); border-bottom: 4px solid var(--orange); font-size: 18px; font-weight: 800; pointer-events: none; }
@@ -1062,14 +1044,6 @@ button.flat.danger { border-color: #d83a30; color: #ff9a90; }
 .swap.tools button small { font-size: 10px; font-weight: 800; text-transform: uppercase; }
 .swap.tools button[aria-pressed='true'] { border-color: var(--orange-lit); background: rgb(150 80 30 / 0.7); }
 
-/* The admin code box along the bottom edge. */
-.admin-code { pointer-events: auto; position: absolute; left: 50%; bottom: 2px; translate: -50% 0; z-index: 4; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.admin-code button { display: flex; align-items: center; gap: 5px; padding: 3px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgb(18 22 38 / 0.9); color: var(--off-white); font: 700 12px system-ui, sans-serif; opacity: 0.85; }
-.admin-code button:hover:enabled { opacity: 1; border-color: var(--orange-lit); }
-.admin-code input { width: 150px; padding: 3px 10px; border-radius: 8px; border: 1px solid var(--orange); background: #151927; color: var(--off-white); font: 700 13px system-ui, sans-serif; }
-.admin-code em { position: absolute; left: 50%; bottom: 100%; translate: -50% -4px; padding: 3px 10px; border-radius: 8px; background: #8c241c; font: 700 12px system-ui, sans-serif; }
-.stage.compact .admin-code { position: sticky; align-self: center; left: auto; translate: none; }
-.pause-menu .admin-code, .pause .admin-code { position: static; translate: none; justify-content: center; }
 
 /* Choosing a map on the Play page. */
 .map-cards { position: absolute; right: 36px; top: 106px; width: 380px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; pointer-events: auto; }
@@ -1334,6 +1308,5 @@ button.flat.danger { border-color: #d83a30; color: #ff9a90; }
   .touch .closer.quick-maps .panel { zoom: 0.62; }
 }
 
-/* In the scrolling layout, pop-up boxes still cover the screen, and the admin button sits at the end. */
+/* In the scrolling layout, pop-up boxes still cover the screen. */
 .stage.compact .screen > .closer, .stage.compact .screen > .celebrate { position: fixed; inset: 0; width: auto; height: auto; }
-.stage.compact > .admin-code { position: static; translate: none; flex-shrink: 0; justify-content: center; margin: 12px auto; }

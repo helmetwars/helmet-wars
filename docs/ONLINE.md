@@ -39,8 +39,7 @@ Deploy in the Render dashboard and redeploy the page.
 
 - `render.yaml` describes the service for Render: in Render choose New, Blueprint, and pick
   the repository. Free plans sleep when idle and take a while to wake.
-- Before opening it to the public, remove the admin code, and note that the server does not check who
-  owns a cosmetic.
+- Before opening it to the public, note that the server does not check who owns a cosmetic.
 - The `Dockerfile` builds the game and server. A host that runs containers and supports WebSockets
   can use it as is. It has not been tried in Docker yet.
 - The server reads `PORT`, and answers `/health`.

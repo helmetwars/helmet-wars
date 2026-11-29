@@ -379,9 +379,9 @@ export function App() {
         </Stage>
       )}
       {phase === 'down' && down && <Redeploy down={down} settings={settings} change={change} deploy={deploy} leave={leave} switchTeam={switchTeam} watch={(on) => game.current?.watch(on) ?? null} skip={() => game.current?.skipReplay()} menu={() => setOverDown(true)} covered={overDown} code={remote ? net.room?.code : undefined} />}
-      {phase === 'down' && overDown && <Pause settings={settings} change={change} resume={() => setOverDown(false)} leave={leave} online={remote} code={remote ? net.room?.code : undefined} act={(action) => game.current?.adminAction(action) ?? ''} />}
+      {phase === 'down' && overDown && <Pause settings={settings} change={change} resume={() => setOverDown(false)} leave={leave} online={remote} code={remote ? net.room?.code : undefined} />}
       {phase === 'results' && result && <Results result={result} again={remote ? rejoin : () => play(inMatch.current)} leave={leave} />}
-      {phase === 'paused' && <Pause settings={settings} change={change} resume={resume} leave={leave} online={remote} code={net.room?.code} switchTeam={game.current?.canSwitchTeam ? switchTeam : undefined} act={(action) => game.current?.adminAction(action) ?? ''} />}
+      {phase === 'paused' && <Pause settings={settings} change={change} resume={resume} leave={leave} online={remote} code={net.room?.code} switchTeam={game.current?.canSwitchTeam ? switchTeam : undefined} />}
     </main>
   );
 }

@@ -1,6 +1,5 @@
 import { TUNABLE_MOVEMENT, tuneMovement } from '@helmet-wars/shared';
 import { useState } from 'react';
-import { redeemCode } from '../../game/core/progress';
 import { DEFAULT_SETTINGS, type Quality, type Settings } from '../../game/core/settings';
 import { VIEWS, VIEW_IDS } from '../../game/player/views';
 import { Icon, type IconName } from '../icons';
@@ -151,37 +150,6 @@ function Account({ settings, change }: Props) {
   );
 }
 
-function Code({ refresh, change, open }: Pick<MenuProps, 'refresh' | 'change' | 'open'>) {
-  const [code, setCode] = useState('');
-  const [answer, setAnswer] = useState('');
-  return (
-    <Panel icon="ticket" title="Admin code">
-      <form
-        className="redeem"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const ok = redeemCode(code);
-          setAnswer(ok ? '' : 'That code does not work.');
-          if (ok) {
-            setCode('');
-            change({ admin: true });
-            refresh();
-            open('admin');
-          }
-        }}
-      >
-        <input value={code} maxLength={24} placeholder="Enter code" aria-label="Code" onChange={(e) => setCode(e.target.value)} />
-        <button className="flat" disabled={!code.trim()}>
-          Redeem
-        </button>
-      </form>
-      <p className="note" role="status">
-        {answer}
-      </p>
-    </Panel>
-  );
-}
-
 function Practice({ settings, change }: Props) {
   return (
     <Panel icon="target" title="Practice movement">
@@ -208,7 +176,7 @@ function Practice({ settings, change }: Props) {
   );
 }
 
-export function SettingsPage({ settings, change, refresh, open }: MenuProps) {
+export function SettingsPage({ settings, change }: MenuProps) {
   const [section, setSection] = useState<Section>('general');
   const props = { settings, change };
   const options: [Section, string, IconName][] = [
@@ -219,7 +187,7 @@ export function SettingsPage({ settings, change, refresh, open }: MenuProps) {
     <>
       <Title name="Settings" />
       <Rail<Section> value={section} pick={setSection} options={options} />
-      <button className="reset display" onClick={() => change({ ...DEFAULT_SETTINGS, admin: settings.admin, name: settings.name, helmet: settings.helmet, skins: settings.skins, wrap: settings.wrap, weaponSkins: settings.weaponSkins, emote: settings.emote, tool: settings.tool, tracer: settings.tracer, finisher: settings.finisher, loadout: settings.loadout })}>
+      <button className="reset display" onClick={() => change({ ...DEFAULT_SETTINGS, name: settings.name, helmet: settings.helmet, skins: settings.skins, wrap: settings.wrap, weaponSkins: settings.weaponSkins, emote: settings.emote, tool: settings.tool, tracer: settings.tracer, finisher: settings.finisher, loadout: settings.loadout })}>
         <Icon name="reset" /> Reset to default
       </button>
       <div className={section === 'general' ? 'prefs all' : 'prefs'}>
@@ -229,7 +197,6 @@ export function SettingsPage({ settings, change, refresh, open }: MenuProps) {
         {(section === 'general' || section === 'graphics') && <Graphics {...props} />}
         {(section === 'general' || section === 'access') && <Accessibility {...props} />}
         {(section === 'general' || section === 'account') && <Account {...props} />}
-        {(section === 'general' || section === 'account') && <Code refresh={refresh} change={change} open={open} />}
         {section === 'controls' && <Practice {...props} />}
       </div>
     </>

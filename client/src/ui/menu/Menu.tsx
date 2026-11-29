@@ -2,10 +2,8 @@ import { XP_PER_LEVEL, cosmetic } from '@helmet-wars/shared';
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { levelOf } from '../../game/core/progress';
 import type { HeroPlace } from '../../game/player/menuHero';
-import { AdminCode } from '../AdminCode';
 import { Coin, Icon, type IconName } from '../icons';
 import { Bar, Picture, type MenuProps, type Tab } from './common';
-import { AdminPage } from './AdminPage';
 import { ArmoryPage } from './ArmoryPage';
 import { CareerPage } from './CareerPage';
 import { HomePage } from './HomePage';
@@ -64,11 +62,11 @@ export function Menu(props: MenuProps & { tab: Tab; place(place: HeroPlace | nul
   return (
     <>
       <div className={`shade on-${tab}`} />
-      <nav className={settings.admin ? 'nav with-admin' : 'nav'}>
+      <nav className="nav">
         <button className="logo" onClick={() => open('home')}>
           <img src={`${import.meta.env.BASE_URL}ui/logo.png`} alt="Helmet Wars" draggable={false} />
         </button>
-        {[...TABS, ...(settings.admin ? ([['admin', 'Admin', 'wrench']] as typeof TABS) : [])].map(([id, label, icon]) => (
+        {TABS.map(([id, label, icon]) => (
           <button key={id} className="tab" aria-current={current === id} onClick={() => open(id)}>
             <Icon name={icon} />
             {label}
@@ -110,19 +108,7 @@ export function Menu(props: MenuProps & { tab: Tab; place(place: HeroPlace | nul
         {tab === 'pass' && <PassPage {...props} />}
         {tab === 'career' && <CareerPage {...props} />}
         {tab === 'settings' && <SettingsPage {...props} />}
-        {tab === 'admin' && settings.admin && <AdminPage {...props} />}
       </div>
-      {tab !== 'admin' && (
-        <AdminCode
-          admin={settings.admin}
-          unlocked={() => {
-            props.change({ admin: true });
-            props.refresh();
-            open('admin');
-          }}
-          controls={() => open('admin')}
-        />
-      )}
     </>
   );
 }

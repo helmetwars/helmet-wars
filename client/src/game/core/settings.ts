@@ -1,6 +1,6 @@
 import { VIEW_IDS, type ViewId } from '../player/views';
 import { TOUCH } from './touch';
-import { DIFFICULTIES, HEALTH_MODES, MODES, HELMET_IDS, LOADOUT, cleanLoadout, NO_CHEATS, isMapId, type MapId, type Cheats, type DifficultyId, type HealthMode, type ModeId, type HelmetId, type MovementOverrides, type WeaponId } from '@helmet-wars/shared';
+import { DIFFICULTIES, HEALTH_MODES, MODES, HELMET_IDS, LOADOUT, cleanLoadout, isMapId, type MapId, type DifficultyId, type HealthMode, type ModeId, type HelmetId, type MovementOverrides, type WeaponId } from '@helmet-wars/shared';
 
 export type Quality = 'low' | 'medium' | 'high';
 
@@ -39,11 +39,8 @@ export interface Settings {
   tracer: string;
   finisher: string;
   health: HealthMode;
-  /** Admin controls, opened with the owner's code, and the switches on them. */
-  admin: boolean;
   /** Sound levels, 0 to 1. */
   volume: { master: number; music: number; effects: number };
-  cheats: Cheats;
   /** 1 is standard. */
   brightness: number;
   shadows: boolean;
@@ -55,7 +52,7 @@ export interface Settings {
   movement: MovementOverrides;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', admin: false, volume: { master: 0.8, music: 0.35, effects: 0.8 }, cheats: NO_CHEATS, brightness: 1, shadows: true, glow: true, extraShading: false, dusk: false, movement: {} };
+export const DEFAULT_SETTINGS: Settings = { sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', volume: { master: 0.8, music: 0.35, effects: 0.8 }, brightness: 1, shadows: true, glow: true, extraShading: false, dusk: false, movement: {} };
 
 const KEY = 'helmet-wars.settings';
 
@@ -79,7 +76,6 @@ export function loadSettings(): Settings {
     if (typeof saved.emote !== 'string') saved.emote = DEFAULT_SETTINGS.emote;
     for (const key of ['tool', 'tracer', 'finisher'] as const) if (typeof saved[key] !== 'string') saved[key] = DEFAULT_SETTINGS[key];
     if (!Object.hasOwn(HEALTH_MODES, saved.health)) saved.health = DEFAULT_SETTINGS.health;
-    saved.cheats = { ...NO_CHEATS, ...saved.cheats };
     saved.volume = { ...DEFAULT_SETTINGS.volume, ...saved.volume };
     return saved;
   } catch {
