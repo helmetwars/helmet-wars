@@ -6,6 +6,7 @@ import { Game, type Kill, type Downed, type HudState, type MatchResult, type Sho
 import { preloadFiles } from '../game/core/preload';
 import { loadProfile, recordActivity, recordResult } from '../game/core/progress';
 import { splashDone, splashProgress } from '../game/core/splash';
+import { TOUCH, goLandscape } from '../game/core/touch';
 import { RemoteMatch } from '../game/networking/remoteMatch';
 import { Session } from '../game/networking/session';
 import { loadSettings, saveSettings, type Settings } from '../game/core/settings';
@@ -17,6 +18,7 @@ import { Pause } from '../ui/Pause';
 import { Redeploy } from '../ui/Redeploy';
 import { Results } from '../ui/Results';
 import { Stage } from '../ui/Stage';
+import { TouchControls } from '../ui/TouchControls';
 
 type Phase = 'loading' | 'menu' | 'playing' | 'paused' | 'down' | 'results';
 
@@ -163,9 +165,13 @@ export function App() {
     const lockChanged = () => !document.pointerLockElement && pause();
     const escape = (e: KeyboardEvent) => e.code === 'Escape' && pause();
     document.addEventListener('pointerlockchange', lockChanged);
+    // Leaving the page on a phone is its way of pausing.
+    const hidden = () => TOUCH && document.hidden && pause();
+    document.addEventListener('visibilitychange', hidden);
     window.addEventListener('keydown', escape);
     return () => {
       document.removeEventListener('pointerlockchange', lockChanged);
+      document.removeEventListener('visibilitychange', hidden);
       window.removeEventListener('keydown', escape);
       instance.dispose();
       game.current = null;
@@ -207,8 +213,10 @@ export function App() {
     g.paused = false;
     g.input.enabled = true;
     setPhase('playing');
+    // On a phone there is no mouse to capture; go full screen and sideways instead.
+    if (TOUCH) goLandscape();
     // Refusal is fine: drag-to-look still works.
-    Promise.resolve(canvas.current!.requestPointerLock()).catch(() => {});
+    else Promise.resolve(canvas.current!.requestPointerLock()).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -328,10 +336,11 @@ export function App() {
   const preview = useCallback((p: Preview) => game.current?.setPreview(p), []);
 
   return (
-    <main>
+    <main className={TOUCH ? 'touch' : undefined}>
       <canvas ref={canvas} />
       {problem && phase !== 'playing' && <p className="problem">{problem}</p>}
       {phase === 'playing' && hud && <Hud hud={hud} />}
+      {TOUCH && phase === 'playing' && hud && game.current && <TouchControls input={game.current.input} hud={hud} pause={pause} />}
       {phase === 'playing' && hurt && (
         <div key={hurt.id} className="hurt" style={{ rotate: `${hurt.angle}rad` }}>
           <i />

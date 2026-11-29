@@ -10,21 +10,23 @@ interface Step {
   need: number;
   title: string;
   text: string;
+  /** The same instruction for fingers. */
+  touch: string;
 }
 
 export const LESSON: readonly Step[] = [
-  { deed: 'look', need: 3, title: 'Look around', text: 'Move the mouse to turn.' },
-  { deed: 'move', need: 10, title: 'Move', text: 'W A S D to move. You run by yourself going forward.' },
-  { deed: 'jump', need: 2, title: 'Jump', text: 'Press Space. Press it again in the air to jump twice.' },
-  { deed: 'slide', need: 1, title: 'Slide', text: 'While running, press C or Ctrl.' },
-  { deed: 'aim', need: 1.5, title: 'Aim', text: 'Hold Shift or the right mouse button.' },
-  { deed: 'shoot', need: 8, title: 'Shoot', text: 'Hold the left mouse button, or F.' },
-  { deed: 'reload', need: 1, title: 'Reload', text: 'Press R.' },
-  { deed: 'switch', need: 1, title: 'Switch weapon', text: 'Press 2, or turn the mouse wheel.' },
-  { deed: 'swing', need: 1, title: 'Use your tool', text: 'Press V to swing it. Each tool opens one kind of locked crate.' },
-  { deed: 'ability', need: 1, title: 'Helmet ability', text: 'Press X. Every helmet has its own.' },
-  { deed: 'break', need: 1, title: 'Break a crate', text: 'Shoot a wooden crate until it breaks, then collect what drops.' },
-  { deed: 'pad', need: 1, title: 'Jump pad', text: 'Run onto a blue pad. It flings you the way you are moving.' },
+  { deed: 'look', need: 3, title: 'Look around', text: 'Move the mouse to turn.', touch: 'Drag on the right side of the screen.' },
+  { deed: 'move', need: 10, title: 'Move', text: 'W A S D to move. You run by yourself going forward.', touch: 'Drag on the left side. Push far forward to run.' },
+  { deed: 'jump', need: 2, title: 'Jump', text: 'Press Space. Press it again in the air to jump twice.', touch: 'Tap Jump. Tap again in the air to jump twice.' },
+  { deed: 'slide', need: 1, title: 'Slide', text: 'While running, press C or Ctrl.', touch: 'While running, tap Slide.' },
+  { deed: 'aim', need: 1.5, title: 'Aim', text: 'Hold Shift or the right mouse button.', touch: 'Tap Aim. Tap it again to stop.' },
+  { deed: 'shoot', need: 8, title: 'Shoot', text: 'Hold the left mouse button, or F.', touch: 'Hold Fire. Slide your finger to keep turning.' },
+  { deed: 'reload', need: 1, title: 'Reload', text: 'Press R.', touch: 'Tap Reload.' },
+  { deed: 'switch', need: 1, title: 'Switch weapon', text: 'Press 2, or turn the mouse wheel.', touch: 'Tap Swap gun.' },
+  { deed: 'swing', need: 1, title: 'Use your tool', text: 'Press V to swing it. Each tool opens one kind of locked crate.', touch: 'Tap Tool. Each tool opens one kind of locked crate.' },
+  { deed: 'ability', need: 1, title: 'Helmet ability', text: 'Press X. Every helmet has its own.', touch: 'Tap your ability button.' },
+  { deed: 'break', need: 1, title: 'Break a crate', text: 'Shoot a wooden crate until it breaks, then collect what drops.', touch: 'Shoot a wooden crate until it breaks, then collect what drops.' },
+  { deed: 'pad', need: 1, title: 'Jump pad', text: 'Run onto a blue pad. It flings you the way you are moving.', touch: 'Run onto a blue pad. It flings you the way you are moving.' },
 ];
 
 export interface LessonState {
@@ -38,6 +40,8 @@ export interface LessonState {
 }
 
 export class Tutorial {
+  constructor(private readonly fingers = false) {}
+
   private at = 0;
   private amount = 0;
 
@@ -68,7 +72,9 @@ export class Tutorial {
       step: this.at + 1,
       total: LESSON.length,
       title: step?.title ?? 'Lesson complete',
-      text: step?.text ?? 'You know the basics. Press Esc, leave to home, and press Quick play.',
+      text: step
+        ? this.fingers ? step.touch : step.text
+        : this.fingers ? 'You know the basics. Tap Pause, leave to home, and tap Quick play.' : 'You know the basics. Press Esc, leave to home, and press Quick play.',
       share: step ? Math.min(1, this.amount / step.need) : 1,
     };
   }

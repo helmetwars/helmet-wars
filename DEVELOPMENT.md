@@ -130,6 +130,12 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 - Live at https://helmet-wars.vercel.app (owner's Vercel account, static build only). Deploy: `npm run build`, copy `client/dist/` into `deploy/helmet-wars/`, then `npx vercel deploy --prod` from there. **Online rooms do not work there** (no game server), and the admin code ships in the build.
 - Code: private GitHub repository `helmet-wars`.
 
+### Phone controls (owner's request, 2026-11-28)
+
+- On touch screens: a stick under the left thumb (push far forward to run), drag the right side to look, buttons for Fire (drag to keep turning; a second Fire at the left), Jump, Aim, Slide, Reload, Swap gun, Tool, Grenade, ability, zipline, scope zoom, Emote, View, Map and Pause (`TouchControls.tsx`, `touch.ts`). `?touch=1` shows them on a computer.
+- The match display shrinks and moves out from under the thumbs; menus use the scrolling layout; portrait shows a turn-sideways notice; phones start on medium graphics without shadows.
+- No aim assist (it would change fairness: ask the owner). Tested only with an emulated 844 x 390 touch screen in headless Chrome: **not on a real phone**, so feel, button sizes, frame rate, iPhone full screen and sound are unconfirmed.
+
 ## How the map is built
 
 `shared/game-config/maps/scrapyard.ts` places collision and model together. `scrapyard-structures.json` holds sizes used by both the map and Blender (warehouses, crane deck). After a map change: `npm run check`, `npm run blueprint`, then `npm run screenshots` (dev server running).

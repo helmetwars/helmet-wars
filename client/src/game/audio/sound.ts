@@ -52,6 +52,8 @@ export class Sound {
     const wake = () => this.wake();
     window.addEventListener('pointerdown', wake);
     window.addEventListener('keydown', wake);
+    // iPhones only allow sound from the end of a touch.
+    window.addEventListener('touchend', wake);
   }
 
   private wake(): void {

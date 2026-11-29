@@ -1,4 +1,5 @@
 import { VIEW_IDS, type ViewId } from '../player/views';
+import { TOUCH } from './touch';
 import { DIFFICULTIES, HEALTH_MODES, MODES, HELMET_IDS, LOADOUT, cleanLoadout, NO_CHEATS, isMapId, type MapId, type Cheats, type DifficultyId, type HealthMode, type ModeId, type HelmetId, type MovementOverrides, type WeaponId } from '@helmet-wars/shared';
 
 export type Quality = 'low' | 'medium' | 'high';
@@ -60,7 +61,9 @@ const KEY = 'helmet-wars.settings';
 
 export function loadSettings(): Settings {
   try {
-    const saved = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) };
+    // Phones start on lighter graphics; anything you choose yourself is kept.
+    const start: Settings = TOUCH ? { ...DEFAULT_SETTINGS, quality: 'medium', shadows: false, glow: false } : DEFAULT_SETTINGS;
+    const saved = { ...start, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) };
     if (!HELMET_IDS.includes(saved.helmet)) saved.helmet = DEFAULT_SETTINGS.helmet;
     saved.loadout = cleanLoadout(saved.loadout);
     if (!Object.hasOwn(MODES, saved.mode)) saved.mode = DEFAULT_SETTINGS.mode;

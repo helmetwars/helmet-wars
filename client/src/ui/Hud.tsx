@@ -3,6 +3,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { FLAIR } from '../game/player/emotes';
 import type { BattleState, HudState } from '../game/core/Game';
 import { PORTRAIT } from '../game/player/portrait';
+import { TOUCH } from '../game/core/touch';
 import { Icon, type IconName } from './icons';
 import { Minimap } from './Minimap';
 import { Picture } from './menu/common';
@@ -107,7 +108,7 @@ export function Hud({ hud }: { hud: HudState }) {
           <span className="bar">
             <i style={{ width: `${hud.lesson.share * 100}%` }} />
           </span>
-          {hud.lesson.step <= hud.lesson.total && (
+          {hud.lesson.step <= hud.lesson.total && !TOUCH && (
             <em>
               <kbd>N</kbd> skip this step
             </em>
@@ -129,7 +130,7 @@ export function Hud({ hud }: { hud: HudState }) {
       {!hud.toolsOnly && !hud.overview && hud.ammo + hud.reserve === 0 && (
         <div className="empty" role="status">
           <b className="display">Out of ammo</b>
-          <span>{hud.weapons.some((w) => w.ammo + w.reserve > 0) ? 'Switch weapon, or find an ammo pack' : 'Find an ammo pack (orange on the map). V swings your tool.'}</span>
+          <span>{hud.weapons.some((w) => w.ammo + w.reserve > 0) ? 'Switch weapon, or find an ammo pack' : `Find an ammo pack (orange on the map). ${TOUCH ? 'Tool' : 'V'} swings your tool.`}</span>
         </div>
       )}
       {hud.emote && !hud.overview && (

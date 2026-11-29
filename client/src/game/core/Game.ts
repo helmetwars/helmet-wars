@@ -81,6 +81,7 @@ import {
 import * as THREE from 'three';
 import { EXPOSURE, addEnvironment, type Environment } from '../maps/environment';
 import { buildScrapyardScene, type SceneArt } from '../maps/scrapyardScene';
+import { TOUCH } from './touch';
 import { Tutorial, type Deed, type LessonState } from './tutorial';
 import { PlayerInput } from '../movement/input';
 import { PracticeView } from '../items/practiceView';
@@ -590,7 +591,7 @@ export class Game {
   /** Starts practice with a lesson on top. */
   beginTutorial(): void {
     this.begin(false);
-    this.tutorial = new Tutorial();
+    this.tutorial = new Tutorial(TOUCH);
     this.lookedAt = this.input.yaw;
   }
 
@@ -1318,7 +1319,7 @@ export class Game {
     );
     if (!near) return '';
     const lock = LOCKS[near.spec.lock!];
-    return lock.tools.includes(this.toolShape()) ? `V to open the ${lock.name.toLowerCase()}` : `${lock.name}: needs ${lock.needs}`;
+    return lock.tools.includes(this.toolShape()) ? `${TOUCH ? 'Tap Tool' : 'V'} to open the ${lock.name.toLowerCase()}` : `${lock.name}: needs ${lock.needs}`;
   }
 
   private zipInReach(): ZipRide | null {
@@ -1488,7 +1489,8 @@ export class Game {
       if (this.heroShown) this.hero.render(this.renderer, this.scene.environment, this.camera.aspect, dt);
     } else if (!this.down) {
       if (!this.overview && !this.outside && !this.scoped) this.gun.render(this.renderer, this.scene.environment);
-      if (!this.overview) this.portrait.render(this.renderer);
+      // A phone's corners belong to the thumbs.
+      if (!this.overview && !TOUCH) this.portrait.render(this.renderer);
       this.drawCrosshair();
     }
 
@@ -1655,11 +1657,11 @@ export class Game {
       message: this.messageTime > 0 ? this.message : '',
       stance: this.zip ? 'Zipline' : !m.grounded ? 'Airborne' : m.sliding ? 'Sliding' : m.crouched ? 'Crouched' : 'Standing',
       prompt: this.zip
-        ? 'Space to let go'
+        ? TOUCH ? 'Tap Let go to drop off' : 'Space to let go'
         : this.zipInReach()
-          ? 'E to ride the zipline'
+          ? TOUCH ? 'Tap to ride the zipline' : 'E to ride the zipline'
           : ladderAt(this.map.ladders, m.position)
-            ? 'Hold W to climb · S to go down · Space to leap off'
+            ? TOUCH ? 'Push forward to climb · back to go down · Jump to leap off' : 'Hold W to climb · S to go down · Space to leap off'
             : this.chestPrompt(),
       airJumps: Math.max(0, tuneMovement(this.settings.movement).maxAirJumps - m.airJumpsUsed),
       position: [round(m.position.x), round(m.position.y), round(m.position.z)],

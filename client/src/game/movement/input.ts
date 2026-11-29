@@ -1,4 +1,5 @@
 import { clamp, emptyInput, type InputCommand } from '@helmet-wars/shared';
+import { TOUCH, TOUCH_LOOK } from '../core/touch';
 
 export type Action = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'aim' | 'slide' | 'interact' | 'fire' | 'reload' | 'weapon1' | 'weapon2' | 'weapon3' | 'grenade' | 'emote' | 'melee' | 'ability';
 
@@ -37,7 +38,7 @@ export class PlayerInput {
   private scroll = 0;
   /** True while Shift or the right mouse button is held. */
   get aiming(): boolean {
-    return this.enabled && (this.rightHeld || this.bindings.aim.some((code) => this.held.has(code)));
+    return this.enabled && (this.rightHeld || this.touched.has('aim') || this.bindings.aim.some((code) => this.held.has(code)));
   }
 
   /** Gameplay keys are ignored while a menu is open. */
@@ -46,6 +47,44 @@ export class PlayerInput {
   /** Keys pressed since the last tick, so a tap shorter than one tick still registers. */
   private readonly tapped = new Set<string>();
   private readonly abort = new AbortController();
+  /** On-screen buttons being held, and those tapped since the last tick. */
+  private readonly touched = new Set<Action>();
+  private readonly touchTaps = new Set<Action>();
+  /** The on-screen stick. */
+  private stickX = 0;
+  private stickZ = 0;
+
+  /** An on-screen button went down or came up. */
+  hold(action: Action, down: boolean): void {
+    if (!down) {
+      this.touched.delete(action);
+      return;
+    }
+    if (!this.enabled) return;
+    this.touched.add(action);
+    this.touchTaps.add(action);
+  }
+
+  stick(x: number, z: number): void {
+    this.stickX = x;
+    this.stickZ = z;
+  }
+
+  /** A finger dragged this many pixels to look. */
+  look(dx: number, dy: number): void {
+    this.turn(dx * TOUCH_LOOK, dy * TOUCH_LOOK);
+  }
+
+  wheel(step: number): void {
+    if (this.enabled) this.scroll = Math.sign(step);
+  }
+
+  private turn(dx: number, dy: number): void {
+    if (!this.enabled) return;
+    const scale = (this.sensitivity() / 1000) * (this.aiming ? this.aimScale : 1);
+    this.yaw -= dx * scale;
+    this.pitch = clamp(this.pitch - dy * scale, -MAX_PITCH, MAX_PITCH);
+  }
 
   constructor(
     private readonly target: HTMLElement,
@@ -70,17 +109,18 @@ export class PlayerInput {
       'mousemove',
       (e) => {
         if (!this.enabled) return;
+        // Touch screens make imitation mouse events; the on-screen controls handle fingers.
+        if (TOUCH) return;
         // Without pointer lock (it can be refused), dragging with the left button still looks around.
         if (document.pointerLockElement !== this.target && !(e.buttons & 1)) return;
-        const scale = (this.sensitivity() / 1000) * (this.aiming ? this.aimScale : 1);
-        this.yaw -= e.movementX * scale;
-        this.pitch = clamp(this.pitch - e.movementY * scale, -MAX_PITCH, MAX_PITCH);
+        this.turn(e.movementX, e.movementY);
       },
       { signal },
     );
     window.addEventListener(
       'mousedown',
       (e) => {
+        if (TOUCH) return;
         this.rightHeld ||= this.enabled && e.button === 2;
         if (!this.enabled || e.button !== 0) return;
         if (document.pointerLockElement === this.target) {
@@ -106,22 +146,23 @@ export class PlayerInput {
   }
 
   private isDown(action: Action): boolean {
-    return this.bindings[action].some((code) => this.held.has(code) || this.tapped.has(code));
+    return this.touched.has(action) || this.touchTaps.has(action) || this.bindings[action].some((code) => this.held.has(code) || this.tapped.has(code));
   }
 
   /** True if `action` was pressed since the last tick. Call before sample(). */
   pressed(action: Action): boolean {
-    return this.bindings[action].some((code) => this.tapped.has(code));
+    return this.touchTaps.has(action) || this.bindings[action].some((code) => this.tapped.has(code));
   }
 
   sample(): InputCommand {
     const input: InputCommand = {
       ...emptyInput(this.yaw),
       pitch: this.pitch,
-      moveX: Number(this.isDown('right')) - Number(this.isDown('left')),
-      moveZ: Number(this.isDown('forward')) - Number(this.isDown('back')),
+      moveX: clamp(Number(this.isDown('right')) - Number(this.isDown('left')) + this.stickX, -1, 1),
+      moveZ: clamp(Number(this.isDown('forward')) - Number(this.isDown('back')) + this.stickZ, -1, 1),
       jump: this.isDown('jump'),
-      sprint: this.isDown('forward') && !this.aiming,
+      // Pushing the stick well forward runs, as holding W does.
+      sprint: (this.isDown('forward') || this.stickZ > 0.8) && !this.aiming,
       crouch: this.isDown('slide'),
       ads: this.aiming,
       fire: this.isDown('fire'),
@@ -129,6 +170,7 @@ export class PlayerInput {
       slot: ['weapon1', 'weapon2', 'weapon3'].findIndex((a) => this.pressed(a as Action)),
     };
     this.tapped.clear();
+    this.touchTaps.clear();
     return input;
   }
 
@@ -143,6 +185,9 @@ export class PlayerInput {
     this.held.clear();
     this.tapped.clear();
     this.rightHeld = false;
+    this.touched.clear();
+    this.touchTaps.clear();
+    this.stickX = this.stickZ = 0;
   }
 
   dispose(): void {
