@@ -33,11 +33,12 @@ Put the same server on a public host with HTTPS. Everyone then connects outward 
 ordinary secure web port, which nearly every network allows. Nobody connects to anybody's computer.
 Without this step, only people who can reach the computer running the server can play together.
 
-**This has not been done.** It needs an account with a host, and the owner's approval for any cost.
+**Done on 2026-11-29:** https://helmet-wars.onrender.com (Render, free plan). The page at
+https://helmet-wars.vercel.app uses it. After changing `shared/` or `server/`, push, then use Manual
+Deploy in the Render dashboard and redeploy the page.
 
-- `render.yaml` describes the service for Render: put the project in a Git repository, then in
-  Render choose New, Blueprint. Untried; check the current price and limits there first (free plans
-  usually sleep when idle and take a while to wake).
+- `render.yaml` describes the service for Render: in Render choose New, Blueprint, and pick
+  the repository. Free plans sleep when idle and take a while to wake.
 - Before opening it to the public, remove the admin code, and note that the server does not check who
   owns a cosmetic.
 - The `Dockerfile` builds the game and server. A host that runs containers and supports WebSockets
@@ -51,7 +52,7 @@ Without this step, only people who can reach the computer running the server can
 ## Limits for now
 
 - Rooms live in memory: restarting the server ends them. Run one copy only.
-- Up to 8 players a room. Nobody can join in the middle of a match.
+- Up to 8 players a room. Friends can join a running match with the code.
 - Closing or reloading the page loses your place; only a dropped line is rejoined.
 - There are no accounts, so the server cannot check who owns a cosmetic, and coins and XP are still
   kept in each browser.

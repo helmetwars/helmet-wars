@@ -9,3 +9,4 @@ dist/
 deploy/
 # Generated sound previews.
 docs/audio/
+!client/.env.production

@@ -1,5 +1,5 @@
-# Hosting description for Render (https://render.com). Not yet used or tried: deploying needs the
-# owner's account and approval. It builds the Dockerfile and checks /health.
+# Hosting description for Render (https://render.com), running at helmet-wars.onrender.com. It builds
+# the Dockerfile and checks /health. Redeploy by hand after server changes (autoDeploy is off).
 services:
   - type: web
     name: helmet-wars

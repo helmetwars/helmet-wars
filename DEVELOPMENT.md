@@ -144,7 +144,7 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 - Health now recovers by default (5 s without being hit); the other choice is "Eliminations only". **A balance change, not playtested.**
 - Overlapping faces in the Sunscorch models were removed (they flickered), and two walls and a crate that sat inside other objects were moved.
 
-- Online server: the production build was rehearsed from a clean folder (the Dockerfile's steps without Docker): `/health`, the page, models and a WebSocket room start all worked. **Not deployed**: needs the owner to sign in to a host (Render blueprint in `render.yaml`). Then rebuild the Vercel page with `VITE_ONLINE_SERVER=wss://<host>/ws`; the page wakes a sleeping server before joining.
+- **Online play is live** (2026-11-29): the game server runs on the owner's Render account at https://helmet-wars.onrender.com (free plan, set up by the owner from `render.yaml`). The Vercel page connects to it (`client/.env.production`) and wakes it if asleep. Tested from the live page with a scripted second player: create, join by code, start, running match. Not tried by two real people, or after the server has slept. `autoDeploy` is off: **after any change to `shared/` or `server/`, redeploy in the Render dashboard (Manual Deploy) as well as Vercel**; a different `NET.version` makes the page and server refuse each other.
 
 ## How the map is built
 
