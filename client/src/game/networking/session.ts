@@ -12,8 +12,24 @@ export function serverAddresses(): string[] {
   const { protocol, host } = window.location;
   // The page comes from the game server (or the development server), which runs the rooms itself.
   const here = `${protocol === 'https:' ? 'wss' : 'ws'}://${host}${NET.path}`;
-  const publicServer = (import.meta.env.VITE_ONLINE_SERVER as string | undefined)?.trim();
-  return [...new Set([publicServer, here].filter((a): a is string => !!a))];
+  return [...new Set([publicServer(), here].filter((a) => !!a))];
+}
+
+/** The public game server this page was built for, if any. */
+export const publicServer = () => (import.meta.env?.VITE_ONLINE_SERVER as string | undefined)?.trim() || '';
+
+/** The longest a sleeping server is given to start up. */
+const WAKE_MS = 75_000;
+
+/**
+ * A public server on a free plan goes to sleep when nobody plays, and takes up to a minute to
+ * start again. Asking its health page wakes it, before any room is asked for.
+ */
+async function wake(address: string): Promise<void> {
+  if (address !== publicServer()) return;
+  const health = new URL(address.replace(/^ws/, 'http'));
+  health.pathname = '/health';
+  await fetch(health, { cache: 'no-store', signal: AbortSignal.timeout(WAKE_MS) }).then((r) => r.body?.cancel(), () => {});
 }
 
 export interface SessionState {
@@ -105,6 +121,8 @@ export class Session {
     this.set({ ...IDLE, status: 'connecting' });
     let reason = 'Could not reach a game server. Check your connection and try again.';
     for (const address of this.addresses()) {
+      await wake(address);
+      if (attempt !== this.attempt) return;
       const reply = await this.ask(address, request);
       if (attempt !== this.attempt) return reply?.link.close();
       if (!reply) continue;

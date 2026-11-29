@@ -2,6 +2,7 @@ import { DIFFICULTIES, HEALTH_MODES, MAPS, MAP_IDS, MODES, NET, type DifficultyI
 import { useState } from 'react';
 import { Icon } from '../icons';
 import { inviteLink } from '../Invite';
+import { publicServer } from '../../game/networking/session';
 import { BotChoice, Dropdown, MAP_NOTES } from './choices';
 import { Picture, type MenuProps } from './common';
 
@@ -52,7 +53,7 @@ export function OnlinePage({ online, open, loading }: MenuProps) {
           </form>
         </div>
         <p className={state.error ? 'status bad' : 'status'} role="status">
-          {state.status === 'connecting' ? 'Connecting…' : state.error}
+          {state.status === 'connecting' ? (publicServer() ? 'Connecting… a sleeping server can take a minute to wake.' : 'Connecting…') : state.error}
         </p>
       </div>
     );

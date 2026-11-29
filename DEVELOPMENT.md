@@ -144,6 +144,8 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 - Health now recovers by default (5 s without being hit); the other choice is "Eliminations only". **A balance change, not playtested.**
 - Overlapping faces in the Sunscorch models were removed (they flickered), and two walls and a crate that sat inside other objects were moved.
 
+- Online server: the production build was rehearsed from a clean folder (the Dockerfile's steps without Docker): `/health`, the page, models and a WebSocket room start all worked. **Not deployed**: needs the owner to sign in to a host (Render blueprint in `render.yaml`). Then rebuild the Vercel page with `VITE_ONLINE_SERVER=wss://<host>/ws`; the page wakes a sleeping server before joining.
+
 ## How the map is built
 
 `shared/game-config/maps/scrapyard.ts` places collision and model together. `scrapyard-structures.json` holds sizes used by both the map and Blender (warehouses, crane deck). After a map change: `npm run check`, `npm run blueprint`, then `npm run screenshots` (dev server running).
