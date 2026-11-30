@@ -27,6 +27,18 @@ server cannot get around that.
 
 A network that blocks the game's address altogether cannot be got around, and the game does not try.
 
+## Friends
+
+Each browser has a friend code (six letters or numbers, on the home page under Friends). Give it to a
+friend, and type theirs in to add them. No account is needed. The list and names are kept in that
+browser only. While a friend is in a room, the home page shows the room code with a Join button; the
+page asks the server every 15 seconds, and the server answers only for the codes asked about. The
+friend code itself is never sent to people in a room.
+
+Friends are seen only while they are in a room, so a friend on the menu shows as not in a room. A new
+version of the game needs the server and the page redeployed together: until the server is updated,
+friend checks and Join show "out of date".
+
 ## Any Wi-Fi: a public server
 
 Put the same server on a public host with HTTPS. Everyone then connects outward to it over the

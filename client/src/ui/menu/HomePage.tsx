@@ -2,6 +2,7 @@ import { ABILITIES, COSMETICS, HELMETS, PASS_REWARDS, QUESTS, XP_PER_LEVEL, cosm
 import { useEffect, useState } from 'react';
 import { claimDaily, levelOf } from '../../game/core/progress';
 import { Icon } from '../icons';
+import { Friends } from './Friends';
 import { QuickMaps } from './QuickMaps';
 import { Bar, Currency, ItemArt, Panel, Picture, RewardArt, equip, owns, rewardName, type MenuProps } from './common';
 
@@ -132,26 +133,8 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
       </button>
 
       <div className="side">
-        <Panel icon="people" title="Friends / Party" className="party">
-          {[0, 1, 2].map((slot) => {
-            // People in your room, then open places.
-            const friend = online.state.room?.members.filter((m) => m.id !== online.state.you)[slot];
-            return (
-              <div key={slot} className="friend">
-                <i>{friend ? <Picture look={{ helmet: friend.helmet }} /> : <Icon name="person" />}</i>
-                <span>
-                  <b>{friend?.name ?? 'Open slot'}</b>
-                  <small>{friend ? 'In your room' : 'Invite with a room code'}</small>
-                </span>
-                <button aria-label="Invite" onClick={() => open('online')}>
-                  <Icon name="plus" />
-                </button>
-              </div>
-            );
-          })}
-          <button className="join-friend display" onClick={() => open('online')}>
-            <Icon name="link" /> Play with friends
-          </button>
+        <Panel icon="people" title="Friends" className="party">
+          <Friends online={online} open={open} />
         </Panel>
 
         <Panel icon="calendar" title="Daily quests" className="quests" action={<em><Icon name="clock" /> {left}</em>}>

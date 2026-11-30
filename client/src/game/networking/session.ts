@@ -1,4 +1,5 @@
-import { NET, type ClientMessage, type NetProfile, type RoomInfo, type RoomSettings, type ServerMessage } from '@helmet-wars/shared';
+import { NET, type ClientMessage, type FriendStatus, type NetProfile, type RoomInfo, type RoomSettings, type ServerMessage } from '@helmet-wars/shared';
+import { myFriendCode } from './friends';
 import { TRANSPORTS, type Link, type Transport } from './transport';
 
 type Message<T extends ServerMessage['t']> = Extract<ServerMessage, { t: T }>;
@@ -69,11 +70,25 @@ export class Session {
   ) {}
 
   create(profile: NetProfile): void {
-    void this.enter({ t: 'create', v: NET.version, profile });
+    void this.enter({ t: 'create', v: NET.version, profile, friend: myFriendCode() });
   }
 
   join(code: string, profile: NetProfile): void {
-    void this.enter({ t: 'join', v: NET.version, code: code.trim().toUpperCase(), profile });
+    void this.enter({ t: 'join', v: NET.version, code: code.trim().toUpperCase(), profile, friend: myFriendCode() });
+  }
+
+  /**
+   * Which of these friend codes are in a room right now, and where. A quick question that does not
+   * join anything. Null when no server answered (it may be asleep).
+   */
+  async friendsOnline(codes: string[]): Promise<Record<string, FriendStatus> | null> {
+    for (const address of this.addresses()) {
+      const reply = await this.ask(address, { t: 'who', v: NET.version, codes });
+      if (!reply) continue;
+      reply.link.close();
+      if (reply.first.t === 'who') return reply.first.friends;
+    }
+    return null;
   }
 
   settings(settings: RoomSettings): void {
@@ -208,6 +223,6 @@ export class Session {
       this.set({ room: message.room, you: message.you, status: message.room.playing ? 'playing' : 'lobby', error: '' });
     } else if (message.t === 'error') this.set({ error: message.message });
     else if (message.t === 'start') this.onStart(message);
-    else this.onState(message);
+    else if (message.t === 'state') this.onState(message);
   }
 }

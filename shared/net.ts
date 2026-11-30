@@ -17,8 +17,23 @@ export const NET = {
   holdSeconds: 25,
   /** A snapshot is sent every this many 60 Hz ticks. */
   snapshotEvery: 3,
-  version: 4,
+  version: 5,
 } as const;
+
+/**
+ * A friend code: given to a friend so they can add you. Same letters as room codes, so it is easy
+ * to read out. It is shared only by the player's own choice; the server never lists it.
+ */
+export const FRIEND = { length: 6, alphabet: 'ABCDEFGHJKMNPQRSTUVWXYZ23456789' } as const;
+
+export const isFriendCode = (code: unknown): code is string =>
+  typeof code === 'string' && code.length === FRIEND.length && [...code].every((c) => FRIEND.alphabet.includes(c));
+
+/** What a friend's line says about them: their name, and the room they are in (empty if none). */
+export interface FriendStatus {
+  name: string;
+  room: string;
+}
 
 /** How a player looks and what they carry. */
 export interface NetProfile {
@@ -57,8 +72,11 @@ export interface RoomInfo {
 }
 
 export type ClientMessage =
-  | { t: 'create'; v: number; profile: NetProfile }
-  | { t: 'join'; v: number; code: string; profile: NetProfile }
+  /** `friend` is your own friend code, so friends can find you while you are in a room. */
+  | { t: 'create'; v: number; profile: NetProfile; friend?: string }
+  | { t: 'join'; v: number; code: string; profile: NetProfile; friend?: string }
+  /** Asks which of these friend codes are in a room right now. Changes nothing. */
+  | { t: 'who'; v: number; codes: string[] }
   | { t: 'profile'; profile: NetProfile }
   | { t: 'settings'; settings: RoomSettings }
   | { t: 'start' }
@@ -79,5 +97,7 @@ export type ServerMessage =
   /** `token` is yours alone: it takes your place back if the connection drops. */
   | { t: 'room'; room: RoomInfo; you: string; token?: string }
   | { t: 'error'; message: string; missing?: boolean }
+  /** Only the friend codes asked about that are in a room; the others are left out. */
+  | { t: 'who'; friends: Record<string, FriendStatus> }
   | { t: 'start'; mode: ModeId; map: MapId; scoreLimit: number; state: ArenaSnapshot }
   | { t: 'state'; state: ArenaSnapshot; events: ArenaEvent[] };
