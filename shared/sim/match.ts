@@ -36,6 +36,10 @@ export interface PlayerState {
   chosen: readonly WeaponId[];
   /** Who last damaged this player in the current life. */
   hurtBy: string | null;
+  /** Damage this player has dealt to each other player's current life (who hurt them most gets the kill). */
+  dealt: Map<string, number>;
+  /** Damage this player took this life, by attacker. Cleared on respawn. */
+  took: Map<string, number>;
   /** Seconds left wearing the Overlord helmet. */
   overlord: number;
   /** Seconds since the last damage. */
@@ -176,6 +180,8 @@ export class Match {
       team: options.team ?? null,
       chosen: options.loadout ? [...options.loadout] : [...LOADOUT],
       hurtBy: null,
+      dealt: new Map(),
+      took: new Map(),
       overlord: 0,
       sinceHurt: 0,
       meleeWait: 0,
@@ -440,12 +446,32 @@ export class Match {
     victim.health -= amount;
     victim.sinceHurt = 0;
     victim.hurtBy = attacker?.id ?? null;
+    if (attacker && attacker !== victim && amount > 0) victim.took.set(attacker.id, (victim.took.get(attacker.id) ?? 0) + amount);
     events.push({ type: 'damage', attackerId: attacker?.id ?? victim.id, victimId, amount, crit });
     if (victim.health <= 0) {
       // Hurting yourself counts as a death for you and a point for nobody.
-      this.eliminate(victim, attacker === victim ? null : attacker, weapon, crit, events);
+      this.eliminate(victim, this.leadingAttacker(victim, attacker === victim ? null : attacker), weapon, crit, events);
     }
     return events;
+  }
+
+  /**
+   * Whoever dealt the most damage to this life gets the kill; a tie goes to whoever landed the last
+   * blow. With no one on record, the last blow stands.
+   */
+  private leadingAttacker(victim: PlayerState, last: PlayerState | null): PlayerState | null {
+    let best: PlayerState | null = null;
+    let most = -1;
+    for (const [id, dealt] of victim.took) {
+      const p = this.players.get(id);
+      if (!p || p === victim) continue;
+      const isLast = p === last;
+      if (dealt > most || (dealt === most && isLast)) {
+        best = p;
+        most = dealt;
+      }
+    }
+    return best ?? last;
   }
 
   /** Gives up your life: pausing does this. It counts as a death and nobody's elimination. */
@@ -505,6 +531,7 @@ export class Match {
     p.abilityWait = 0;
     p.cloak = p.slow = p.guard = p.guardTime = 0;
     p.hurtBy = null;
+    p.took = new Map();
   }
 
   /** Prefers spawns far from living enemies and out of their sight, with a little randomness. */
