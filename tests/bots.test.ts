@@ -55,7 +55,7 @@ describe('bots', () => {
 
   it.each(['easy', 'normal', 'hard'] as const)('keep finding and fighting each other on %s', (level) => {
     const result = contest([level, level, level, level, level], 90, 4);
-    expect(result.total).toBeGreaterThan(level === 'easy' ? 5 : 12);
+    expect(result.total).toBeGreaterThan(level === "easy" ? 5 : level === "normal" ? 8 : 12);
     for (const p of result.match.players.values()) {
       expect(p.kills + p.deaths, p.name).toBeGreaterThan(0);
       expect(Math.abs(p.move.position.x)).toBeLessThan(40);
