@@ -138,6 +138,12 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 
 - Quick play (home and Play page) first asks which map, with the last one highlighted and a Surprise me choice (owner's request, 2026-11-28). Mode cards and the custom room keep using the saved map.
 
+### Join game (owner's request, 2026-11-30)
+
+- **Join game** button on the home page: asks the server for open rooms (`list` message, `server/src/rooms.ts` `openRooms()`) and joins the fullest one with more than one person in it. If none, it says so. Players who have dropped their line don't count.
+- **Protocol:** the `list` message is additive and does not change `NET.version`. An older server ignores it, so the button then reports that no server answered after about six seconds.
+- **Needs a Render update.** Until the server is redeployed, Join game can't find games. The change is on its own branch and has not been deployed.
+
 ### Leaderboard (owner's request, 2026-11-30)
 
 - **Leaderboard tab** in the menu (`client/src/ui/menu/LeaderboardPage.tsx`): the best 100 players by wins, then kills, reading the Supabase table `leaderboard` with the publishable key (`client/.env.production`). Shows "not connected yet" without those settings.

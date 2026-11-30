@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_PER_MATCH, cleanSubmission } from '../client/src/game/core/leaderboard';
+import { MAX_PER_MATCH, cleanSubmission } from '../client/src/game/core/leaderboardRules';
 
 describe('leaderboard submissions from this browser', () => {
   it('caps kills and deaths for one match', () => {

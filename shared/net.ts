@@ -29,6 +29,16 @@ export const FRIEND = { length: 6, alphabet: 'ABCDEFGHJKMNPQRSTUVWXYZ23456789' }
 export const isFriendCode = (code: unknown): code is string =>
   typeof code === 'string' && code.length === FRIEND.length && [...code].every((c) => FRIEND.alphabet.includes(c));
 
+/** A room with people in it that has space for more. */
+export interface OpenRoom {
+  code: string;
+  people: number;
+  mode: ModeId;
+  map: MapId;
+  /** A match is running; you join it as it stands. */
+  playing: boolean;
+}
+
 /** What a friend's line says about them: their name, and the room they are in (empty if none). */
 export interface FriendStatus {
   name: string;
@@ -77,6 +87,8 @@ export type ClientMessage =
   | { t: 'join'; v: number; code: string; profile: NetProfile; friend?: string }
   /** Asks which of these friend codes are in a room right now. Changes nothing. */
   | { t: 'who'; v: number; codes: string[] }
+  /** Asks for rooms that have people in them and room to join. Changes nothing. */
+  | { t: 'list'; v: number }
   | { t: 'profile'; profile: NetProfile }
   | { t: 'settings'; settings: RoomSettings }
   | { t: 'start' }
@@ -99,5 +111,7 @@ export type ServerMessage =
   | { t: 'error'; message: string; missing?: boolean }
   /** Only the friend codes asked about that are in a room; the others are left out. */
   | { t: 'who'; friends: Record<string, FriendStatus> }
+  /** Open rooms, fullest first. Each lists its code, how many people are in it, and its mode and map. */
+  | { t: 'list'; rooms: OpenRoom[] }
   | { t: 'start'; mode: ModeId; map: MapId; scoreLimit: number; state: ArenaSnapshot }
   | { t: 'state'; state: ArenaSnapshot; events: ArenaEvent[] };
