@@ -1336,3 +1336,11 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 
 /* In the scrolling layout, pop-up boxes still cover the screen. */
 .stage.compact .screen > .closer, .stage.compact .screen > .celebrate { position: fixed; inset: 0; width: auto; height: auto; }
+.leaderboard { gap: 12px; overflow: auto; }
+.leaderboard .board-note { margin: 0; font-size: 15px; color: var(--muted); }
+.leaderboard .board { width: 100%; border-collapse: collapse; font-size: 22px; }
+.leaderboard .board th { font-size: 15px; text-align: right; color: var(--muted); text-transform: uppercase; padding: 6px 12px; border-bottom: 2px solid var(--line); }
+.leaderboard .board td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+.leaderboard .board th:nth-child(2), .leaderboard .board td:nth-child(2) { text-align: left; }
+.leaderboard .board td:nth-child(2) { font-size: 24px; font-weight: 700; }
+.leaderboard .board td:first-child, .leaderboard .board th:first-child { text-align: left; width: 48px; }
