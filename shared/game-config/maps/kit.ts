@@ -198,15 +198,34 @@ export function mapKit() {
     }
     // Collision for every leg the models draw: two pairs per section.
     const inset = (step / 8) * 0.3;
+    // Two sections that meet place legs that overlap. Those legs are joined into one block, so every
+    // leg still stops a player and the result does not depend on which section comes first.
+    type Leg = { x: Range; z: Range };
+    const legs: Leg[] = [];
     for (let i = 0; i < count; i++) {
       for (const end of [lo + i * step + inset, lo + (i + 1) * step - inset]) {
         for (const side of alongX ? z : x) {
           const inner = side === (alongX ? z[0] : x[0]) ? side + 0.3 : side - 0.3;
           const [px, pz] = alongX ? [end, inner] : [inner, end];
-          solid('pillar', [px - 0.3, px + 0.3], [0, top - 0.4], [pz - 0.3, pz + 0.3]);
+          legs.push({ x: [px - 0.3, px + 0.3], z: [pz - 0.3, pz + 0.3] });
         }
       }
     }
+    const touching = (a: Leg, b: Leg) => a.x[0] < b.x[1] && b.x[0] < a.x[1] && a.z[0] < b.z[1] && b.z[0] < a.z[1];
+    for (let merged = true; merged; ) {
+      merged = false;
+      outer: for (let a = 0; a < legs.length; a++) {
+        for (let b = a + 1; b < legs.length; b++) {
+          if (!touching(legs[a]!, legs[b]!)) continue;
+          const [p, q] = [legs[a]!, legs[b]!];
+          legs[a] = { x: [Math.min(p.x[0], q.x[0]), Math.max(p.x[1], q.x[1])], z: [Math.min(p.z[0], q.z[0]), Math.max(p.z[1], q.z[1])] };
+          legs.splice(b, 1);
+          merged = true;
+          break outer;
+        }
+      }
+    }
+    for (const leg of legs) solid('pillar', leg.x, [0, top - 0.4], leg.z);
   }
 
   function pad(cx: number, cz: number, lift: number): void {
