@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // GitHub Pages serves the game from a sub-folder; Vercel and local builds use the root.
+  base: process.env.GITHUB_PAGES ? '/helmet-wars/' : '/',
   plugins: [
     react(),
     {
