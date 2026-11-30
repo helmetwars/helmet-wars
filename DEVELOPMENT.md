@@ -138,6 +138,14 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 
 - Quick play (home and Play page) first asks which map, with the last one highlighted and a Surprise me choice (owner's request, 2026-11-28). Mode cards and the custom room keep using the saved map.
 
+### Fresh start, names, spread, recommendations (owner's request, 2026-11-30)
+
+- **Everyone starts again.** `client/src/game/core/reset.ts` clears every saved `helmet-wars.*` key (progress, settings, friends, friend code) once per `RESET_ID`. Bump that id to repeat the reset; it runs before the app loads (`main.tsx`).
+- **Name on first visit.** A new browser shows "Choose your name" (`client/src/ui/NameFirst.tsx`); the name is kept in settings on that device and the prompt does not return.
+- **No moving spread penalty.** `movementSpread` is zero for every weapon (`shared/game-config/weapons.ts`), so moving no longer widens the shot cone. Standing still and bloom from firing are unchanged. Not playtested.
+- **Recommended panel** on the home page: up to three tips from the player's own matches, daily quests and friends (`client/src/game/core/recommend.ts`, tested in `tests/recommend.test.ts`). Nothing is sent anywhere.
+- **Not done:** the overall leaderboard of every player name. It needs a shared store on the server (the server keeps nothing between restarts), so it waits for the owner's decision.
+
 ### Ammo only (owner's request, 2026-11-28)
 
 - The only pickups are ammo packs: health, shield, speed, jump, damage, armor, the Overlord pickup, grenades and the healing station are gone from every map as played (`PICKUPS` in `maps/index.ts`; the map files still place them). Crates and locked chests drop ammo. Bots have no grenades. The Overlord remains only as the Boss battle's boss.

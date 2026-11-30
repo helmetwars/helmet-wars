@@ -5,6 +5,7 @@ import { KillBanner } from '../ui/KillBanner';
 import { Game, type Kill, type Downed, type HudState, type MatchResult, type ShotFeedback } from '../game/core/Game';
 import { preloadFiles } from '../game/core/preload';
 import { loadProfile, recordActivity, recordResult } from '../game/core/progress';
+import { hasName, markNamed } from '../game/core/reset';
 import { splashDone, splashProgress } from '../game/core/splash';
 import { TOUCH, goLandscape } from '../game/core/touch';
 import { RemoteMatch } from '../game/networking/remoteMatch';
@@ -14,6 +15,7 @@ import type { HeroPlace } from '../game/player/menuHero';
 import { Hud } from '../ui/Hud';
 import type { Preview, Tab } from '../ui/menu/common';
 import { Menu } from '../ui/menu/Menu';
+import { NameFirst } from '../ui/NameFirst';
 import { Pause } from '../ui/Pause';
 import { Redeploy } from '../ui/Redeploy';
 import { Results } from '../ui/Results';
@@ -63,6 +65,8 @@ export function App() {
   const [settings, setSettings] = useState(() => ownedOnly(loadSettings()));
   const [profile, setProfile] = useState(loadProfile);
   const [problem, setProblem] = useState('');
+  /** A new player in this browser has not chosen a name yet. */
+  const [named, setNamed] = useState(hasName);
   const [hit, setHit] = useState<(ShotFeedback & { id: number }) | null>(null);
   const [hurt, setHurt] = useState<{ id: number; angle: number } | null>(null);
   const [down, setDown] = useState<Downed | null>(null);
@@ -360,6 +364,15 @@ export function App() {
         </p>
       )}
       {phase === 'playing' && kill && <KillBanner key={kill.id} kill={kill} />}
+      {home && !named && (
+        <NameFirst
+          save={(name) => {
+            change({ name });
+            markNamed();
+            setNamed(true);
+          }}
+        />
+      )}
       {home && (
         <Stage>
           <Menu
