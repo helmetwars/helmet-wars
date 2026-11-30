@@ -1316,6 +1316,10 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 /* Quick play: which map? */
 .closer.quick-maps .panel { width: 760px; gap: 16px; animation: stamp 0.28s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 .quick-maps h2 { font-size: 36px; text-transform: uppercase; }
+.bot-level { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
+.bot-level > span { font-size: 16px; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.bot-level button { height: 36px; padding: 0 16px; border-radius: 9px; border: 2px solid var(--line); background: rgb(255 255 255 / 0.06); font-size: 16px; text-transform: uppercase; color: var(--off-white); }
+.bot-level button[aria-checked='true'] { background: var(--orange); border-color: var(--orange-lit); }
 .quick-maps .places { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; width: 100%; }
 .quick-maps .places button { position: relative; height: 230px; padding: 0; border-radius: 14px; overflow: hidden; border: 3px solid var(--line); text-align: left; color: var(--off-white); transition: transform 0.12s, border-color 0.12s; }
 .quick-maps .places button:hover, .quick-maps .places button:focus-visible { border-color: #fff; transform: translateY(-4px); }
