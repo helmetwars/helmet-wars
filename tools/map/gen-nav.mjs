@@ -54,6 +54,14 @@ const DUNES_RAISED = [
   ['sB', -11, 0, -29.5], ['r1', -22.4, 3.6, -29.5], ['r2', -28.8, 3.6, -26], ['r3', -28.8, 3.6, -20], ['r4', -28.8, 3.6, -13],
 ];
 
+/** Ridgeline's ridge tops and knoll, written for the north and mirrored for the south by gridNodes. */
+const RIDGELINE_RAISED = [
+  // The ridge ramp: foot on the valley floor, then the ridge top beyond its high end.
+  ['r-foot', -32.5, 0, -31], ['r-top', -15, 6, -31], ['r-b', 0, 6, -31], ['r-c', 12, 6, -31], ['r-d', 24, 6, -31],
+  // The knoll ramp on the west side, and the top of the knoll.
+  ['k-foot', -12, 0, 0], ['k-a', -2, 3, -2], ['k-b', 2, 3, -2],
+];
+
 /** Open ground gets an even grid, wherever there is room to stand; the rest is listed by hand. */
 function gridNodes(map, raised, extra = []) {
   const nodes = [...extra];
@@ -138,3 +146,4 @@ function build(map, NODES, file) {
 build(hw.SCRAPYARD, SCRAPYARD_NODES, 'scrapyard-nav.json');
 build(hw.FROSTBITE, frostbiteNodes(hw.FROSTBITE), 'frostbite-nav.json');
 build(hw.DUNES, gridNodes(hw.DUNES, DUNES_RAISED), 'dunes-nav.json');
+build(hw.RIDGELINE, gridNodes(hw.RIDGELINE, RIDGELINE_RAISED), 'ridgeline-nav.json');

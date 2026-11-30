@@ -14,6 +14,7 @@ export * from './game-config/cosmetics';
 export * from './game-config/maps/scrapyard';
 export * from './game-config/maps/frostbite';
 export * from './game-config/maps/dunes';
+export * from './game-config/maps/ridgeline';
 export * from './game-config/maps';
 export * from './sim/math';
 export * from './sim/world';
