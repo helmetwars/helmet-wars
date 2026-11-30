@@ -68,6 +68,8 @@ export function PlayPage({ settings, change, open, loading, play, online }: Menu
       {choosing && (
         <QuickMaps
           last={settings.map}
+          difficulty={settings.difficulty}
+          setDifficulty={(difficulty) => change({ difficulty })}
           close={() => setChoosing(false)}
           pick={(map) => {
             change({ map });

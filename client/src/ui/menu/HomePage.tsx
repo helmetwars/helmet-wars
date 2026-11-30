@@ -90,6 +90,8 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
       {choosing && (
         <QuickMaps
           last={settings.map}
+          difficulty={settings.difficulty}
+          setDifficulty={(difficulty) => change({ difficulty })}
           close={() => setChoosing(false)}
           pick={(map) => {
             change({ map });
