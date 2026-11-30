@@ -29,7 +29,7 @@ npm run screenshots      # map renders into docs/screenshots (dev server running
 
 ## Architecture rules
 
-- The shared simulation is authoritative. A client sends `InputCommand` only: never positions, damage, hits, XP, currency or ownership.
+- The shared simulation is authoritative. A client sends `InputCommand` only: never positions, damage, hits, XP, currency or ownership. One exception, owner-approved 2026-11-30: a finished bot or offline match may send its kills, deaths and win to the leaderboard (`client/src/game/core/leaderboard.ts`). These numbers are capped and can be faked; only online results are checked by the server. Nothing else may be sent this way.
 - Fixed 60 Hz tick (`TICK_DT`). Rendering interpolates between ticks.
 - Collision comes from map data, never from art meshes. Changing a model must not change gameplay.
 - Every gameplay value lives in `shared/game-config/`.
