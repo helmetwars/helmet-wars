@@ -1,3 +1,4 @@
+import { recordResults } from './leaderboard';
 import {
   Arena,
   COSMETICS,
@@ -218,6 +219,7 @@ export class Rooms {
       }
       room.events.push(...arena.step());
       if (arena.match.ended) room.over++;
+      if (room.over === 1) this.report(room, arena);
       // The final tick is sent at once, so everyone sees the result.
       if (arena.tick % NET.snapshotEvery === 0 || room.over === 1) this.publish(room);
       if (room.over >= 1) {
@@ -226,6 +228,17 @@ export class Rooms {
         this.announce(room);
       }
     }
+  }
+
+  /** Sends the results of a finished match, for the people in the room, to the leaderboard. */
+  private report(room: Room, arena: Arena): void {
+    let winners: string[] = [];
+    for (const e of room.events) if (e.kind === 'match' && e.event.type === 'ended') winners = e.event.winnerIds;
+    const results = [...room.members.values()].flatMap((m) => {
+      const p = arena.match.players.get(m.id);
+      return p ? [{ name: m.profile.name, won: winners.includes(m.id), kills: p.kills, deaths: p.deaths }] : [];
+    });
+    void recordResults(results);
   }
 
   /** Which of these friend codes are in a room now, and where. Changes nothing. */

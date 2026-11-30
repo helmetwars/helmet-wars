@@ -11,13 +11,14 @@ import { LockerPage } from './LockerPage';
 import { OnlinePage } from './OnlinePage';
 import { PassPage } from './PassPage';
 import { PlayPage } from './PlayPage';
+import { LeaderboardPage } from './LeaderboardPage';
 import { RoomPage } from './RoomPage';
 import { SettingsPage } from './SettingsPage';
 import { ShopPage } from './ShopPage';
 
 const TABS: [Tab, string, IconName][] = [
   ['home', 'Home', 'home'], ['play', 'Play', 'play'], ['armory', 'Armory', 'gun'], ['locker', 'Locker', 'helmet'], ['shop', 'Shop', 'shop'],
-  ['pass', 'Battle pass', 'crown'], ['career', 'Career', 'career'], ['settings', 'Settings', 'settings'],
+  ['pass', 'Battle pass', 'crown'], ['career', 'Career', 'career'], ['leaderboard', 'Leaderboard', 'people'], ['settings', 'Settings', 'settings'],
 ];
 
 /** Where the floating helmet appears on each page. */
@@ -107,6 +108,7 @@ export function Menu(props: MenuProps & { tab: Tab; place(place: HeroPlace | nul
         {tab === 'shop' && <ShopPage {...props} />}
         {tab === 'pass' && <PassPage {...props} />}
         {tab === 'career' && <CareerPage {...props} />}
+        {tab === 'leaderboard' && <LeaderboardPage {...props} />}
         {tab === 'settings' && <SettingsPage {...props} />}
       </div>
     </>

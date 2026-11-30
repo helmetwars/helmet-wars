@@ -7,7 +7,7 @@ import type { Settings } from '../../game/core/settings';
 import { Coin, Icon, type IconName } from '../icons';
 import { useThumbnail, type Look } from '../thumbnails';
 
-export type Tab = 'home' | 'play' | 'room' | 'online' | 'armory' | 'locker' | 'shop' | 'pass' | 'career' | 'settings';
+export type Tab = 'home' | 'play' | 'room' | 'online' | 'armory' | 'locker' | 'shop' | 'pass' | 'career' | 'leaderboard' | 'settings';
 
 /** Something to try on the menu helmet without equipping it. */
 export type Preview = GameLook | null;
