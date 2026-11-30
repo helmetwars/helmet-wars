@@ -138,6 +138,12 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 
 - Quick play (home and Play page) first asks which map, with the last one highlighted and a Surprise me choice (owner's request, 2026-11-28). Mode cards and the custom room keep using the saved map.
 
+### Slow computers (owner's request, 2026-11-30)
+
+- **Low start for weak devices.** The first time a browser opens the game, a Chromebook, a machine with four or fewer cores, or one with four gigabytes of memory or less starts on the Low preset (`client/src/game/core/perf.ts`, applied in `settings.ts`). It is saved, and the player can change it in Settings. It does not run again.
+- Low turns off shadows, glow, extra shading and dusk, and draws at three quarters resolution.
+- **Not measured on a Chromebook.** The cause of the lag is not confirmed. If Low still lags, the next step is a profile on that machine, not a guess.
+
 ### Join game (owner's request, 2026-11-30)
 
 - **Join game** button on the home page: asks the server for open rooms (`list` message, `server/src/rooms.ts` `openRooms()`) and joins the fullest one with more than one person in it. If none, it says so. Players who have dropped their line don't count.

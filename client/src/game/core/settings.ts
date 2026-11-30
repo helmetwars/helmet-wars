@@ -1,5 +1,6 @@
 import { VIEW_IDS, type ViewId } from '../player/views';
 import { TOUCH } from './touch';
+import { LOW_PRESET, isLowEnd } from './perf';
 import { DIFFICULTIES, HEALTH_MODES, MODES, HELMET_IDS, LOADOUT, cleanLoadout, isMapId, type MapId, type DifficultyId, type HealthMode, type ModeId, type HelmetId, type MovementOverrides, type WeaponId } from '@helmet-wars/shared';
 
 export type Quality = 'low' | 'medium' | 'high';
@@ -55,12 +56,21 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = { sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', volume: { master: 0.8, music: 0.35, effects: 0.8 }, brightness: 1, shadows: true, glow: true, extraShading: false, dusk: false, movement: {} };
 
 const KEY = 'helmet-wars.settings';
+const LOW_END_KEY = 'helmet-wars.low-end-checked';
 
 export function loadSettings(): Settings {
   try {
     // Phones start on lighter graphics; anything you choose yourself is kept.
     const start: Settings = TOUCH ? { ...DEFAULT_SETTINGS, quality: 'medium', shadows: false, glow: false } : DEFAULT_SETTINGS;
     const saved = { ...start, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) };
+    // Slow computers and Chromebooks start on Low, once; after that the player's own choice stands.
+    if (!localStorage.getItem(LOW_END_KEY)) {
+      localStorage.setItem(LOW_END_KEY, '1');
+      if (isLowEnd({ cores: navigator.hardwareConcurrency, memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory, agent: navigator.userAgent })) {
+        Object.assign(saved, LOW_PRESET);
+        saveSettings(saved as Settings);
+      }
+    }
     if (!HELMET_IDS.includes(saved.helmet)) saved.helmet = DEFAULT_SETTINGS.helmet;
     saved.loadout = cleanLoadout(saved.loadout);
     if (!Object.hasOwn(MODES, saved.mode)) saved.mode = DEFAULT_SETTINGS.mode;
