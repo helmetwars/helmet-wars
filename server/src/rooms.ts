@@ -7,11 +7,13 @@ import {
   MODES,
   NET,
   MAPS,
+  isFriendCode,
   isMapId,
   TICK_DT,
   cleanLoadout,
   type ArenaEvent,
   type ClientMessage,
+  type FriendStatus,
   type NetInput,
   type NetProfile,
   type RoomInfo,
@@ -36,12 +38,16 @@ const MAX_ROOMS = 100;
 const MAX_QUEUE = 30;
 /** How many inputs may run in one go after a hiccup. */
 const MAX_BURST = 12;
+/** Friend codes asked about in one go. */
+const MAX_FRIENDS = 50;
 
 interface Member {
   id: string;
   connection: Connection;
   /** The secret that takes this place back after a lost connection. */
   token: string;
+  /** The friend code this person gave, or '' for none. Never sent to the room. */
+  friend: string;
   /** Ticks left before a dropped player's place is given up; 0 while connected. */
   away: number;
   profile: NetProfile;
@@ -110,9 +116,13 @@ export class Rooms {
     if (message.t === 'create' || message.t === 'join') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
       this.leave(connection);
-      if (message.t === 'create') this.create(connection, message.profile);
-      else this.join(connection, String(message.code ?? ''), message.profile);
+      if (message.t === 'create') this.create(connection, message.profile, message.friend);
+      else this.join(connection, String(message.code ?? ''), message.profile, message.friend);
       return;
+    }
+    if (message.t === 'who') {
+      if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
+      return connection.send({ t: 'who', friends: this.presence(message.codes) });
     }
     if (message.t === 'resume') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
@@ -218,7 +228,21 @@ export class Rooms {
     }
   }
 
-  private create(connection: Connection, profile: unknown): void {
+  /** Which of these friend codes are in a room now, and where. Changes nothing. */
+  private presence(codes: unknown): Record<string, FriendStatus> {
+    const friends: Record<string, FriendStatus> = {};
+    if (!Array.isArray(codes)) return friends;
+    const asked = new Set(codes.slice(0, MAX_FRIENDS).filter(isFriendCode));
+    for (const room of this.rooms.values()) {
+      for (const member of room.members.values()) {
+        // Someone whose line has dropped is not really there.
+        if (member.friend && !member.away && asked.has(member.friend)) friends[member.friend] = { name: member.profile.name, room: room.code };
+      }
+    }
+    return friends;
+  }
+
+  private create(connection: Connection, profile: unknown, friend: unknown): void {
     if (this.rooms.size >= MAX_ROOMS) return connection.send({ t: 'error', message: 'The server is full. Try again shortly.' });
     let code = '';
     do {
@@ -226,15 +250,15 @@ export class Rooms {
     } while (this.rooms.has(code));
     const room: Room = { code, hostId: '', settings: { ...DEFAULTS }, members: new Map(), arena: null, events: [], over: 0 };
     this.rooms.set(code, room);
-    this.add(room, connection, profile);
+    this.add(room, connection, profile, friend);
   }
 
-  private join(connection: Connection, code: string, profile: unknown): void {
+  private join(connection: Connection, code: string, profile: unknown, friend: unknown): void {
     const room = this.rooms.get(code.trim().toUpperCase());
     if (!room) return connection.send({ t: 'error', message: 'No room has that code.', missing: true });
     if (room.arena?.match.ended) return connection.send({ t: 'error', message: 'That match is just ending. Try again in a moment.' });
     if (room.members.size >= NET.maxPlayers) return connection.send({ t: 'error', message: 'That room is full.' });
-    const member = this.add(room, connection, profile);
+    const member = this.add(room, connection, profile, friend);
     // A match already under way takes them straight in.
     const { arena } = room;
     if (!arena?.join({ id: member.id, ...member.profile, team: null })) return;
@@ -242,9 +266,19 @@ export class Rooms {
     connection.send({ t: 'start', mode, map, scoreLimit: arena.match.config.scoreLimit, state: arena.snapshot(member.id) });
   }
 
-  private add(room: Room, connection: Connection, profile: unknown): Member {
+  private add(room: Room, connection: Connection, profile: unknown, friend: unknown): Member {
     const token = Array.from({ length: 28 }, () => ALPHABET[this.random(ALPHABET.length)]).join('');
-    const member: Member = { id: `p${this.nextId++}`, connection, token, away: 0, profile: cleanProfile(profile), team: null, queue: [], budget: 0 };
+    const member: Member = {
+      id: `p${this.nextId++}`,
+      connection,
+      token,
+      friend: isFriendCode(friend) ? friend : '',
+      away: 0,
+      profile: cleanProfile(profile),
+      team: null,
+      queue: [],
+      budget: 0,
+    };
     room.members.set(member.id, member);
     room.hostId ||= member.id;
     this.where.set(connection, { room, member });
