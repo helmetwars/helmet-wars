@@ -33,7 +33,8 @@ export function LeaderboardPage({ profile }: MenuProps) {
     if (!SUPABASE_URL || !SUPABASE_KEY) return;
     let live = true;
     setState({ status: 'loading' });
-    const query = 'select=name,matches,wins,kills,deaths&order=wins.desc,kills.desc,deaths.asc&limit=100';
+    // Most kills first, from bot and online matches alike.
+    const query = 'select=name,matches,wins,kills,deaths&order=kills.desc,deaths.asc&limit=100';
     fetch(`${SUPABASE_URL}/rest/v1/leaderboard?${query}`, {
       headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${SUPABASE_KEY}` },
       cache: 'no-store',
@@ -66,10 +67,9 @@ export function LeaderboardPage({ profile }: MenuProps) {
               <tr>
                 <th>#</th>
                 <th>Player</th>
-                <th>Wins</th>
                 <th>Kills</th>
                 <th>Deaths</th>
-                <th>K/D</th>
+                <th>Wins</th>
                 <th>Matches</th>
               </tr>
             </thead>
@@ -80,10 +80,9 @@ export function LeaderboardPage({ profile }: MenuProps) {
                   <td>
                     {i === 0 && <Icon name="crown" />} {row.name}
                   </td>
-                  <td>{row.wins}</td>
                   <td>{row.kills}</td>
                   <td>{row.deaths}</td>
-                  <td>{(row.kills / Math.max(1, row.deaths)).toFixed(2)}</td>
+                  <td>{row.wins}</td>
                   <td>{row.matches}</td>
                 </tr>
               ))}
