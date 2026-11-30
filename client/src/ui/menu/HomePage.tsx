@@ -56,6 +56,19 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
     change({ mode });
     play(true);
   };
+  /** Online games with other people in them, shown as a note under the button. */
+  const [joinNote, setJoinNote] = useState('');
+  const joinGame = async () => {
+    setJoinNote('Looking for a game…');
+    const rooms = await online.session.openRooms();
+    if (rooms === null) return setJoinNote('No online server answered. Try again in a minute.');
+    // Only games with more than one person in them.
+    const busy = rooms.find((r) => r.people > 1);
+    if (!busy) return setJoinNote('No game has more than one person right now. Create one with Custom Battle.');
+    setJoinNote('');
+    online.session.join(busy.code, online.you());
+    open('online');
+  };
 
   return (
     <>
@@ -97,6 +110,11 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
           ›››
         </i>
       </button>
+
+      <button className="join-game display" disabled={loading} onClick={joinGame}>
+        <Icon name="link" /> Join game
+      </button>
+      {joinNote && <p className="status" role="status">{joinNote}</p>}
 
       <div className="modes">
         <button className="mode team" disabled={loading} onClick={() => start('teams')}>

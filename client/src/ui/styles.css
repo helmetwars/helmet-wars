@@ -1142,6 +1142,9 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .friend button { width: 34px; height: 32px; }
 .join-friend { height: 42px; margin-top: 8px; border: 0; background: #2263bd; font-size: 18px; }
 .join-friend:hover { background: #2f7fe0; }
+.join-game { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; height: 40px; margin: 10px 0 0; padding: 0 18px; border: 0; border-radius: 9px; background: #2263bd; font-size: 18px; }
+.join-game:hover { background: #2f7fe0; }
+.join-game:disabled { opacity: 0.45; cursor: default; }
 .friend .join-now { width: auto; padding: 0 12px; font-size: 14px; background: #2263bd; }
 .friend .join-now:hover { background: #2f7fe0; }
 .friend-code { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0 8px; font-size: 14px; color: var(--muted); }

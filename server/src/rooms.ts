@@ -16,6 +16,7 @@ import {
   type ClientMessage,
   type FriendStatus,
   type NetInput,
+  type OpenRoom,
   type NetProfile,
   type RoomInfo,
   type RoomSettings,
@@ -124,6 +125,10 @@ export class Rooms {
     if (message.t === 'who') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
       return connection.send({ t: 'who', friends: this.presence(message.codes) });
+    }
+    if (message.t === 'list') {
+      if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
+      return connection.send({ t: 'list', rooms: this.openRooms() });
     }
     if (message.t === 'resume') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
@@ -239,6 +244,17 @@ export class Rooms {
       return p ? [{ name: m.profile.name, won: winners.includes(m.id), kills: p.kills, deaths: p.deaths }] : [];
     });
     void recordResults(results);
+  }
+
+  /** Rooms with people in them and space for more, fullest first. Changes nothing. */
+  private openRooms(): OpenRoom[] {
+    return [...this.rooms.values()]
+      .map((r) => ({ room: r, people: [...r.members.values()].filter((m) => !m.away).length }))
+      // Someone whose line has dropped is not really there, and a full room has no place left.
+      .filter(({ room, people }) => people > 0 && room.members.size < NET.maxPlayers && !room.arena?.match.ended)
+      .map(({ room, people }) => ({ code: room.code, people, mode: room.settings.mode, map: room.settings.map, playing: !!room.arena }))
+      .sort((a, b) => b.people - a.people)
+      .slice(0, 20);
   }
 
   /** Which of these friend codes are in a room now, and where. Changes nothing. */
