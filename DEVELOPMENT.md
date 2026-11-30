@@ -141,7 +141,8 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 ### Leaderboard (owner's request, 2026-11-30)
 
 - **Leaderboard tab** in the menu (`client/src/ui/menu/LeaderboardPage.tsx`): the best 100 players by wins, then kills, reading the Supabase table `leaderboard` with the publishable key (`client/.env.production`). Shows "not connected yet" without those settings.
-- **Results come from the server only.** When an online match ends, `server/src/rooms.ts` (`report()`) sends each human player's name, win, kills and deaths to `server/src/leaderboard.ts`, which calls the `record_result` function in Supabase with a secret key. Offline practice is not recorded.
+- **Bot and offline matches count too (owner's choice, 2026-11-30).** The browser reports each finished match (`client/src/game/core/leaderboard.ts`), with kills and deaths capped at 60 per match. These results can be faked; CLAUDE.md records the exception. The Leaderboard tab also shows this device's own record.
+- **Online results are checked by the server.** When an online match ends, `server/src/rooms.ts` (`report()`) sends each human player's name, win, kills and deaths to `server/src/leaderboard.ts`, which calls the `record_result` function in Supabase with a secret key. Offline practice is not recorded.
 - **Setup:** Supabase project `qccwbnvioyaybjbvmfdj` (free). The table and function are in the Supabase SQL editor (`leaderboard` table, read-only for anonymous users, `record_result` function). The server needs two environment variables on Render: `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Without them nothing is recorded.
 - **Names are not accounts.** Two people with the same name share one row; the name is the key. Nothing filters rude names yet.
 - Types: `@types/node` added as a dev dependency so the server code type-checks.

@@ -17,7 +17,15 @@ interface Row {
 type State = { status: 'off' } | { status: 'loading' } | { status: 'error' } | { status: 'ready'; rows: Row[] };
 
 /** The best players from online matches, with every name that has played one. */
-export function LeaderboardPage(_props: MenuProps) {
+export function LeaderboardPage({ profile }: MenuProps) {
+  // This device's own matches, bot and online alike.
+  const history = profile.history;
+  const yours = {
+    matches: history.length,
+    wins: history.filter((m) => m.won).length,
+    kills: history.reduce((sum, m) => sum + m.kills, 0),
+    deaths: history.reduce((sum, m) => sum + m.deaths, 0),
+  };
   const [state, setState] = useState<State>(SUPABASE_URL && SUPABASE_KEY ? { status: 'loading' } : { status: 'off' });
   const [reload, setReload] = useState(0);
 
@@ -41,7 +49,12 @@ export function LeaderboardPage(_props: MenuProps) {
 
   return (
     <div className="leaderboard">
-      <Title name="Leaderboard" note="Online matches only. Results come from the server." />
+      <Title name="Leaderboard" note="Bot, offline and online matches all count. Online results are checked by the server; the rest are reported by each browser." />
+      <Panel icon="person" title="Your record on this device">
+        <p className="status">
+          {yours.matches} matches · {yours.wins} wins · {yours.kills} kills · {yours.deaths} deaths
+        </p>
+      </Panel>
       <Panel icon="people" title="Best players" action={<button className="view display" onClick={() => setReload((n) => n + 1)}>Refresh</button>}>
         {state.status === 'off' && <p className="status">The leaderboard is not connected yet.</p>}
         {state.status === 'loading' && <p className="status">Loading…</p>}

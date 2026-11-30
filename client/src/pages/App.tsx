@@ -6,6 +6,7 @@ import { Game, type Kill, type Downed, type HudState, type MatchResult, type Sho
 import { preloadFiles } from '../game/core/preload';
 import { loadProfile, recordActivity, recordResult } from '../game/core/progress';
 import { hasName, markNamed } from '../game/core/reset';
+import { submitResult } from '../game/core/leaderboard';
 import { splashDone, splashProgress } from '../game/core/splash';
 import { TOUCH, goLandscape } from '../game/core/touch';
 import { RemoteMatch } from '../game/networking/remoteMatch';
@@ -120,6 +121,8 @@ export function App() {
     instance.onResult = (finished) => {
       setProfile(recordResult(finished));
       if (!finished.finished) return;
+      // A bot or offline match counts on the leaderboard too, under the name you chose.
+      void submitResult({ name: loadSettings().name, won: finished.won, kills: finished.kills, deaths: finished.deaths });
       instance.input.enabled = false;
       instance.input.reset();
       setResult(finished);
