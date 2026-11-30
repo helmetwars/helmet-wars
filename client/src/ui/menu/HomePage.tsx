@@ -1,6 +1,8 @@
 import { ABILITIES, COSMETICS, HELMETS, PASS_REWARDS, QUESTS, XP_PER_LEVEL, cosmetic, questClaimed, type HelmetId, type ModeId } from '@helmet-wars/shared';
 import { useEffect, useState } from 'react';
 import { claimDaily, levelOf } from '../../game/core/progress';
+import { recommend } from '../../game/core/recommend';
+import { loadFriends } from '../../game/networking/friends';
 import { Icon } from '../icons';
 import { Friends } from './Friends';
 import { QuickMaps } from './QuickMaps';
@@ -133,6 +135,14 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
       </button>
 
       <div className="side">
+        <Panel icon="bolt" title="Recommended" className="tips">
+          {recommend(profile, loadFriends().length).map((tip) => (
+            <button key={tip.text} className="tip" onClick={() => open(tip.target)}>
+              {tip.text}
+            </button>
+          ))}
+        </Panel>
+
         <Panel icon="people" title="Friends" className="party">
           <Friends online={online} open={open} />
         </Panel>

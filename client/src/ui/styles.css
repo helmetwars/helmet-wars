@@ -1151,6 +1151,16 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .friend-add input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border-radius: 8px; border: 2px solid rgb(255 255 255 / 0.2); background: rgb(0 0 0 / 0.3); color: #fff; text-transform: uppercase; letter-spacing: 0.12em; font-size: 16px; }
 .friend-add button { height: 38px; padding: 0 16px; border-radius: 8px; background: #2263bd; font-size: 16px; }
 .friend-add button:disabled { opacity: 0.45; cursor: default; }
+.tips { padding: 14px 20px; }
+.tip { display: block; width: 100%; text-align: left; padding: 7px 10px; margin-top: 6px; border-radius: 8px; background: rgb(255 255 255 / 0.06); font-size: 14px; line-height: 1.3; color: #e6e9f4; }
+.tip:hover { background: rgb(255 255 255 / 0.14); }
+.name-first { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(8 10 22 / 0.86); }
+.name-first form { display: grid; gap: 12px; width: min(420px, 90vw); padding: 26px; border-radius: 14px; background: #14192e; border: 2px solid rgb(255 255 255 / 0.14); }
+.name-first h2 { margin: 0; font-size: 26px; }
+.name-first p { margin: 0; font-size: 14px; color: var(--muted); }
+.name-first input { height: 46px; padding: 0 12px; border-radius: 9px; border: 2px solid rgb(255 255 255 / 0.2); background: rgb(0 0 0 / 0.3); color: #fff; font-size: 18px; }
+.name-first button { height: 46px; border-radius: 9px; font-size: 18px; background: #2263bd; }
+.name-first button:disabled { opacity: 0.45; cursor: default; }
 .quest { padding: 7px 0; border: 0; }
 .quest .bar { height: 8px; }
 .quest .bar i { background: #47d97f; }
