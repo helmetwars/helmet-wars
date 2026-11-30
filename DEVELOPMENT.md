@@ -138,6 +138,15 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 
 - Quick play (home and Play page) first asks which map, with the last one highlighted and a Surprise me choice (owner's request, 2026-11-28). Mode cards and the custom room keep using the saved map.
 
+### Leaderboard (owner's request, 2026-11-30)
+
+- **Leaderboard tab** in the menu (`client/src/ui/menu/LeaderboardPage.tsx`): the best 100 players by wins, then kills, reading the Supabase table `leaderboard` with the publishable key (`client/.env.production`). Shows "not connected yet" without those settings.
+- **Results come from the server only.** When an online match ends, `server/src/rooms.ts` (`report()`) sends each human player's name, win, kills and deaths to `server/src/leaderboard.ts`, which calls the `record_result` function in Supabase with a secret key. Offline practice is not recorded.
+- **Setup:** Supabase project `qccwbnvioyaybjbvmfdj` (free). The table and function are in the Supabase SQL editor (`leaderboard` table, read-only for anonymous users, `record_result` function). The server needs two environment variables on Render: `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Without them nothing is recorded.
+- **Names are not accounts.** Two people with the same name share one row; the name is the key. Nothing filters rude names yet.
+- Types: `@types/node` added as a dev dependency so the server code type-checks.
+- **Not tested against the live database.** The table is confirmed readable and not writable with the publishable key; the server path needs a real online match to check.
+
 ### Fresh start, names, spread, recommendations (owner's request, 2026-11-30)
 
 - **Everyone starts again.** `client/src/game/core/reset.ts` clears every saved `helmet-wars.*` key (progress, settings, friends, friend code) once per `RESET_ID`. Bump that id to repeat the reset; it runs before the app loads (`main.tsx`).
