@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../icons';
-import { Panel, Title, type MenuProps } from './common';
+import { Panel, type MenuProps } from './common';
 
 /** Where the leaderboard table lives. Both are public by design; the row-level security allows reading only. */
 const SUPABASE_URL = ((import.meta.env?.VITE_SUPABASE_URL as string | undefined) ?? '').trim().replace(/\/$/, '');
@@ -49,8 +49,11 @@ export function LeaderboardPage({ profile }: MenuProps) {
   }, [reload]);
 
   return (
-    <div className="leaderboard">
-      <Title name="Leaderboard" note="Bot, offline and online matches all count. Online results are checked by the server; the rest are reported by each browser." />
+    <div className="room-page leaderboard">
+      <header>
+        <h1 className="display">Leaderboard</h1>
+      </header>
+      <p className="board-note">Bot, offline and online matches all count. Online results are checked by the server; the rest are reported by each browser.</p>
       <Panel icon="person" title="Your record on this device">
         <p className="status">
           {yours.matches} matches · {yours.wins} wins · {yours.kills} kills · {yours.deaths} deaths
