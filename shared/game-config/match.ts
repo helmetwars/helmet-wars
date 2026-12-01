@@ -1,4 +1,7 @@
 import type { WeaponId } from '../types';
+/** A kill goal too high to reach: the match then ends when the timer runs out (unlimited kills). */
+export const NO_KILL_LIMIT = 9999;
+
 export interface MatchConfig {
   durationSeconds: number;
   scoreLimit: number;
@@ -31,7 +34,7 @@ export const HEALTH_MODES: Record<HealthMode, { name: string; note: string; reco
 
 export const FREE_FOR_ALL: MatchConfig = {
   durationSeconds: 5 * 60,
-  scoreLimit: 20,
+  scoreLimit: NO_KILL_LIMIT,
   maxHealth: 125,
   respawnDelay: 3,
   spawnProtection: 1.5,
@@ -129,12 +132,12 @@ export function modeLoadout(rules: ModeRules | undefined, chosen: readonly Weapo
 
 /** Playable now against bots; online against people once the multiplayer server exists. */
 export const MODES: Record<ModeId, ModeConfig> = {
-  ffa: { name: 'Free for all', note: 'Everyone for themselves', teams: false, rules: 'standard', scoreLimit: 20 },
+  ffa: { name: 'Free for all', note: 'Everyone for themselves', teams: false, rules: 'standard', scoreLimit: NO_KILL_LIMIT },
   teams: { name: 'Team battle', note: 'Two sides, first to 30', teams: true, rules: 'standard', scoreLimit: 30 },
-  snipers: { name: 'Sharpshooters', note: 'Sniper rifles only', teams: true, rules: 'snipers', scoreLimit: 20 },
+  snipers: { name: 'Sharpshooters', note: 'Sniper rifles only', teams: true, rules: 'snipers', scoreLimit: NO_KILL_LIMIT },
   tools: { name: 'Tool brawl', note: 'No guns, only your tool', teams: false, rules: 'tools', scoreLimit: 15 },
   hill: { name: 'King of the Hill', note: 'Hold the circle to score', teams: false, rules: 'hill', scoreLimit: 60 },
   capture: { name: 'Capture the Helmet', note: 'Steal theirs, first to 3', teams: true, rules: 'capture', scoreLimit: 3 },
   boss: { name: 'Boss battle', note: 'All against a giant boss', teams: true, rules: 'boss', scoreLimit: 1 },
-  custom: { name: 'Custom', note: 'Your own setup', teams: false, rules: 'standard', scoreLimit: 20 },
+  custom: { name: 'Custom', note: 'Your own setup', teams: false, rules: 'standard', scoreLimit: NO_KILL_LIMIT },
 };

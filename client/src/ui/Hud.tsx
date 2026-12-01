@@ -1,4 +1,4 @@
-import { GRENADE_RULES, WEAPONS, type AbilityId } from '@helmet-wars/shared';
+import { GRENADE_RULES, NO_KILL_LIMIT, WEAPONS, type AbilityId } from '@helmet-wars/shared';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { FLAIR } from '../game/player/emotes';
 import type { BattleState, HudState } from '../game/core/Game';
@@ -20,7 +20,7 @@ function Score({ battle }: { battle: BattleState }) {
   const hill = battle.mode === 'hill';
   return (
     <>
-      <div className={battle.team === null ? 'matchbar' : `matchbar side-${battle.team}`} title={`First to ${battle.scoreLimit}`}>
+      <div className={battle.team === null ? 'matchbar' : `matchbar side-${battle.team}`} title={battle.scoreLimit >= NO_KILL_LIMIT ? 'Most kills when time runs out' : `First to ${battle.scoreLimit}`}>
         <em className="ours">{ours}</em>
         <b className="display">{clock(battle.seconds)}</b>
         <em className="theirs">{theirs}</em>
