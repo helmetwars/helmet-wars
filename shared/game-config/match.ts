@@ -66,17 +66,17 @@ export interface BotDifficulty {
 }
 
 export const BOT_EASY: BotDifficulty = {
-  reactionTime: 1.2, turnSpeed: 2.4, aimErrorStart: 0.28, aimErrorSettled: 0.13, settleTime: 3, sightRange: 28,
+  reactionTime: 1.2, turnSpeed: 2.4, aimErrorStart: 0.4, aimErrorSettled: 0.19, settleTime: 3, sightRange: 28,
   burst: 0.4, pause: 1, dodge: 0.35, jumpiness: 0.002, headAim: 0, retreatHealth: 20, melee: 0.02, ability: 0.002, chases: false,
 };
 
 export const BOT_NORMAL: BotDifficulty = {
-  reactionTime: 0.75, turnSpeed: 4, aimErrorStart: 0.18, aimErrorSettled: 0.065, settleTime: 1.8, sightRange: 42,
+  reactionTime: 0.75, turnSpeed: 4, aimErrorStart: 0.26, aimErrorSettled: 0.093, settleTime: 1.8, sightRange: 42,
   burst: 0.6, pause: 0.55, dodge: 0.75, jumpiness: 0.007, headAim: 0.05, retreatHealth: 40, melee: 0.04, ability: 0.007, chases: true,
 };
 
 export const BOT_HARD: BotDifficulty = {
-  reactionTime: 0.4, turnSpeed: 6.5, aimErrorStart: 0.1, aimErrorSettled: 0.028, settleTime: 1, sightRange: 56,
+  reactionTime: 0.4, turnSpeed: 6.5, aimErrorStart: 0.14, aimErrorSettled: 0.04, settleTime: 1, sightRange: 56,
   burst: 0.55, pause: 0.3, dodge: 1, jumpiness: 0.012, headAim: 0.25, retreatHealth: 55, melee: 0.14, ability: 0.02, chases: true,
 };
 
