@@ -1,6 +1,7 @@
 import { recordResults } from './leaderboard';
 import {
   Arena,
+  cleanName,
   COSMETICS,
   DIFFICULTIES,
   HEALTH_MODES,
@@ -77,7 +78,7 @@ export function cleanProfile(raw: unknown): NetProfile {
   const p = (raw && typeof raw === 'object' ? raw : {}) as Partial<NetProfile>;
   const item = (id: unknown, type: string) => (typeof id === 'string' && COSMETICS.some((c) => c.id === id && c.type === type) ? id : '');
   // Only printable characters.
-  const name = (typeof p.name === 'string' ? p.name : '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 16);
+  const name = cleanName(typeof p.name === 'string' ? p.name : '');
   return {
     name: name || 'Player',
     helmet: HELMET_IDS.includes(p.helmet!) && p.helmet !== 'overlord' ? p.helmet! : 'striker',

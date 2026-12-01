@@ -16,6 +16,7 @@ export * from './game-config/maps/frostbite';
 export * from './game-config/maps/dunes';
 export * from './game-config/maps/ridgeline';
 export * from './game-config/maps';
+export * from './names';
 export * from './sim/math';
 export * from './sim/world';
 export * from './sim/movement';
