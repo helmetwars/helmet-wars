@@ -63,6 +63,8 @@ export interface PlayerState {
   protection: number;
   /** Takes no damage. Set only for an offline player on this device (admin god mode). */
   invulnerable: boolean;
+  /** Seconds left blinded by a flash. */
+  blind: number;
   kills: number;
   deaths: number;
   /** Eliminations during the current life. Drives evolution and streaks. */
@@ -183,6 +185,7 @@ export class Match {
       chosen: options.loadout ? [...options.loadout] : [...LOADOUT],
       hurtBy: null,
       invulnerable: false,
+      blind: 0,
       dealt: new Map(),
       took: new Map(),
       overlord: 0,
@@ -249,6 +252,7 @@ export class Match {
       p.overlord = Math.max(0, p.overlord - dt);
       if (p.id === this.objective.boss) p.overlord = Infinity;
       stepAbility(p, dt);
+      p.blind = Math.max(0, p.blind - dt);
       if (p.external) {
         p.protection = Math.max(0, p.protection - dt);
         continue;

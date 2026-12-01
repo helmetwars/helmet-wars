@@ -182,7 +182,7 @@ const items: ItemSpawn[] = [
   ...both<[ItemKind, number, number, number]>(
     [
       ['health', -26, 0, -27], ['shield', 6.5, TOP, -15], ['speed', -3.5, 0, -29.5], ['frag', 23.2, 0, -25],
-      ['impulse', -25.5, 0, 7], ['smoke', -11, 0, 15], ['jump', -34.5, 6.4, 5.5], ['damage', 0, TOP, -6],
+      ['flash', -25.5, 0, 7], ['smoke', -11, 0, 15], ['jump', -34.5, 6.4, 5.5], ['damage', 0, TOP, -6],
       ['ammo', -29, 0, -13], ['ammo', 23, TOP, -24], ['ammo', -13, 0, -22],
     ],
     ([, x, , z]) => [x, z],

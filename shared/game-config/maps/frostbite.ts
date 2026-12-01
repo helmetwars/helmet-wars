@@ -118,7 +118,7 @@ const both = <T>(list: T[], at: (entry: T) => [number, number]): [T, number, num
 
 const items: ItemSpawn[] = [
   ...both<[ItemKind, number, number, number]>(
-    [['health', -34, 0, -27], ['shield', -15.5, 3.6, -38.2], ['speed', 0, 0, -33], ['frag', -27, 0, 17], ['impulse', -9, 0, -26], ['ammo', -28, 0, -6], ['ammo', -17, 0, 27], ['ammo', 4, 0, -12]],
+    [['health', -34, 0, -27], ['shield', -15.5, 3.6, -38.2], ['speed', 0, 0, -33], ['frag', -27, 0, 17], ['flash', -9, 0, -26], ['ammo', -28, 0, -6], ['ammo', -17, 0, 27], ['ammo', 4, 0, -12]],
     ([, x, , z]) => [x, z],
   ).map(([[kind, , y], x, z]) => ({ kind, position: vec3(x, y, z) })),
   // The prizes sit in the contested middle.

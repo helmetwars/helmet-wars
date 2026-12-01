@@ -84,17 +84,18 @@ export function stepGrenades(field: GrenadeField, solids: Solid[], dt: number): 
 }
 
 /** What a blast does to a player standing with feet at `feet`: damage and a shove, if in sight. */
-export function blastEffect(solids: Solid[], blast: Blast, feet: Vec3): { damage: number; push: Vec3 | null } {
+export function blastEffect(solids: Solid[], blast: Blast, feet: Vec3): { damage: number; push: Vec3 | null; blind: number } {
   const config = GRENADES[blast.kind];
   const centre = vec3(blast.position.x, blast.position.y + 0.3, blast.position.z);
   const chest = vec3(feet.x, feet.y + 0.8, feet.z);
   const d = distance(centre, chest);
   const strength = clamp(1 - d / config.radius, 0, 1);
-  if (strength <= 0 || !hasLineOfSight(solids, centre, chest)) return { damage: 0, push: null };
-  if (config.push <= 0) return { damage: config.damage * strength, push: null };
+  if (strength <= 0 || !hasLineOfSight(solids, centre, chest)) return { damage: 0, push: null, blind: 0 };
+  const blind = config.blind * strength;
+  if (config.push <= 0) return { damage: config.damage * strength, push: null, blind };
   const speed = config.push * (0.45 + 0.55 * strength);
   const away = d > 0.01 ? vec3((chest.x - centre.x) / d, (chest.y - centre.y) / d, (chest.z - centre.z) / d) : vec3(0, 1, 0);
-  return { damage: config.damage * strength, push: vec3(away.x * speed, Math.max(away.y, 0.5) * speed, away.z * speed) };
+  return { damage: config.damage * strength, push: vec3(away.x * speed, Math.max(away.y, 0.5) * speed, away.z * speed), blind };
 }
 
 

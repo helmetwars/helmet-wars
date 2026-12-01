@@ -39,15 +39,27 @@ describe('grenades', () => {
     expect(fly(f, [floor, wall])[0]!.position.z).toBeGreaterThan(-5);
   });
 
-  it('damages by closeness, shoves with impulse, and is stopped by cover', () => {
+  it('damages by closeness, shoves with flash, and is stopped by cover', () => {
     const at = (kind: GrenadeKind) => ({ kind, owner: 'a', position: vec3() });
     const near = blastEffect([floor], at('frag'), vec3(1, 0, 0)).damage;
     expect(near).toBeGreaterThan(blastEffect([floor], at('frag'), vec3(5, 0, 0)).damage);
     expect(blastEffect([floor], at('frag'), vec3(GRENADES.frag.radius + 1, 0, 0)).damage).toBe(0);
-    const shove = blastEffect([floor], at('impulse'), vec3(2, 0, 0));
-    expect(shove.damage).toBe(0);
-    expect(shove.push!.x).toBeGreaterThan(3);
-    expect(shove.push!.y).toBeGreaterThan(5);
+    const blinded = blastEffect([floor], at('flash'), vec3(2, 0, 0));
+    expect(blinded.damage).toBe(0);
+    expect(blinded.push).toBeNull();
+    expect(blinded.blind).toBeGreaterThan(0);
+    expect(blastEffect([floor], at('flash'), vec3(GRENADES.flash.radius + 1, 0, 0)).blind).toBe(0);
+    const wall: Solid = { kind: 'wall', min: vec3(-10, 0, -6), max: vec3(10, 12, -5) };
+    const f = field();
+    throwGrenade(f, 'frag', 'a', vec3(0, 1.35, 0), vec3(0, 0, -1));
+    expect(fly(f, [floor, wall])[0]!.position.z).toBeGreaterThan(-5);
+  });
+
+  it('damages by closeness, shoves with flash, and is stopped by cover', () => {
+    const at = (kind: GrenadeKind) => ({ kind, owner: 'a', position: vec3() });
+    const near = blastEffect([floor], at('frag'), vec3(1, 0, 0)).damage;
+    expect(near).toBeGreaterThan(blastEffect([floor], at('frag'), vec3(5, 0, 0)).damage);
+    expect(blastEffect([floor], at('frag'), vec3(GRENADES.frag.radius + 1, 0, 0)).damage).toBe(0);
     const wall: Solid = { kind: 'wall', min: vec3(1, 0, -3), max: vec3(1.5, 4, 3) };
     expect(blastEffect([floor, wall], at('frag'), vec3(3, 0, 0)).damage).toBe(0);
   });
@@ -61,3 +73,4 @@ describe('grenades', () => {
     expect(f.smokes).toHaveLength(0);
   });
 });
+

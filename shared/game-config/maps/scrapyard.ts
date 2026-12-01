@@ -224,7 +224,7 @@ const items: ItemSpawn[] = (
     ['jump', 0, 0, -1],
     ['damage', 0, 4, 5],
     ['golden', 0, 4, -7.5],
-    ['frag', -12, 0, 3], ['impulse', -3, 0, -24], ['smoke', 26, 0, 0],
+    ['frag', -12, 0, 3], ['flash', -3, 0, -24], ['smoke', 26, 0, 0],
     // Ammo has to be found: packs round the yard and one in the middle.
     ['ammo', -27, 0, -18], ['ammo', 25, 0, -21], ['ammo', -25, 0, 27], ['ammo', 24, 0, 27], ['ammo', 0, 0, 7], ['ammo', 2, 0, -36],
   ] as [ItemKind, number, number, number][]
