@@ -261,3 +261,8 @@ Changed in `shared/game-config/weapons.ts`. Ripper unchanged.
 - Tagger: fire interval 0.08 to 0.13 s; aimed spread 0.3 to 0.2 degrees; falloff now 28 to 70 m (was 28 to 60), a mid-range precision rifle.
 - Hauler: magazine 75 to 50; reload 3.8 to 3.0 s.
 Hits to kill: Stinger 16 to 14. Tests updated in `tests/shop.test.ts`. Balance of these guns has not been playtested.
+
+## Ladders from the side (2026-12-01)
+
+Owner: ladders fail when approached from the side of the wall. Cause: a ladder only took hold within 0.75 m of its centre line, so walking at it from an angle ran into the wall. Now, beside a ladder (up to 2.5 m along the wall), walking toward it walks you along the wall to the front, then into the wall to climb. Airborne players on a ladder keep climbing. Only in front of the wall: on the roof, walking away from the wall does not count as walking at it. Changed in `shared/sim/movement.ts` (`ladderAlong`) and `shared/game-config/movement.ts` (`ladderAssistSide`). Test: `tests/ladder-approach.test.ts` (every 15 degrees within 60 degrees of the front, from 1.8 m). Left: starts about 1 m out at 70 to 75 degrees, right against a corner, still do not climb. Ridgeline has no ladders.
+
