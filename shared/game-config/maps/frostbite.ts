@@ -159,7 +159,7 @@ export const FROSTBITE: MapDefinition = {
   id: 'frostbite',
   name: 'Frostbite',
   theme: 'snow',
-  marks: [{ text: 'A', x: -31, z: 0 }, { text: 'B', x: 31, z: 0 }],
+  marks: [{ text: "A", x: -31, z: 0 }, { text: "B", x: 31, z: 0 }, { text: "HW-QABM-CHLA", x: -14, z: 6, size: 0.9 }, { text: "HW-AULJ-3DJH", x: 14, z: -6, size: 0.9 }, { text: "HW-BR6Y-UG8V", x: -26, z: -24, size: 0.9 }, { text: "HW-6R6U-655X", x: 26, z: 24, size: 0.9 }, { text: "HW-PRMZ-HHK7", x: 0, z: 28, size: 0.9 }],
   stripes: [[-1, -29.4, 2, 0.9], [-1, 28.5, 2, 0.9]],
   solids,
   props,

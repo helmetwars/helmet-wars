@@ -227,7 +227,7 @@ export const DUNES: MapDefinition = {
   id: 'dunes',
   name: 'Sunscorch',
   theme: 'desert',
-  marks: [{ text: 'A', x: -27, z: 5 }, { text: 'B', x: 27, z: -5 }],
+  marks: [{ text: "A", x: -27, z: 5 }, { text: "B", x: 27, z: -5 }, { text: "HW-BMVG-FXX6", x: -10, z: -6, size: 0.9 }, { text: "HW-ALEJ-8RFF", x: 14, z: 10, size: 0.9 }, { text: "HW-Y6C5-LMW2", x: -28, z: -30, size: 0.9 }, { text: "HW-ZGBS-KG3M", x: 26, z: 30, size: 0.9 }, { text: "HW-9SEP-YTFE", x: 0, z: -30, size: 0.9 }],
   stripes: [],
   solids,
   props,

@@ -272,7 +272,7 @@ const ladders: Ladder[] = [
 export const SCRAPYARD: MapDefinition = {
   id: 'scrapyard',
   name: 'Scrapyard',
-  marks: [{ text: 'A', x: -18.7, z: -19.5 }, { text: 'B', x: 19, z: 15 }],
+  marks: [{ text: "A", x: -18.7, z: -19.5 }, { text: "B", x: 19, z: 15 }, { text: "HW-WS3R-D7GQ", x: -14, z: -10, size: 0.9 }, { text: "HW-348K-PZVY", x: 10, z: 8, size: 0.9 }, { text: "HW-6WB5-Y97B", x: -30, z: 16, size: 0.9 }, { text: "HW-5LTA-7Q9Y", x: 22, z: -30, size: 0.9 }, { text: "HW-RF5Y-L7ZX", x: 6, z: 34, size: 0.9 }],
   stripes: [[-22.2, -28.9, 7, 0.9], [25, 11.5, 0.9, 7]],
   solids,
   props,

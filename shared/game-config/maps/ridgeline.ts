@@ -91,7 +91,7 @@ export const RIDGELINE: MapDefinition = {
   id: 'ridgeline',
   name: 'Ridgeline',
   theme: 'desert',
-  marks: [{ text: 'A', x: -31, z: 0 }, { text: 'B', x: 31, z: 0 }],
+  marks: [{ text: "A", x: -31, z: 0 }, { text: "B", x: 31, z: 0 }, { text: "HW-3YFZ-PGE3", x: -20, z: -16, size: 0.9 }, { text: "HW-5E76-DM4W", x: 20, z: 16, size: 0.9 }, { text: "HW-NPK2-7PXC", x: 0, z: -18, size: 0.9 }, { text: "HW-QHQG-DA9N", x: -6, z: 12, size: 0.9 }, { text: "HW-QCA8-ZYS8", x: 30, z: -10, size: 0.9 }],
   stripes: [[-1, -29.4, 2, 0.9], [-1, 28.5, 2, 0.9]],
   solids,
   props,
