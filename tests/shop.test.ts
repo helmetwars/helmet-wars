@@ -123,7 +123,7 @@ describe('loadouts', () => {
     expect(LOADOUT_OPTIONS.map((o) => o.length)).toEqual([13, 2]);
     expect(Object.keys(WEAPONS)).toHaveLength(15);
     // The RPGs (rocket, cluster) fire projectiles, so they have no hits-to-kill.
-    expect(LOADOUT_OPTIONS.flat().filter((id) => WEAPONS[id].category !== 'rpg').map((id) => hitsToKill(WEAPONS[id]))).toEqual([16, 21, 2, 3, 16, 16, 16, 6, 18, 8, 25, 7, 4]);
+    expect(LOADOUT_OPTIONS.flat().filter((id) => WEAPONS[id].category !== 'rpg').map((id) => hitsToKill(WEAPONS[id]))).toEqual([16, 21, 2, 3, 16, 14, 16, 6, 18, 8, 25, 7, 4]);
   });
 
   it('repairs a loadout that does not fit', () => {

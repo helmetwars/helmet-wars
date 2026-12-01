@@ -253,3 +253,11 @@ Also pending: Render needs a manual deploy for the unlimited kills and the snipe
 ## G key (2026-12-01)
 
 G swapped the finished art for grey blockout boxes (`toggleGreybox` in `client/src/game/core/Game.ts`), which looked like bad graphics to the owner. Now G works only in dev builds and for admins.
+
+## Gun balance (owner approved, 2026-12-01)
+
+Changed in `shared/game-config/weapons.ts`. Ripper unchanged.
+- Stinger: damage 8 to 9; falloff now 10 to 30 m (was 18 to 44), so it is a close-range SMG.
+- Tagger: fire interval 0.08 to 0.13 s; aimed spread 0.3 to 0.2 degrees; falloff now 28 to 70 m (was 28 to 60), a mid-range precision rifle.
+- Hauler: magazine 75 to 50; reload 3.8 to 3.0 s.
+Hits to kill: Stinger 16 to 14. Tests updated in `tests/shop.test.ts`. Balance of these guns has not been playtested.
