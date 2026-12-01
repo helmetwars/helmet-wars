@@ -21,9 +21,10 @@ function Score({ battle }: { battle: BattleState }) {
   return (
     <>
       <div className={battle.team === null ? 'matchbar' : `matchbar side-${battle.team}`} title={battle.scoreLimit >= NO_KILL_LIMIT ? 'Most kills when time runs out' : `First to ${battle.scoreLimit}`}>
-        <em className="ours">{ours}</em>
+        {/* Two team scores only mean something in team modes; free for all shows the clock alone. */}
+        {battle.teams && <em className="ours">{ours}</em>}
         <b className="display">{clock(battle.seconds)}</b>
-        <em className="theirs">{theirs}</em>
+        {battle.teams && <em className="theirs">{theirs}</em>}
       </div>
       {!battle.teams && (
         <table className="tally">
