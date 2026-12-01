@@ -87,7 +87,7 @@ for (const s of [1, -1]) {
   block('barrier', 'hw_barrier_concrete', s * 9, s * 29, 5, 1.5, 1.2);
   crate(s * -29, s * -13);
   crate(s * -8, s * -33);
-  crate(s * -29, s * 23, 2.2);
+  crate(s * -29, s * 33, 2.2);
   metalCrate(s * -12, s * 7.5, 2.4);
 
   solid('pillar', [s * -39.2 - 0.4, s * -39.2 + 0.4], [0, 11], [s * -39.2 - 0.4, s * -39.2 + 0.4]);
