@@ -57,7 +57,9 @@ function drawYard(id: MapId): HTMLCanvasElement {
   g.lineWidth = 5;
   g.strokeStyle = '#11141b';
   g.fillStyle = '#ffffff';
-  for (const { text, x, z } of map.marks) {
+  // Codes are written on the ground only; the minimap shows just the team letters.
+  for (const { text, x, z, size } of map.marks) {
+    if (size !== undefined) continue;
     g.strokeText(text, at(x), at(z));
     g.fillText(text, at(x), at(z));
   }
