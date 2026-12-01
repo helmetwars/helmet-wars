@@ -179,7 +179,7 @@ export class RemoteMatch {
       if (!player) player = this.add(id, p);
       Object.assign(player, {
         name: p.name, helmet: p.helmet, team: p.team, isBot: p.isBot, health: p.health, alive: p.alive,
-        respawnTimer: p.respawnTimer, kills: p.kills, deaths: p.deaths, streak: p.streak, overlord: p.overlord, cloak: p.cloak, guard: p.guard,
+        respawnTimer: p.respawnTimer, kills: p.kills, deaths: p.deaths, damageDealt: p.damageDealt, damageTaken: p.damageTaken, streak: p.streak, overlord: p.overlord, cloak: p.cloak, guard: p.guard,
       });
       this.looks.set(id, { skin: p.skin, wrap: p.wrap, tool: p.tool, tracer: p.tracer, finisher: p.finisher });
       if (id === YOU) this.you = player;

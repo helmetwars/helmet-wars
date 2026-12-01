@@ -17,12 +17,14 @@ export function Results({ result, again, leave }: { result: MatchResult; again()
             <b className="display">{s.name}</b>
             <span>{s.kills} {s.kills === 1 ? 'elimination' : 'eliminations'}</span>
             <span>{s.deaths} {s.deaths === 1 ? 'death' : 'deaths'}</span>
+            <span className="damage">{Math.round(s.dealt)} dealt · {Math.round(s.taken)} taken</span>
           </li>
         ))}
       </ol>
       <p className="earned">
         <Coin /> +{pay('coins')} <Icon name="star" /> +{pay('xp')} XP
         <span>Accuracy {result.shots ? Math.round((result.hits / result.shots) * 100) : 0}%</span>
+        <span>Damage {Math.round(result.dealt)} dealt · {Math.round(result.taken)} taken</span>
       </p>
       <div>
         <button className="primary display" onClick={again}>

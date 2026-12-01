@@ -67,6 +67,9 @@ export interface PlayerState {
   blind: number;
   kills: number;
   deaths: number;
+  /** Health and guard taken off others, and off you, over this match. Not counted for yourself. */
+  damageDealt: number;
+  damageTaken: number;
   /** Eliminations during the current life. Drives evolution and streaks. */
   streak: number;
   /** Your own helmet; a stolen one lasts until you fall. */
@@ -209,6 +212,8 @@ export class Match {
       protection: 0,
       kills: 0,
       deaths: 0,
+      damageDealt: 0,
+      damageTaken: 0,
       streak: 0,
     };
     this.players.set(id, player);
@@ -451,6 +456,12 @@ export class Match {
     incoming -= soaked;
     const amount = Math.min(victim.health, incoming);
     victim.health -= amount;
+    // Damage counts whether it went to the guard or to health, and never for hurting yourself.
+    const landed = soaked + amount;
+    if (landed > 0) {
+      victim.damageTaken += landed;
+      if (attacker && attacker !== victim) attacker.damageDealt += landed;
+    }
     victim.sinceHurt = 0;
     victim.hurtBy = attacker?.id ?? null;
     if (attacker && attacker !== victim && amount > 0) victim.took.set(attacker.id, (victim.took.get(attacker.id) ?? 0) + amount);
