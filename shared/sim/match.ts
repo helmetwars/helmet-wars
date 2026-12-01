@@ -61,6 +61,8 @@ export interface PlayerState {
   alive: boolean;
   respawnTimer: number;
   protection: number;
+  /** Takes no damage. Set only for an offline player on this device (admin god mode). */
+  invulnerable: boolean;
   kills: number;
   deaths: number;
   /** Eliminations during the current life. Drives evolution and streaks. */
@@ -180,6 +182,7 @@ export class Match {
       team: options.team ?? null,
       chosen: options.loadout ? [...options.loadout] : [...LOADOUT],
       hurtBy: null,
+      invulnerable: false,
       dealt: new Map(),
       took: new Map(),
       overlord: 0,
@@ -435,7 +438,7 @@ export class Match {
     const events: MatchEvent[] = [];
     const victim = this.players.get(victimId);
     const attacker = (attackerId && this.players.get(attackerId)) || null;
-    if (!victim?.alive || victim.protection > 0 || this.ended || (attacker && this.allies(attacker, victim))) return events;
+    if (!victim?.alive || victim.protection > 0 || victim.invulnerable || this.ended || (attacker && this.allies(attacker, victim))) return events;
     const eased = attacker?.isBot && !victim.isBot ? (this.config.botDamage ?? 1) : 1;
     let incoming = Math.round(raw * eased);
     // A shield takes the blow first.
