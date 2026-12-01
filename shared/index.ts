@@ -10,6 +10,7 @@ export * from './game-config/match';
 export * from './game-config/vehicles';
 export * from './game-config/items';
 export * from './game-config/grenades';
+export * from './game-config/projectiles';
 export * from './game-config/cosmetics';
 export * from './game-config/maps/scrapyard';
 export * from './game-config/maps/frostbite';

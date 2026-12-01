@@ -4,7 +4,7 @@ import { HELMET_IDS } from '../game-config/helmets';
 import { abilityOf, useAbility } from './abilities';
 import { ITEMS, ITEM_RULES as R } from '../game-config/items';
 import { MOVEMENT } from '../game-config/movement';
-import { LOADOUT_OPTIONS, cleanLoadout } from '../game-config/weapons';
+import { LOADOUT_OPTIONS, WEAPONS, cleanLoadout } from '../game-config/weapons';
 import { TICK_DT } from '../constants';
 import { type HelmetId, type InputCommand, type Vec3, type WeaponId } from '../types';
 import { BotController } from './bots';
@@ -12,7 +12,7 @@ import { cosmetic } from '../game-config/cosmetics';
 import { createBody, stepBody, type Body } from './body';
 import { NO_LOOK, botLook, type Look } from './looks';
 import type { HitTarget, PelletResult } from './combat';
-import { blastEffect, lobGrenade, stepGrenades, throwGrenade, type Blast, type Grenade, type Smoke } from './grenades';
+import { blastEffect, fireProjectile, lobGrenade, stepGrenades, throwGrenade, type Blast, type Grenade, type Smoke, type Target } from './grenades';
 import {
   blastDestructibles, collectItems, createPracticeState, damagePlayer, destructibleSolids, fireShot, practiceSpread, revive,
   stepItemWorld, stepTimers, swingMelee, type Pickup, type PracticeEvent, type PracticeState,
@@ -551,6 +551,13 @@ export class Arena {
     const spread = practiceSpread(human.items, aiming, unsteady);
     const weapon = currentWeapon(human.items.weapon).id;
     const eye = this.eye(you);
+    if (WEAPONS[weapon].category === 'rpg') {
+      // An RPG launches a projectile that does its harm on impact, not a hitscan shot.
+      fireProjectile(this.world, weapon === 'cluster' ? 'cluster' : 'rocket', id, eye, lookDirection(yaw, pitch));
+      this.events.push({ kind: 'match', event: { type: 'shot', playerId: id, weapon, origin: eye, pellets: [] } });
+      this.after(id, human, []);
+      return;
+    }
     const health = human.items.health;
     const shot = fireShot(human.items, this.map.solids, eye, lookDirection(yaw, pitch), you.move.position, this.rng, spread, targets);
     const pellets: PelletResult[] = shot.pellets.map((p) => ({
@@ -592,7 +599,11 @@ export class Arena {
   }
 
   private explode(): void {
-    for (const blast of stepGrenades(this.world, this.map.solids, TICK_DT)) {
+    // Living people a rocket or cluster can hit on the way: their chests.
+    const targets: Target[] = [...this.match.players.values()]
+      .filter((p) => p.alive)
+      .map((p) => ({ id: p.id, position: vec3(p.move.position.x, p.move.position.y + 0.9, p.move.position.z) }));
+    for (const blast of stepGrenades(this.world, this.map.solids, TICK_DT, targets)) {
       this.events.push({ kind: 'blast', blast });
       for (const p of [...this.match.players.values()]) {
         if (!p.alive) continue;

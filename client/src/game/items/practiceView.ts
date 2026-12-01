@@ -1,4 +1,4 @@
-import { COSMETICS, GRENADES, ITEMS, LOCKS, type Destructible, type GrenadeKind, type ItemKind, type MapDefinition, type PracticeState, type Vec3 } from '@helmet-wars/shared';
+import { COSMETICS, GRENADES, ITEMS, blastConfig, LOCKS, type Destructible, type GrenadeKind, type ItemKind, type MapDefinition, type PracticeState, type Vec3 } from '@helmet-wars/shared';
 import * as THREE from 'three';
 import type { Broken } from '../player/breakage';
 import { shard } from '../player/shard';
@@ -291,7 +291,7 @@ export class PracticeView {
     for (const g of state.grenades) {
       let object = this.thrown.get(g.id);
       if (!object) {
-        object = this.models.get(GRENADES[g.kind].model)!.clone();
+        object = this.models.get(blastConfig(g.kind).model)!.clone();
         this.thrown.set(g.id, object);
         this.group.add(object);
       }

@@ -119,10 +119,11 @@ describe('coins and gems', () => {
 });
 
 describe('loadouts', () => {
-  it('offers eleven primaries and two sidearms, every one a real weapon', () => {
-    expect(LOADOUT_OPTIONS.map((o) => o.length)).toEqual([11, 2]);
-    expect(Object.keys(WEAPONS)).toHaveLength(13);
-    expect(LOADOUT_OPTIONS.flat().map((id) => hitsToKill(WEAPONS[id]))).toEqual([16, 21, 2, 3, 16, 16, 16, 6, 18, 8, 25, 7, 4]);
+  it('offers thirteen primaries (with the two RPGs) and two sidearms, every one a real weapon', () => {
+    expect(LOADOUT_OPTIONS.map((o) => o.length)).toEqual([13, 2]);
+    expect(Object.keys(WEAPONS)).toHaveLength(15);
+    // The RPGs (rocket, cluster) fire projectiles, so they have no hits-to-kill.
+    expect(LOADOUT_OPTIONS.flat().filter((id) => WEAPONS[id].category !== 'rpg').map((id) => hitsToKill(WEAPONS[id]))).toEqual([16, 21, 2, 3, 16, 16, 16, 6, 18, 8, 25, 7, 4]);
   });
 
   it('repairs a loadout that does not fit', () => {

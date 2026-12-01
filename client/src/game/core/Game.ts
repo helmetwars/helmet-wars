@@ -13,6 +13,7 @@ import {
   type ToolId,
   TICK_DT,
   WEAPONS,
+  blastConfig,
   blastDestructibles,
   blastEffect,
   createMoveState,
@@ -42,6 +43,7 @@ import {
   type ModeId,
   stepPractice,
   stepWeapon,
+  fireProjectile,
   throwGrenade,
   wrapAngle,
   tuneMovement,
@@ -1037,7 +1039,7 @@ export class Game {
   }
 
   private showBlast(blast: Blast): void {
-    const config = GRENADES[blast.kind];
+    const config = blastConfig(blast.kind);
     if (config.smoke) return;
     sound.explosion(blast.position);
     this.items.burst(blast.position, config.color, config.radius * 0.75);
@@ -1053,7 +1055,8 @@ export class Game {
 
   /** Practice: flies the grenades and applies whatever goes off. */
   private explode(solids: Solid[]): void {
-    for (const blast of stepGrenades(this.practice, solids, TICK_DT)) {
+    const targets = (this.battle?.targets() ?? []).map((t) => ({ id: t.id, position: vec3(t.position.x, t.position.y + 0.9, t.position.z) }));
+    for (const blast of stepGrenades(this.practice, solids, TICK_DT, targets)) {
       this.showBlast(blast);
       const effect = blastEffect(this.map.solids, blast, this.move.position);
       if (effect.push) this.shove(effect.push);
@@ -1198,6 +1201,14 @@ export class Game {
     const aim = this.aimDirection();
     // Online this only draws the shot: breakables are copied so nothing here changes them.
     const state = this.online ? { ...this.practice, pickups: [], destructibles: this.practice.destructibles.map((d) => ({ ...d })) } : this.practice;
+    if (WEAPONS[weapon.id].category === 'rpg') {
+      // RPG: a projectile that goes off on impact. Online the server flies it and this only shows it.
+      if (!this.online) fireProjectile(this.practice, weapon.id === 'cluster' ? 'cluster' : 'rocket', 'you', eye, aim);
+      this.tally.shots++;
+      this.gun.fire();
+      this.body.fire();
+      return;
+    }
     const shot = fireShot(state, solids, eye, aim, feet, this.rng, this.spread(aiming), this.battle?.targets());
     this.tally.shots++;
     if (shot.hits.length) this.tally.hits++;

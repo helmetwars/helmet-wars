@@ -6,10 +6,10 @@ import { HITBOX } from '../game-config/helmets';
 import { SNIPER_ONE_SHOT, chestOf, damageFalloff, hitboxOf, meleeReach, type HitTarget } from './combat';
 import { clamp, distance, spreadDirection, vec3 } from './math';
 import { createWeaponState, currentWeapon, resupply, type WeaponState } from './weapons';
-import { GRENADES, GRENADE_RULES } from '../game-config/grenades';
+import { GRENADE_RULES } from '../game-config/grenades';
 import { LOCKS, MELEE, type CrateLock } from '../game-config/melee';
 import type { ToolId } from '../game-config/cosmetics';
-import { blastEffect, type Blast, type GrenadeField } from './grenades';
+import { blastConfig, blastEffect, type Blast, type GrenadeField } from './grenades';
 import { hasLineOfSight, raycastSolid, raycastWorld, type Destructible, type MapDefinition, type Solid } from './world';
 
 export interface Pickup {
@@ -422,7 +422,7 @@ export function swingMelee(s: PracticeState, solids: Solid[], eye: Vec3, dir: Ve
 /** Damage a grenade does to the crates and barrels around it. */
 export function blastDestructibles(s: PracticeState, solids: Solid[], blast: Blast, feet: Vec3, rng: () => number): PracticeEvent[] {
   const events: PracticeEvent[] = [];
-  if (GRENADES[blast.kind].damage <= 0) return events;
+  if (blastConfig(blast.kind).damage <= 0) return events;
   for (const target of s.destructibles) {
     const { damage } = blastEffect(solids, blast, target.spec.position);
     if (damage > 0) hurt(s, target, damage, solids, feet, rng, events);

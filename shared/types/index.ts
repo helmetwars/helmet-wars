@@ -4,8 +4,12 @@ export interface Vec3 {
   z: number;
 }
 
-export type WeaponId = 'ripper' | 'zipper' | 'boomstick' | 'sidekick' | 'longshot' | 'tagger' | 'stinger' | 'hauler' | 'eagle' | 'whisper' | 'thumper' | 'buzzsaw' | 'cannon';
+export type WeaponId = 'ripper' | 'zipper' | 'boomstick' | 'sidekick' | 'longshot' | 'tagger' | 'stinger' | 'hauler' | 'eagle' | 'whisper' | 'thumper' | 'buzzsaw' | 'cannon' | 'rocket' | 'cluster';
 export type GrenadeKind = 'frag' | 'flash' | 'smoke';
+/** Launcher shots that fly in the air: the rocket and the cluster, and the bomblets a cluster splits into. */
+export type ProjectileKind = 'rocket' | 'cluster' | 'bomblet';
+/** Anything that goes off: a thrown grenade or a projectile. */
+export type BlastKind = GrenadeKind | ProjectileKind;
 export type HelmetId =
   | 'striker' | 'titan' | 'phantom' | 'volt' | 'jet'
   | 'knight' | 'astro' | 'viking' | 'samurai'

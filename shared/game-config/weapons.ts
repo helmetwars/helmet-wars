@@ -7,7 +7,7 @@ export interface WeaponConfig {
   /** The class shown under the name. */
   kind: string;
   /** Which armory filter lists it. */
-  category: 'rifle' | 'smg' | 'shotgun' | 'sniper' | 'pistol' | 'lmg';
+  category: 'rifle' | 'smg' | 'shotgun' | 'sniper' | 'pistol' | 'lmg' | 'rpg';
   /** Damage per pellet at close range. */
   damage: number;
   pellets: number;
@@ -182,6 +182,20 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
     bloomMax: deg(3), bloomRecovery: deg(5), movementSpread: deg(0), recoilPitch: deg(3.2), recoilYaw: deg(0.6),
     falloffStart: 22, falloffEnd: 48, minDamage: 0.55, range: 100, adsFov: 58, adsMoveMultiplier: 0.8,
   },
+  // RPG: fires a projectile, not a hitscan shot. Damage comes from the blast (game-config/projectiles.ts).
+  // The rocket and cluster models are placeholders: they reuse existing gun models until Meshy or Blender makes theirs.
+  rocket: {
+    id: 'rocket', name: 'Rocket', kind: 'RPG', category: 'rpg', damage: 0, pellets: 0, critMultiplier: 1, fireInterval: 1.4, automatic: false,
+    magazine: 2, reserve: 6, reloadTime: 2.8, equipTime: 0.5, spreadHip: deg(0.2), spreadAds: deg(0.2), bloomPerShot: 0,
+    bloomMax: 0, bloomRecovery: deg(10), movementSpread: deg(0), recoilPitch: deg(4), recoilYaw: deg(0.4),
+    falloffStart: 1, falloffEnd: 2, minDamage: 0, range: 200, adsFov: 50, adsMoveMultiplier: 0.6,
+  },
+  cluster: {
+    id: 'cluster', name: 'Cluster', kind: 'RPG', category: 'rpg', damage: 0, pellets: 0, critMultiplier: 1, fireInterval: 1.4, automatic: false,
+    magazine: 2, reserve: 6, reloadTime: 2.8, equipTime: 0.5, spreadHip: deg(0.2), spreadAds: deg(0.2), bloomPerShot: 0,
+    bloomMax: 0, bloomRecovery: deg(10), movementSpread: deg(0), recoilPitch: deg(4), recoilYaw: deg(0.4),
+    falloffStart: 1, falloffEnd: 2, minDamage: 0, range: 200, adsFov: 50, adsMoveMultiplier: 0.6,
+  },
 };
 
 /** Body hits at close range needed to eliminate a full-health player (every pellet landing). */
@@ -192,7 +206,7 @@ export const hitsToKill = (w: WeaponConfig, health = FREE_FOR_ALL.maxHealth) => 
  * Every weapon is free to everyone: nothing earned or bought changes combat.
  */
 export const LOADOUT_OPTIONS: readonly (readonly WeaponId[])[] = [
-  ['ripper', 'zipper', 'boomstick', 'longshot', 'tagger', 'stinger', 'hauler', 'eagle', 'whisper', 'thumper', 'buzzsaw'],
+  ['ripper', 'zipper', 'boomstick', 'longshot', 'tagger', 'stinger', 'hauler', 'eagle', 'whisper', 'thumper', 'buzzsaw', 'rocket', 'cluster'],
   ['sidekick', 'cannon'],
 ];
 

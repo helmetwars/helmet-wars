@@ -65,6 +65,9 @@ const GUNS: Record<WeaponId, Gun> = {
   ripper: { crack: 0.007, snap: 1, roar: 5200, burn: 0.045, thump: 130, hold: 0.06, weight: 0.8, tail: 0.5, echo: 0.2, drive: 2.6, action: 0.055, loud: 0.8 },
   zipper: { crack: 0.005, snap: 0.9, roar: 6400, burn: 0.028, thump: 175, hold: 0.04, weight: 0.55, tail: 0.32, echo: 0.14, drive: 2.2, action: 0.04, loud: 0.62 },
   boomstick: { crack: 0.012, snap: 0.9, roar: 3200, burn: 0.12, thump: 85, hold: 0.16, weight: 1.2, tail: 0.95, echo: 0.3, drive: 3.4, action: 0.38, loud: 0.98 },
+  // Placeholder RPG sounds: a heavy, slow thump until real ones are made.
+  rocket: { crack: 0.012, snap: 0.9, roar: 2600, burn: 0.16, thump: 70, hold: 0.2, weight: 1.3, tail: 1.2, echo: 0.4, drive: 3, action: 0.4, loud: 1 },
+  cluster: { crack: 0.012, snap: 0.9, roar: 3000, burn: 0.14, thump: 80, hold: 0.18, weight: 1.2, tail: 1.1, echo: 0.36, drive: 3, action: 0.38, loud: 0.95 },
   longshot: { crack: 0.01, snap: 1.2, roar: 4600, burn: 0.1, thump: 95, hold: 0.15, weight: 1.1, tail: 1.5, echo: 0.4, drive: 3.2, action: 0.5, loud: 1 },
   sidekick: { crack: 0.006, snap: 1, roar: 5600, burn: 0.034, thump: 160, hold: 0.045, weight: 0.65, tail: 0.38, echo: 0.16, drive: 2.3, action: 0.05, loud: 0.66 },
   tagger: { crack: 0.006, snap: 1.05, roar: 5800, burn: 0.038, thump: 145, hold: 0.05, weight: 0.65, tail: 0.5, echo: 0.2, drive: 2.4, action: 0.05, loud: 0.7 },
