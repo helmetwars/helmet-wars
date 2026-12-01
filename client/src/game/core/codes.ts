@@ -5,7 +5,13 @@
  */
 import data from './codes.json';
 
-export type Outcome = { kind: 'reward'; reward: string } | { kind: 'joke'; text: string } | { kind: 'admin' } | { kind: 'none' };
+export type Outcome =
+  | { kind: 'reward'; reward: string }
+  | { kind: 'joke'; text: string }
+  | { kind: 'admin' }
+  /** The decoy admin code: looks right, does nothing. */
+  | { kind: 'decoy' }
+  | { kind: 'none' };
 
 /** Upper case letters and digits only, so dashes, spaces and case do not matter. */
 export const normalise = (text: string): string => text.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -19,6 +25,7 @@ export async function sha256(text: string): Promise<string> {
 export async function lookup(typed: string): Promise<Outcome> {
   const key = await sha256(typed);
   if (key === data.admin) return { kind: 'admin' };
+  if (key === data.decoy) return { kind: 'decoy' };
   const hit = data.codes.find((c) => c.h === key);
   if (!hit) return { kind: 'none' };
   if ('reward' in hit && hit.reward) return { kind: 'reward', reward: hit.reward };
