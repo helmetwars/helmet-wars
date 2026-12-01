@@ -270,7 +270,10 @@ function sandTexture(size: number, pads: MapDefinition['jumpPads'], marks: MapDe
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillStyle = 'rgba(120, 62, 30, 0.5)';
-  for (const mark of marks) g.fillText(mark.text, at(mark.x), at(mark.z));
+  for (const mark of marks) {
+    g.font = `800 ${(mark.size ?? 3.4) * m}px sans-serif`;
+    g.fillText(mark.text, at(mark.x), at(mark.z));
+  }
   // Stone surrounds for the jump pads.
   g.fillStyle = '#8c5a36';
   for (const pad of pads) g.fillRect(at(pad.min.x - 0.7), at(pad.min.z - 0.7), (pad.max.x - pad.min.x + 1.4) * m, (pad.max.z - pad.min.z + 1.4) * m);
@@ -451,7 +454,10 @@ function groundTexture(size: number, { jumpPads: pads, marks, stripes: strips, t
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillStyle = snow ? 'rgba(58, 86, 128, 0.5)' : 'rgba(232, 228, 220, 0.42)';
-  for (const mark of marks) g.fillText(mark.text, at(mark.x), at(mark.z));
+  for (const mark of marks) {
+    g.font = `800 ${(mark.size ?? 3.4) * m}px sans-serif`;
+    g.fillText(mark.text, at(mark.x), at(mark.z));
+  }
   // A darker working plate around the crane; in snow, a patch trodden to slush in the middle.
   g.fillStyle = snow ? 'rgba(86, 104, 138, 0.18)' : 'rgba(58, 46, 66, 0.22)';
   if (snow) {

@@ -134,7 +134,7 @@ export interface MapDefinition {
   /** How it is dressed: bare concrete, or under snow. Looks only. */
   theme?: 'yard' | 'snow' | 'desert';
   /** Large letters painted on the ground and marked on the map. */
-  marks: { text: string; x: number; z: number }[];
+  marks: { text: string; x: number; z: number; /** Letter height in metres; default 3.4. */ size?: number }[];
   /** Painted hazard strips on the ground: x, z, width and depth. */
   stripes: [number, number, number, number][];
   solids: Solid[];
