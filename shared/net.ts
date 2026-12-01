@@ -39,6 +39,15 @@ export interface OpenRoom {
   playing: boolean;
 }
 
+export type FriendOp = 'list' | 'send' | 'accept' | 'decline' | 'remove';
+
+/** One person in a friend list: their code, name, and the room they are in (empty if none). */
+export interface FriendRow {
+  code: string;
+  name: string;
+  room: string;
+}
+
 /** What a friend's line says about them: their name, and the room they are in (empty if none). */
 export interface FriendStatus {
   name: string;
@@ -89,6 +98,11 @@ export type ClientMessage =
   | { t: 'who'; v: number; codes: string[] }
   /** Asks for rooms that have people in them and room to join. Changes nothing. */
   | { t: 'list'; v: number }
+  /**
+   * Friend requests. `me` is your own friend code and `name` your name; `code` is the other person's
+   * code for send, accept, decline and remove. A friend only appears once they accept.
+   */
+  | { t: 'fr'; v: number; op: FriendOp; me: string; name: string; code?: string }
   | { t: 'profile'; profile: NetProfile }
   | { t: 'settings'; settings: RoomSettings }
   | { t: 'start' }
@@ -113,5 +127,7 @@ export type ServerMessage =
   | { t: 'who'; friends: Record<string, FriendStatus> }
   /** Open rooms, fullest first. Each lists its code, how many people are in it, and its mode and map. */
   | { t: 'list'; rooms: OpenRoom[] }
+  /** The answer to a friend request: your lists after it, or why it failed. */
+  | { t: 'fr'; ok: boolean; message?: string; incoming: FriendRow[]; outgoing: FriendRow[]; friends: FriendRow[] }
   | { t: 'start'; mode: ModeId; map: MapId; scoreLimit: number; state: ArenaSnapshot }
   | { t: 'state'; state: ArenaSnapshot; events: ArenaEvent[] };
