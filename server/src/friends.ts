@@ -35,17 +35,17 @@ export class FriendBook {
     try {
       await this.store.remember(me, name);
       const op: FriendOp = message.op;
-      if (op === 'list') return this.view(me, true);
+      if (op === 'list') return await this.view(me, true);
       const other = message.code;
-      if (!isFriendCode(other)) return this.view(me, false, 'That is not a valid friend code.');
-      if (op === 'send') return this.send(me, other);
-      if (op === 'accept') return this.accept(me, other);
+      if (!isFriendCode(other)) return await this.view(me, false, 'That is not a valid friend code.');
+      if (op === 'send') return await this.send(me, other);
+      if (op === 'accept') return await this.accept(me, other);
       if (op === 'decline') {
         await this.store.take(other, me);
-        return this.view(me, true);
+        return await this.view(me, true);
       }
       await this.store.unfriend(me, other);
-      return this.view(me, true);
+      return await this.view(me, true);
     } catch (error) {
       console.warn('Friend request failed:', String(error));
       // Always answer: a failed lookup must not leave the player waiting.
@@ -55,23 +55,23 @@ export class FriendBook {
 
   private async send(me: string, other: string): Promise<ServerMessage> {
     const store = this.store!;
-    if (other === me) return this.view(me, false, 'That is your own code.');
+    if (other === me) return await this.view(me, false, 'That is your own code.');
     const friends = await store.friendsOf(me);
-    if (friends.includes(other)) return this.view(me, true, 'You are already friends.');
-    if (friends.length >= MAX_FRIENDS) return this.view(me, false, 'Your friend list is full.');
+    if (friends.includes(other)) return await this.view(me, true, 'You are already friends.');
+    if (friends.length >= MAX_FRIENDS) return await this.view(me, false, 'Your friend list is full.');
     // They asked you first: the request is a yes.
-    if ((await store.askedBy(other)).includes(me)) return this.accept(me, other);
-    if ((await store.askedBy(me)).includes(other)) return this.view(me, true, 'Request already sent.');
+    if ((await store.askedBy(other)).includes(me)) return await this.accept(me, other);
+    if ((await store.askedBy(me)).includes(other)) return await this.view(me, true, 'Request already sent.');
     await store.ask(me, other);
-    return this.view(me, true, 'Request sent. They will see it when they open Friends.');
+    return await this.view(me, true, 'Request sent. They will see it when they open Friends.');
   }
 
   private async accept(me: string, other: string): Promise<ServerMessage> {
     const store = this.store!;
-    if ((await store.friendsOf(me)).length >= MAX_FRIENDS) return this.view(me, false, 'Your friend list is full.');
-    if (!(await store.take(other, me))) return this.view(me, false, 'No request from that code.');
+    if ((await store.friendsOf(me)).length >= MAX_FRIENDS) return await this.view(me, false, 'Your friend list is full.');
+    if (!(await store.take(other, me))) return await this.view(me, false, 'No request from that code.');
     await store.befriend(me, other);
-    return this.view(me, true, 'You are now friends.');
+    return await this.view(me, true, 'You are now friends.');
   }
 
   /** Your three lists, with names and whether each friend is in a room. */
