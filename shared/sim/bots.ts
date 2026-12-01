@@ -1,6 +1,6 @@
 import { objectiveFor } from './objectives';
 import type { BotDifficulty } from '../game-config/match';
-import { BOT_NORMAL } from '../game-config/match';
+import { BOT_NORMAL, OBJECTIVES } from '../game-config/match';
 import { smokeBlocks } from './grenades';
 import { currentWeapon, hasAmmo, outOfAmmo } from './weapons';
 import { emptyInput, type InputCommand, type Vec3 } from '../types';
@@ -16,9 +16,17 @@ import { abilityOf } from './abilities';
  * Bots produce InputCommands exactly like a human, so they obey the same rules.
  * They roam the navigation graph and fight whatever they can see.
  */
+/** A mode where bots go to a spot on the map (the hill or a flag) instead of only fighting. */
+const playsObjective = (match: Match) => !!(match.objective.hill || match.objective.flags);
+
+/** Standing inside the King of the Hill circle. */
+const onHill = (match: Match, me: PlayerState) => !!match.objective.hill && distance(me.move.position, match.objective.hill.position) < OBJECTIVES.hillRadius - 1;
+
 export class BotController {
   private readonly rng: () => number;
   private path: NavNode[] = [];
+  /** The world direction the route is heading this tick, if it is moving. */
+  private wish: { x: number; z: number } | null = null;
   private targetId: string | null = null;
   private seenFor = 0;
   private lostFor = 0;
@@ -83,7 +91,26 @@ export class BotController {
     const dry = match.config.rules !== 'tools' && outOfAmmo(me.weapon);
     // Wounded or out of ammo: go and find what is missing.
     const hurting = (me.health < this.difficulty.retreatHealth && match.goals.some((g) => g.kind === 'health')) || (dry && match.goals.some((g) => g.kind === 'ammo'));
-    if (target && !hurting) {
+    if (target && !hurting && playsObjective(match)) {
+      // Run and gun: keep heading for the objective while shooting, as the retreat below does.
+      const run = emptyInput(this.yaw);
+      this.wish = null;
+      this.roam(match, me, run, dt);
+      const wish = this.wish as { x: number; z: number } | null;
+      // Fighting drops the route so it is planned afresh afterwards; running and gunning keeps it.
+      const kept = this.path;
+      this.fight(match, me, target, input, dt);
+      this.path = kept;
+      if (wish) {
+        // Turn the world direction of the route into input for the aim we now hold (the inverse of movement's own mapping).
+        const sin = Math.sin(this.yaw!);
+        const cos = Math.cos(this.yaw!);
+        input.moveX = wish.x * cos - wish.z * sin;
+        input.moveZ = -wish.x * sin - wish.z * cos;
+      }
+      input.jump ||= run.jump;
+      input.sprint = run.sprint;
+    } else if (target && !hurting) {
       this.fight(match, me, target, input, dt);
     } else if (target) {
       // Run for health while still shooting back.
@@ -96,6 +123,9 @@ export class BotController {
       input.moveZ = Math.cos(turn) * retreat.moveZ;
       input.moveX = -Math.sin(turn) * retreat.moveZ;
       input.jump ||= retreat.jump;
+    } else if (onHill(match, me)) {
+      // Holding the circle: stay in it and fight whoever comes, rather than wandering off it.
+      this.path = [];
     } else {
       if (hurting && !this.detour) {
         this.path = [];
@@ -268,6 +298,8 @@ export class BotController {
       return;
     }
     const wantYaw = Math.atan2(-dx, -dz);
+    const flat = Math.hypot(dx, dz);
+    this.wish = flat > 1e-6 ? { x: dx / flat, z: dz / flat } : null;
     const turn = this.difficulty.turnSpeed * dt * 1.5;
     this.yaw! += clamp(wrapAngle(wantYaw - this.yaw!), -turn, turn);
     this.pitch *= 0.9;
@@ -350,8 +382,11 @@ export class BotController {
     const remembered = this.difficulty.chases ? this.lastSeen : null;
     this.lastSeen = null;
     // Most of the time the mode's objective comes first.
-    const objective = this.rng() < 0.75 ? objectiveFor(match, me) : null;
-    const wanted = health?.position ?? ammo?.position ?? objective ?? remembered ?? golden?.position ?? (hunted && this.rng() < 0.7 ? hunted.move.position : null);
+    // In a mode with a spot to hold or capture, that comes first; in the others, most of the time.
+    const objective = (playsObjective(match) ? true : this.rng() < 0.75) ? objectiveFor(match, me) : null;
+    // Team battle has no spot to hold, so a bot on a side goes after the other side rather than wandering.
+    const teamHunt = me.team !== null && !playsObjective(match) && hunted ? hunted.move.position : null;
+    const wanted = health?.position ?? ammo?.position ?? objective ?? remembered ?? teamHunt ?? golden?.position ?? (hunted && this.rng() < 0.7 ? hunted.move.position : null);
     const goal = wanted ? nearestTo(wanted) : nav[Math.floor(this.rng() * nav.length)]!;
 
     const parent = new Map<string, string | null>([[start.id, null]]);
