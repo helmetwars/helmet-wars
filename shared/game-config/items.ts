@@ -1,4 +1,4 @@
-export type ItemKind = 'health' | 'shield' | 'speed' | 'jump' | 'damage' | 'refresh' | 'golden' | 'ammo' | 'armor' | 'frag' | 'impulse' | 'smoke';
+export type ItemKind = 'health' | 'shield' | 'speed' | 'jump' | 'damage' | 'refresh' | 'golden' | 'ammo' | 'armor' | 'frag' | 'flash' | 'smoke';
 export type StationKind = 'healing' | 'ammo' | 'weapon';
 export type BoostKind = 'speed' | 'jump' | 'damage' | 'armor';
 
@@ -21,7 +21,7 @@ export const ITEMS: Record<ItemKind, ItemConfig> = {
   damage: { name: 'Damage boost', note: '25% more damage for 8 s', model: 'hw_item_damage', color: '#FF3B30', respawn: 45 },
   refresh: { name: 'Ability refresh', note: 'Helmet abilities are not built yet', model: 'hw_item_refresh', color: '#24CEDD', respawn: 30 },
   frag: { name: 'Frag grenades', note: '2 frags. Q to throw', model: 'hw_grenade_frag', color: '#FF5A2E', respawn: 25 },
-  impulse: { name: 'Impulse grenades', note: '2 impulse. Q to throw', model: 'hw_grenade_impulse', color: '#35D2FF', respawn: 25 },
+  flash: { name: 'Flash grenades', note: '2 flash grenades. Q to throw', model: 'hw_grenade_impulse', color: '#35D2FF', respawn: 25 },
   smoke: { name: 'Smoke grenades', note: '2 smoke. Q to throw', model: 'hw_grenade_smoke', color: '#C9D2E0', respawn: 25 },
   golden: { name: 'Overlord helmet', note: '+25% speed and damage for 15 s', model: 'hw_item_golden', color: '#FFB814', respawn: 60 },
   ammo: { name: 'Ammo pack', note: 'Ammo refilled', model: 'hw_item_ammo', color: '#FF7A1E', respawn: 20 },

@@ -5,7 +5,7 @@ export interface Vec3 {
 }
 
 export type WeaponId = 'ripper' | 'zipper' | 'boomstick' | 'sidekick' | 'longshot' | 'tagger' | 'stinger' | 'hauler' | 'eagle' | 'whisper' | 'thumper' | 'buzzsaw' | 'cannon';
-export type GrenadeKind = 'frag' | 'impulse' | 'smoke';
+export type GrenadeKind = 'frag' | 'flash' | 'smoke';
 export type HelmetId =
   | 'striker' | 'titan' | 'phantom' | 'volt' | 'jet'
   | 'knight' | 'astro' | 'viking' | 'samurai'

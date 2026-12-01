@@ -130,7 +130,7 @@ function collect(s: PracticeState, kind: ItemKind): boolean {
       s.boosts[kind] = Math.max(s.boosts[kind], R[`${kind}Duration`]);
       return true;
     case 'frag':
-    case 'impulse':
+    case 'flash':
     case 'smoke':
       if (s.carriedKind === kind && s.carried >= GRENADE_RULES.perLife) return false;
       s.carriedKind = kind;

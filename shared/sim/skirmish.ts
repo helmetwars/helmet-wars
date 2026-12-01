@@ -201,6 +201,7 @@ export class Skirmish {
         if (!p.alive) continue;
         const effect = blastEffect(match.map.solids, blast, p.move.position);
         if (effect.damage > 0) events.push(...match.damage(blast.owner, p.id, effect.damage));
+        if (effect.blind > 0) p.blind = Math.max(p.blind, effect.blind);
         if (!effect.push) continue;
         if (p.external) push = effect.push;
         else {

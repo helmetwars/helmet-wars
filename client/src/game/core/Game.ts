@@ -1321,9 +1321,23 @@ export class Game {
     this.canvas.parentElement?.style.setProperty('--spread', `${gap}px`);
   }
 
+  private flashEl: HTMLDivElement | null = null;
+
+  /** A flash grenade turns the screen white while you are blinded, fading as the time runs out. */
+  private blindOverlay(seconds: number): void {
+    if (!this.flashEl) {
+      this.flashEl = document.createElement('div');
+      this.flashEl.className = 'flash-overlay';
+      document.body.appendChild(this.flashEl);
+    }
+    const opacity = seconds > 0 ? Math.min(1, seconds / 1.5) : 0;
+    this.flashEl.style.opacity = String(opacity);
+  }
+
   private frame(time: number): void {
     const dt = Math.min((time - (this.last || time)) / 1000, 0.25);
     this.last = time;
+    this.blindOverlay(this.battle?.you.blind ?? 0);
 
     sound.music(this.menu || this.battle?.match.ended ? 'off' : 'match');
     // An online match carries on while your menu is open.
