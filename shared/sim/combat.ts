@@ -2,6 +2,8 @@ import { HITBOX } from '../game-config/helmets';
 import type { WeaponConfig } from '../game-config/weapons';
 import type { Vec3 } from '../types';
 import { MELEE } from '../game-config/melee';
+/** Damage a sniper headshot deals: more than any player has, so it is always a one-shot kill. */
+export const SNIPER_ONE_SHOT = 1000;
 import { clamp, distance, lerp, spreadDirection, vec3 } from './math';
 import { hasLineOfSight, raycastSolid, raycastWorld, type Solid } from './world';
 
@@ -58,7 +60,8 @@ export function resolveShot(
     let crit = false;
     if (victim) {
       crit = end.y >= victim.position.y + victim.height * HITBOX.critFrom;
-      damage = cfg.damage * damageFalloff(cfg, nearest) * (crit ? cfg.critMultiplier : 1);
+      // A sniper hit to the head (or middle) is a one-shot kill.
+      damage = crit && cfg.category === 'sniper' ? SNIPER_ONE_SHOT : cfg.damage * damageFalloff(cfg, nearest) * (crit ? cfg.critMultiplier : 1);
     }
     results.push({
       end,
