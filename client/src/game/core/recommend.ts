@@ -41,7 +41,7 @@ export function recommend(profile: Standing, friends: number): Tip[] {
     tips.push({ text: `You have ${ready.length} daily reward${ready.length > 1 ? 's' : ''} to claim.`, target: 'home' });
   }
   if (friends === 0) {
-    tips.push({ text: 'Play with a friend: add them by code in Friends, or share your code with them.', target: 'home' });
+    tips.push({ text: 'Play with friends: create a room and share its code, or join one with its code.', target: 'home' });
   }
   return tips.length ? tips.slice(0, 3) : [{ text: 'Nothing to fix right now. Try Team Battle for a new challenge.', target: 'play' }];
 }
