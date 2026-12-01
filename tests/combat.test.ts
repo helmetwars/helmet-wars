@@ -13,6 +13,7 @@ import {
   vec3,
   type InputCommand,
   type MapDefinition,
+  SNIPER_ONE_SHOT,
 } from '../shared';
 
 const flatMap: MapDefinition = {
@@ -165,4 +166,10 @@ describe('match', () => {
   });
 
 
+});
+
+describe('sniper headshots', () => {
+  it('deal more damage than any player has, so they are a one-shot kill', () => {
+    expect(SNIPER_ONE_SHOT).toBeGreaterThan(125);
+  });
 });

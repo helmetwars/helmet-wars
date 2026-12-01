@@ -3,7 +3,7 @@ import type { MovementTuning } from '../game-config/movement';
 import type { HealthRecovery } from '../game-config/match';
 import type { GrenadeKind, Vec3 } from '../types';
 import { HITBOX } from '../game-config/helmets';
-import { chestOf, damageFalloff, hitboxOf, meleeReach, type HitTarget } from './combat';
+import { SNIPER_ONE_SHOT, chestOf, damageFalloff, hitboxOf, meleeReach, type HitTarget } from './combat';
 import { clamp, distance, spreadDirection, vec3 } from './math';
 import { createWeaponState, currentWeapon, resupply, type WeaponState } from './weapons';
 import { GRENADES, GRENADE_RULES } from '../game-config/grenades';
@@ -374,7 +374,7 @@ export function fireShot(
     if (victim) {
       const crit = end.y >= victim.position.y + victim.height * HITBOX.critFrom;
       const total = victims.get(victim.id) ?? { damage: 0, crit: false };
-      total.damage += dealt * (crit ? w.critMultiplier : 1);
+      total.damage += crit && w.category === "sniper" ? SNIPER_ONE_SHOT : dealt * (crit ? w.critMultiplier : 1);
       total.crit ||= crit;
       victims.set(victim.id, total);
     } else if (target && target.spec.kind !== 'chest') targets.set(target, (targets.get(target) ?? 0) + dealt);
