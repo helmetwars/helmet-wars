@@ -266,6 +266,8 @@ export interface ShotFeedback {
 
 /** Seconds on the loadout screen before you may drop back in. */
 export const REDEPLOY_DELAY = 3;
+/** The shortest time between drawn frames on Low: 30 a second. */
+const LOW_FRAME_MS = 1000 / 30;
 const YOU_REPLAY = 'replay:you';
 
 /**
@@ -495,7 +497,14 @@ export class Game {
     this.scene.add(this.modes.group);
     this.showArt();
     this.light();
-    this.renderer.setAnimationLoop((time) => this.frame(time));
+    // On Low, draw at most 30 frames a second: slow computers and Chromebooks keep up, and the game
+    // still runs at the same speed because the simulation catches up on the next frame.
+    let drawnAt = -Infinity;
+    this.renderer.setAnimationLoop((time) => {
+      if (this.settings.quality === 'low' && time - drawnAt < LOW_FRAME_MS - 2) return;
+      drawnAt = time;
+      this.frame(time);
+    });
     return missing;
   }
 
@@ -711,7 +720,7 @@ export class Game {
     // On the menus, the backdrop follows the map you choose.
     if (this.menu && !this.battle && settings.map !== this.wanted) this.useMap(settings.map).catch((error) => console.warn('Could not load the map:', error));
     this.renderer.toneMappingExposure = EXPOSURE * settings.brightness;
-    this.renderer.setPixelRatio({ low: 0.75, medium: 1, high: Math.min(window.devicePixelRatio, 1.25) }[settings.quality]);
+    this.renderer.setPixelRatio({ low: 0.6, medium: 1, high: Math.min(window.devicePixelRatio, 1.25) }[settings.quality]);
     this.renderer.shadowMap.enabled = settings.shadows;
     this.environment.sun.castShadow = settings.shadows;
     this.gun.shake = settings.cameraShake;
