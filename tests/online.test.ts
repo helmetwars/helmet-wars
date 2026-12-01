@@ -78,23 +78,6 @@ describe('online match', () => {
     expect(game.snapshot('b').you!.loadout[0]).toBe('longshot');
   });
 
-  it('eliminates someone who pauses, with no point for anyone, and brings them back after the wait', () => {
-    const game = arena();
-    game.match.players.get('a')!.protection = 5;
-    game.forfeit('a');
-    const a = game.match.players.get('a')!;
-    expect([a.alive, a.deaths, game.match.players.get('b')!.kills]).toEqual([false, 1, 0]);
-    // Doing it again changes nothing.
-    game.forfeit('a');
-    expect(a.deaths).toBe(1);
-    game.deploy('a', ['ripper', 'sidekick']);
-    game.step();
-    expect(a.alive).toBe(false);
-    for (let i = 0; i < 200; i++) game.step();
-    expect(a.alive).toBe(true);
-    expect(game.snapshot('a').you!.health).toBe(125);
-  });
-
   it('settles a tool swing on the server, at its own pace, only within reach', () => {
     const game = arena();
     faceOff(game);

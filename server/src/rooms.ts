@@ -147,7 +147,6 @@ export class Rooms {
       member.team = message.team === 0 || message.team === 1 ? message.team : null;
       if (!room.arena) this.announce(room);
     } else if (message.t === 'switch') room.arena?.switchTeam(member.id);
-    else if (message.t === 'forfeit') room.arena?.forfeit(member.id);
     else if (message.t === 'emote') room.arena?.emote(member.id, String(message.emote));
     else if (message.t === 'deploy') {
       const { helmet, tool } = cleanProfile({ ...member.profile, helmet: message.helmet, tool: message.tool });

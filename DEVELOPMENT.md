@@ -240,6 +240,7 @@ Still to do, in this order (one PR each, merged in turn):
    Done in the bots-objectives PR. Cause: a bot in a fight dropped its route every tick (`fight()` cleared it), so it stood and shot instead of heading for the circle or flag. Now, in hill and capture, an engaged bot keeps running its route while it shoots, and a bot inside the hill circle holds it. Measured over 120 s with six bots: time on the hill went from about 4% to about 35% of bot-ticks; bots now take the other side's helmet in capture. Team battle has no map objective, so a bot on a side hunts the other side instead of wandering; that changed team scores little. Regression tests: `tests/bot-objectives.test.ts`.
 4. **Climbing ladders that don't go up**: owner to name the map and spot.
 5. **Esc counts as a death in all modes**: reproduce in a real match first.
+   Decision (owner, 2026-12-01): pausing never costs a life. Removed the pause-as-forfeit path (client, server message, arena and match `forfeit`). Pausing offline freezes the match; online the match keeps running while the menu is open, so your body can still be hit. The Redeploy screen no longer has a 'Paused' variant. The old forfeit test was removed.
 6. **Keep stats on rename**: needs one Supabase function (SQL for the owner to run).
 7. **End-of-match damage stats**: a results screen with damage dealt and taken.
 8. **Gun balance**: owner to name the guns that feel the same.

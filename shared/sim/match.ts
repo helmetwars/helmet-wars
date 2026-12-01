@@ -482,14 +482,6 @@ export class Match {
   }
 
   /** Gives up your life: pausing does this. It counts as a death and nobody's elimination. */
-  forfeit(id: string): MatchEvent[] {
-    const events: MatchEvent[] = [];
-    const player = this.players.get(id);
-    // Spawn protection and shields make no difference: you chose to step out.
-    if (player?.alive && !this.ended) this.eliminate(player, null, null, false, events);
-    return events;
-  }
-
   private eliminate(
     victim: PlayerState,
     attacker: PlayerState | null,

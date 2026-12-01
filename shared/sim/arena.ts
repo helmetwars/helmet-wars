@@ -261,10 +261,6 @@ export class Arena {
     return true;
   }
 
-  /** A person paused: they are eliminated and wait to come back like anyone else. */
-  forfeit(id: string): void {
-    if (this.humans.has(id)) this.apply(this.match.forfeit(id));
-  }
 
   remove(id: string): void {
     this.humans.delete(id);
