@@ -242,6 +242,8 @@ Still to do, in this order (one PR each, merged in turn):
 5. **Esc counts as a death in all modes**: reproduce in a real match first.
    Decision (owner, 2026-12-01): pausing never costs a life. Removed the pause-as-forfeit path (client, server message, arena and match `forfeit`). Pausing offline freezes the match; online the match keeps running while the menu is open, so your body can still be hit. The Redeploy screen no longer has a 'Paused' variant. The old forfeit test was removed.
 6. **Keep stats on rename**: needs one Supabase function (SQL for the owner to run).
+   Done in the rename-keeps-stats PR: `supabase/leaderboard.sql` (run it once in the Supabase SQL editor) adds minutes played (`seconds` column) and the `rename_player(old, new)` function. It moves a row and never overwrites another name. Only the service role can call it, so the game server must do the rename; wiring that call (and how the server knows a device owns the old name) is still open. The leaderboard now records minutes per match. Owner runs the SQL and redeploys Render.
+   Also (owner's request, 2026-12-01): each leaderboard name opens a career panel with matches, wins, win rate, kills, deaths, kills per death, minutes played and minutes per match. Minutes need the new `seconds` column: the browser and the server now send each match's length (capped at 3600 s). Old rows show 0 minutes until they play again.
 7. **End-of-match damage stats**: a results screen with damage dealt and taken.
 8. **Gun balance**: owner to name the guns that feel the same.
 
