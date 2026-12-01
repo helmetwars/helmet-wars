@@ -128,13 +128,7 @@ export class Rooms {
     }
     if (message.t === 'fr') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
-      void this.friendBook
-        .handle(message)
-        .catch((error: unknown) => {
-          console.warn('Friend request failed:', String(error));
-          return { t: 'fr' as const, ok: false, message: 'Friends could not be updated. Try again.', incoming: [], outgoing: [], friends: [] };
-        })
-        .then((reply) => connection.send(reply));
+      void this.friendBook.handle(message).then((reply) => connection.send(reply));
       return;
     }
     if (message.t === 'who') {
