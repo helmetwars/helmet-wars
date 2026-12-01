@@ -237,6 +237,7 @@ Still to do, in this order (one PR each, merged in turn):
    Done in the rpg-types PR: Rocket (explodes on impact, 90 splash) and Cluster (splits into 6 bomblets after 0.9 s or on impact) are primary weapons in `shared/game-config/weapons.ts`; shots live in `shared/game-config/projectiles.ts` and `shared/sim/grenades.ts`. Placeholder models and sounds reuse the Longshot, Thumper and grenade models, marked in code. Numbers are placeholders for the owner to tune. Offline and online; bots do not carry RPGs.
 2. **Other guns more fun**: owner to name the guns and what should change.
 3. **Bots in team battle, hill and capture**: bots play the real objectives, not free-for-all.
+   Done in the bots-objectives PR. Cause: a bot in a fight dropped its route every tick (`fight()` cleared it), so it stood and shot instead of heading for the circle or flag. Now, in hill and capture, an engaged bot keeps running its route while it shoots, and a bot inside the hill circle holds it. Measured over 120 s with six bots: time on the hill went from about 4% to about 35% of bot-ticks; bots now take the other side's helmet in capture. Team battle has no map objective, so a bot on a side hunts the other side instead of wandering; that changed team scores little. Regression tests: `tests/bot-objectives.test.ts`.
 4. **Climbing ladders that don't go up**: owner to name the map and spot.
 5. **Esc counts as a death in all modes**: reproduce in a real match first.
 6. **Keep stats on rename**: needs one Supabase function (SQL for the owner to run).
