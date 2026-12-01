@@ -227,3 +227,19 @@ Vehicle collisions with players, vehicle damage and server-side vehicle validati
 
 - The Meshy list still names the old Trooper, Knight and Astro helmets and a universal body; it should be rewritten for the new sheet before any generation.
 - Which abilities to build; Meshy generation and plan.
+
+## Open work list (handover, 2026-12-01)
+
+Done and merged: free-for-all score bar, codes off the minimap, FPS counter, real and decoy admin codes, friend codes removed (create/join room), Low-quality 30 fps cap and 60% resolution, leaderboard sort and layout, bots about 30% less accurate, redeem codes and admin panel, hidden codes on the ground, map collision fixes, unlimited kills in free-for-all, Sharpshooters and Custom, bad-name filter, flash grenade (offline), sniper one-shot on a critical hit.
+
+Still to do, in this order (one PR each, merged in turn):
+1. **Two RPG types**: a rocket that explodes on impact with splash damage, and a cluster that splits in the air. Needs a new weapon type, a projectile, a placeholder model and a display.
+2. **Other guns more fun**: owner to name the guns and what should change.
+3. **Bots in team battle, hill and capture**: bots play the real objectives, not free-for-all.
+4. **Climbing ladders that don't go up**: owner to name the map and spot.
+5. **Esc counts as a death in all modes**: reproduce in a real match first.
+6. **Keep stats on rename**: needs one Supabase function (SQL for the owner to run).
+7. **End-of-match damage stats**: a results screen with damage dealt and taken.
+8. **Gun balance**: owner to name the guns that feel the same.
+
+Also pending: Render needs a manual deploy for the unlimited kills and the sniper change to apply online.
