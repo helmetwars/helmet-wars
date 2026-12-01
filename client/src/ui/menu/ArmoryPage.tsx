@@ -6,7 +6,7 @@ import { Picture, type MenuProps } from './common';
 const ORDER: readonly WeaponId[] = LOADOUT_OPTIONS.flat();
 
 const FILTERS: [WeaponConfig['category'] | 'all', string][] = [
-  ['all', 'All'], ['rifle', 'Rifles'], ['smg', 'SMGs'], ['shotgun', 'Shotguns'], ['sniper', 'Snipers'], ['pistol', 'Pistols'], ['lmg', 'Heavy'],
+  ['all', 'All'], ['rifle', 'Rifles'], ['smg', 'SMGs'], ['shotgun', 'Shotguns'], ['sniper', 'Snipers'], ['pistol', 'Pistols'], ['lmg', 'Heavy'], ['rpg', 'RPGs'],
 ];
 
 const degrees = (radians: number) => (radians * 180) / Math.PI;

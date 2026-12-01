@@ -234,6 +234,7 @@ Done and merged: free-for-all score bar, codes off the minimap, FPS counter, rea
 
 Still to do, in this order (one PR each, merged in turn):
 1. **Two RPG types**: a rocket that explodes on impact with splash damage, and a cluster that splits in the air. Needs a new weapon type, a projectile, a placeholder model and a display.
+   Done in the rpg-types PR: Rocket (explodes on impact, 90 splash) and Cluster (splits into 6 bomblets after 0.9 s or on impact) are primary weapons in `shared/game-config/weapons.ts`; shots live in `shared/game-config/projectiles.ts` and `shared/sim/grenades.ts`. Placeholder models and sounds reuse the Longshot, Thumper and grenade models, marked in code. Numbers are placeholders for the owner to tune. Offline and online; bots do not carry RPGs.
 2. **Other guns more fun**: owner to name the guns and what should change.
 3. **Bots in team battle, hill and capture**: bots play the real objectives, not free-for-all.
 4. **Climbing ladders that don't go up**: owner to name the map and spot.

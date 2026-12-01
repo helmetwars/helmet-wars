@@ -1,11 +1,25 @@
-import { GRENADES, GRENADE_RULES as R } from '../game-config/grenades';
-import type { GrenadeKind, Vec3 } from '../types';
+import { GRENADES, GRENADE_RULES as R, type GrenadeConfig } from '../game-config/grenades';
+import { PROJECTILES, type ProjectileConfig } from '../game-config/projectiles';
+import type { BlastKind, GrenadeKind, ProjectileKind, Vec3 } from '../types';
 import { clamp, distance, vec3 } from './math';
 import { boxBlocked, hasLineOfSight, type Solid } from './world';
 
+/** Someone a shot can hit on the way: their id and chest position. */
+export interface Target {
+  id: string;
+  position: Vec3;
+}
+
+/** Distance from a chest at which a projectile counts as having hit someone. */
+const HIT_RADIUS = 0.8;
+
+/** Config for anything that goes off: a thrown grenade or a projectile. */
+export const blastConfig = (kind: BlastKind): GrenadeConfig => (kind in PROJECTILES ? PROJECTILES[kind as ProjectileKind] : GRENADES[kind as GrenadeKind]);
+const projectileOf = (kind: BlastKind): ProjectileConfig | null => (kind in PROJECTILES ? PROJECTILES[kind as ProjectileKind] : null);
+
 export interface Grenade {
   id: number;
-  kind: GrenadeKind;
+  kind: BlastKind;
   owner: string;
   position: Vec3;
   velocity: Vec3;
@@ -19,7 +33,7 @@ export interface Smoke {
 }
 
 export interface Blast {
-  kind: GrenadeKind;
+  kind: BlastKind;
   owner: string;
   position: Vec3;
 }
@@ -42,6 +56,14 @@ export function throwGrenade(field: GrenadeField, kind: GrenadeKind, owner: stri
   return launch(field, kind, owner, { ...eye }, vec3(dir.x * R.speed, dir.y * R.speed + R.lift, dir.z * R.speed));
 }
 
+/** Fires an RPG shot along `dir` (unit length) from the eyes. */
+export function fireProjectile(field: GrenadeField, kind: ProjectileKind, owner: string, eye: Vec3, dir: Vec3): Grenade {
+  const cfg = PROJECTILES[kind];
+  const grenade = { id: ++field.thrown, kind, owner, position: { ...eye }, velocity: vec3(dir.x * cfg.speed, dir.y * cfg.speed, dir.z * cfg.speed), fuse: cfg.fuse };
+  field.grenades.push(grenade);
+  return grenade;
+}
+
 /** Lobs so as to come down near `target`. Used by bots. */
 export function lobGrenade(field: GrenadeField, kind: GrenadeKind, owner: string, eye: Vec3, target: Vec3): Grenade {
   const t = clamp(Math.hypot(target.x - eye.x, target.z - eye.z) / 16, 0.6, 1.4);
@@ -49,21 +71,32 @@ export function lobGrenade(field: GrenadeField, kind: GrenadeKind, owner: string
   return launch(field, kind, owner, { ...eye }, velocity);
 }
 
-/** Flies, bounces and times every grenade; returns those that went off this tick. */
-export function stepGrenades(field: GrenadeField, solids: Solid[], dt: number): Blast[] {
+/**
+ * Flies, bounces and times every grenade and projectile; returns those that went off this tick.
+ * Projectiles that can hit (`impact`) go off on the first wall, floor or person in `targets` they touch.
+ * A cluster splits into bomblets instead of exploding.
+ */
+export function stepGrenades(field: GrenadeField, solids: Solid[], dt: number, targets: readonly Target[] = []): Blast[] {
   const blasts: Blast[] = [];
+  const spawned: Grenade[] = [];
   for (const smoke of field.smokes) smoke.left -= dt;
   field.smokes = field.smokes.filter((s) => s.left > 0);
   const half = R.halfSize;
   for (const g of field.grenades) {
-    g.velocity.y -= R.gravity * dt;
+    const shot = projectileOf(g.kind);
+    g.velocity.y -= (shot ? shot.gravity : R.gravity) * dt;
     const steps = Math.max(1, Math.ceil((Math.max(Math.abs(g.velocity.x), Math.abs(g.velocity.y), Math.abs(g.velocity.z)) * dt) / half));
-    for (let i = 0; i < steps; i++) {
+    let hit = false;
+    for (let i = 0; i < steps && !hit; i++) {
       for (const axis of ['x', 'y', 'z'] as const) {
         const next = { ...g.position, [axis]: g.position[axis] + (g.velocity[axis] * dt) / steps };
         if (!boxBlocked(solids, next.x, next.y - half, next.z, half, half * 2)) {
           g.position[axis] = next[axis];
           continue;
+        }
+        if (shot?.impact) {
+          hit = true;
+          break;
         }
         // Bounce, and lose some speed along the ground too.
         g.velocity[axis] *= -R.bounce;
@@ -72,20 +105,32 @@ export function stepGrenades(field: GrenadeField, solids: Solid[], dt: number): 
           g.velocity.z *= 0.8;
         }
       }
+      if (!hit && shot?.impact && targets.some((t) => t.id !== g.owner && distance(t.position, g.position) < HIT_RADIUS)) hit = true;
     }
+    if (hit) g.fuse = 0;
     g.fuse -= dt;
     if (g.fuse > 0) continue;
+    if (shot && shot.split > 0) {
+      // Split into bomblets around the point, fanned out evenly.
+      const offset = (g.id % 7) * 0.3;
+      for (let b = 0; b < shot.split; b++) {
+        const angle = offset + (b / shot.split) * Math.PI * 2;
+        const velocity = vec3(Math.cos(angle) * shot.splitSpeed, 3, Math.sin(angle) * shot.splitSpeed);
+        spawned.push({ id: ++field.thrown, kind: 'bomblet', owner: g.owner, position: { ...g.position }, velocity, fuse: PROJECTILES.bomblet.fuse });
+      }
+      continue;
+    }
     blasts.push({ kind: g.kind, owner: g.owner, position: { ...g.position } });
-    const { smoke, radius } = GRENADES[g.kind];
+    const { smoke, radius } = blastConfig(g.kind);
     if (smoke > 0) field.smokes.push({ position: { ...g.position }, radius, left: smoke });
   }
-  field.grenades = field.grenades.filter((g) => g.fuse > 0);
+  field.grenades = field.grenades.filter((g) => g.fuse > 0).concat(spawned);
   return blasts;
 }
 
 /** What a blast does to a player standing with feet at `feet`: damage and a shove, if in sight. */
 export function blastEffect(solids: Solid[], blast: Blast, feet: Vec3): { damage: number; push: Vec3 | null; blind: number } {
-  const config = GRENADES[blast.kind];
+  const config = blastConfig(blast.kind);
   const centre = vec3(blast.position.x, blast.position.y + 0.3, blast.position.z);
   const chest = vec3(feet.x, feet.y + 0.8, feet.z);
   const d = distance(centre, chest);

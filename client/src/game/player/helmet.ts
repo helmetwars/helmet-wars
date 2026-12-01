@@ -73,6 +73,8 @@ export const loadHelmet = (id: HelmetId, paint?: Paint) => loadModel(`hw_char_${
 
 export const WEAPON_MODELS: Record<WeaponId, string> = {
   ripper: 'hw_blaster', zipper: 'hw_zipper', boomstick: 'hw_boomstick', sidekick: 'hw_sidekick', longshot: 'hw_longshot', tagger: 'hw_tagger', stinger: 'hw_stinger', hauler: 'hw_hauler', eagle: 'hw_eagle', whisper: 'hw_whisper', thumper: 'hw_thumper', buzzsaw: 'hw_buzzsaw', cannon: 'hw_cannon',
+  // Placeholder RPG models: reuse the Longshot and Thumper until the RPG models exist.
+  rocket: 'hw_longshot', cluster: 'hw_thumper',
 };
 
 export interface Kit {
