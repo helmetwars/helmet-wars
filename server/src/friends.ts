@@ -48,7 +48,8 @@ export class FriendBook {
       return this.view(me, true);
     } catch (error) {
       console.warn('Friend request failed:', String(error));
-      return this.view(me, false, 'Friends could not be updated. Try again.');
+      // Always answer: a failed lookup must not leave the player waiting.
+      return reply(false, 'Friends could not be updated. Try again.', [], [], []);
     }
   }
 
