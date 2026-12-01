@@ -85,7 +85,16 @@ export function stepMovement(
   const cos = Math.cos(input.yaw);
   let wx = mx * cos - mz * sin;
   let wz = -mx * sin - mz * cos;
-  const wishLen = Math.hypot(wx, wz);
+  let wishLen = Math.hypot(wx, wz);
+  // What you asked for, before any ladder help: a climb is judged by this, not by the walk along the wall.
+  const asked = { x: wx, z: wz };
+  // Walking at a ladder from the side would run into the wall: walk along the wall to its front instead.
+  const along = wishLen > 0 ? ladderAlong(ladders, s, wx / wishLen, wz / wishLen, tuning) : null;
+  if (along) {
+    wx = along.x;
+    wz = along.z;
+    wishLen = 1;
+  }
   if (wishLen > 0) {
     wx /= wishLen;
     wz /= wishLen;
@@ -197,7 +206,7 @@ export function stepMovement(
   v.y = Math.max(v.y - tuning.gravity * dt, -M.maxFallSpeed);
   s.ladderWait = Math.max(0, s.ladderWait - dt);
   const ladder = s.ladderWait > 0 ? undefined : ladderAt(ladders, s.position);
-  if (ladder) climb(s, ladder, wishLen > 0 ? -(wx * ladder.facing.x + wz * ladder.facing.z) : 0, jumpPressed);
+  if (ladder) climb(s, ladder, along?.entry ? 1 : wishLen > 0 || along ? -(asked.x * ladder.facing.x + asked.z * ladder.facing.z) : 0, jumpPressed);
 
   // --- Collision ---
   const wasGrounded = s.grounded;
@@ -234,6 +243,33 @@ export function stepMovement(
     }
   }
   return events;
+}
+
+/**
+ * Walking along a wall toward a ladder's front, when you are beside it and the wish points at it. The
+ * unit direction along the wall, or null when no ladder is close enough to help.
+ */
+export function ladderAlong(ladders: readonly Ladder[], s: MoveState, wx: number, wz: number, tuning: MovementTuning = M): { x: number; z: number; entry: boolean } | null {
+  for (const l of ladders) {
+    if (s.position.y < l.position.y - 0.2 || s.position.y > l.top + 0.35) continue;
+    const dx = s.position.x - l.position.x;
+    const dz = s.position.z - l.position.z;
+    const out = dx * l.facing.x + dz * l.facing.z;
+    const side = dx * l.facing.z - dz * l.facing.x;
+    // In front of the wall only: on the roof, walking away from the wall would otherwise count as walking at it.
+    if (out < -0.1 || out > tuning.ladderReach + 0.6) continue;
+    if (Math.abs(side) > tuning.ladderAssistSide) continue;
+    // Only when the wish points toward the ladder, so walking away is never taken over.
+    const toward = -(dx * wx + dz * wz) / Math.hypot(dx, dz);
+    if (!(toward > 0.2)) continue;
+    // Close enough to the middle: straight into the wall, so the climb takes hold.
+    if (Math.abs(side) <= tuning.ladderSide) return { x: -l.facing.x, z: -l.facing.z, entry: true };
+    // Otherwise along the wall, toward the middle of the ladder. Only on the ground: in the air you are already on it.
+    if (!s.grounded) continue;
+    const sign = side > 0 ? -1 : 1;
+    return { x: l.facing.z * sign, z: -l.facing.x * sign, entry: false };
+  }
+  return null;
 }
 
 /** The ladder within reach of these feet. */

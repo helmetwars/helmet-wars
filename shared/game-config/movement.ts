@@ -38,6 +38,8 @@ export const MOVEMENT = {
   climbSpeed: 5,
   /** How far to each side, and out from the wall, a ladder can be held. */
   ladderSide: 0.75,
+  /** Walking toward a ladder from this far along the wall, it walks you round to the front. */
+  ladderAssistSide: 2.5,
   ladderReach: 0.85,
   /** Jumping off pushes you away this fast, and you cannot grab again for this long. */
   ladderLeap: 6,
