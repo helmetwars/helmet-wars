@@ -249,3 +249,7 @@ Still to do, in this order (one PR each, merged in turn):
 8. **Gun balance**: owner to name the guns that feel the same.
 
 Also pending: Render needs a manual deploy for the unlimited kills and the sniper change to apply online.
+
+## G key (2026-12-01)
+
+G swapped the finished art for grey blockout boxes (`toggleGreybox` in `client/src/game/core/Game.ts`), which looked like bad graphics to the owner. Now G works only in dev builds and for admins.
