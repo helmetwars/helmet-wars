@@ -42,6 +42,8 @@ export class Skirmish {
     options: {
       difficulty: DifficultyId;
       helmet: HelmetId;
+      /** Your player takes no damage. Only for offline play on this device. */
+      invulnerable?: boolean;
       mode?: ModeId;
       /** The side you want in a team mode; left out, the game picks. */
       team?: number;
@@ -64,6 +66,7 @@ export class Skirmish {
     const count = clamp(Math.round(options.bots ?? 5), mode.teams ? 1 : 0, NAMES.length);
     const yours = mode.teams ? (options.team ?? (createRng(seed * 17 + 3)() < 0.5 ? 0 : 1)) : null;
     this.you = this.match.addPlayer(YOU, options.name ?? 'You', { external: true, helmet: options.helmet, team: yours, loadout: options.loadout });
+    this.you.invulnerable = !!options.invulnerable;
     // Easy bots do not use grenades.
     // Where there are no grenades to find, the bots have none either.
     this.throwers = options.difficulty !== 'easy' && map.items.some((i) => i.kind === 'frag');

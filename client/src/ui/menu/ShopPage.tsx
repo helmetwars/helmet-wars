@@ -1,6 +1,7 @@
 import { BUNDLES, COSMETICS, DAILY_GIFT, EXCHANGES, RARITIES, RARITY_ORDER, SEASON, bundleLevel, cosmetic, type Cosmetic, type Price } from '@helmet-wars/shared';
 import { useEffect, useState } from 'react';
 import { buyItem, claimDailyGift, exchangeCurrency, levelOf } from '../../game/core/progress';
+import { RedeemBox } from './RedeemBox';
 import { Icon, type IconName } from '../icons';
 import { Currency, ItemArt, Picture, canAfford, describe, equip, equipped, owns, type MenuProps } from './common';
 
@@ -156,6 +157,7 @@ export function ShopPage({ settings, change, profile, refresh }: MenuProps) {
 
   return (
     <>
+      <RedeemBox refresh={refresh} />
       <div className="shop-rail" role="tablist">
         {RAIL.map(([id, label, icon]) => (
           <button key={id} role="tab" aria-selected={section === id} onClick={() => setSection(id)}>
