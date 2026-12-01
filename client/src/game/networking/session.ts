@@ -1,4 +1,4 @@
-import { NET, type ClientMessage, type FriendStatus, type NetProfile, type OpenRoom, type RoomInfo, type RoomSettings, type ServerMessage } from '@helmet-wars/shared';
+import { NET, type ClientMessage, type FriendOp, type FriendStatus, type NetProfile, type OpenRoom, type RoomInfo, type RoomSettings, type ServerMessage } from '@helmet-wars/shared';
 import { myFriendCode } from './friends';
 import { TRANSPORTS, type Link, type Transport } from './transport';
 
@@ -75,6 +75,20 @@ export class Session {
 
   join(code: string, profile: NetProfile): void {
     void this.enter({ t: 'join', v: NET.version, code: code.trim().toUpperCase(), profile, friend: myFriendCode() });
+  }
+
+  /**
+   * One friend request: a list, or a send, accept, decline or remove. The answer holds your three lists
+   * after it. Null when no server answered, or the game is out of date.
+   */
+  async friendRequest(op: FriendOp, me: string, name: string, code?: string): Promise<Extract<ServerMessage, { t: 'fr' }> | null> {
+    for (const address of this.addresses()) {
+      const reply = await this.ask(address, { t: 'fr', v: NET.version, op, me, name, code });
+      if (!reply) continue;
+      reply.link.close();
+      if (reply.first.t === 'fr') return reply.first;
+    }
+    return null;
   }
 
   /** Rooms with people in them that you can join, fullest first. Null when no server answered. */
