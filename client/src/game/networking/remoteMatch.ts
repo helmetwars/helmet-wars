@@ -119,10 +119,6 @@ export class RemoteMatch {
     this.session.send({ t: 'switch' });
   }
 
-  forfeit(): void {
-    this.session.send({ t: 'forfeit' });
-  }
-
   emote(emote: string): void {
     this.session.send({ t: 'emote', emote });
   }

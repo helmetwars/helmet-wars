@@ -195,8 +195,6 @@ export interface Kill {
 }
 
 export interface Downed {
-  /** You paused: nobody got you. */
-  paused?: boolean;
   map?: MapId;
   /** Seconds of replay to show before the screen, and who it follows. */
   replay?: number;
@@ -315,7 +313,6 @@ export class Game {
   private practiceWait = 0;
   /** Seconds left of an emote; the view steps back so you can see it. */
   private emoting = 0;
-  private pausedOut = false;
   private said: HudState['emote'] = null;
   /** Camera kick still waiting to drift back, radians. */
   private recoil = 0;
@@ -1000,20 +997,6 @@ export class Game {
     return at;
   }
 
-  /** Pausing in a match puts you out. False where there is nothing to be put out of. */
-  forfeit(): boolean {
-    const battle = this.battle;
-    if (!battle || this.down || battle.match.ended || !battle.you.alive) return false;
-    this.pausedOut = true;
-    if (this.online) {
-      this.online.forfeit();
-      // Straight to the screen, without waiting for the server to answer.
-      this.fall({ by: 'Pausing', helmet: this.settings.helmet });
-    } else this.react(battle.match.forfeit(YOU));
-    this.pausedOut = false;
-    return true;
-  }
-
   /** Ends the replay early. */
   skipReplay(): void {
     this.replay = null;
@@ -1186,7 +1169,7 @@ export class Game {
     this.input.enabled = false;
     this.input.reset();
     this.items.debris(this.move.position, '#ffb51a', 10);
-    this.onDown({ ...down, paused: this.pausedOut, map: this.map.id as MapId, replay: this.replay ? (this.replay.frames.length * REPLAY_EVERY) / 60 : 0, fixed: ['snipers', 'tools'].includes(this.battle?.match.config.rules ?? ''), teams: this.canSwitchTeam });
+    this.onDown({ ...down, map: this.map.id as MapId, replay: this.replay ? (this.replay.frames.length * REPLAY_EVERY) / 60 : 0, fixed: ['snipers', 'tools'].includes(this.battle?.match.config.rules ?? ''), teams: this.canSwitchTeam });
   }
 
   private spread(aiming: boolean): number {

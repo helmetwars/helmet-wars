@@ -121,15 +121,9 @@ export function Redeploy({ down, settings, change, deploy, leave, switchTeam, wa
         <span className="skull">
           <Icon name="skull" />
         </span>
-        <h2 className="display">{down.paused ? 'Paused' : 'Eliminated'}</h2>
+        <h2 className="display">Eliminated</h2>
         <p className="killer display">
-          {down.paused ? (
-            'Pausing takes you out of the fight'
-          ) : (
-            <>
-              Killed by <Picture look={{ helmet: down.helmet }} /> <b>{down.by}</b>
-            </>
-          )}
+          Killed by <Picture look={{ helmet: down.helmet }} /> <b>{down.by}</b>
         </p>
       </div>
 

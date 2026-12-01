@@ -83,10 +83,7 @@ export function App() {
   const pause = useCallback(() => {
     const g = game.current;
     if (!g?.input.enabled) return;
-    // In a match, pausing eliminates you and shows the respawn screen (owner's rule).
-    setOverDown(false);
-    if (g.forfeit()) return;
-    // Practice and the tutorial simply stop.
+    // Pausing never costs you a life: in a match the world keeps going online and stands still offline.
     g.input.enabled = false;
     g.input.reset();
     g.paused = true;

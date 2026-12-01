@@ -96,8 +96,6 @@ export type ClientMessage =
   | { t: 'team'; team: number | null }
   /** In a match: change sides. */
   | { t: 'switch' }
-  /** In a match: you paused, so you are out until you come back. */
-  | { t: 'forfeit' }
   | { t: 'emote'; emote: string }
   | { t: 'input'; seq: number; seen: number; input: NetInput }
   | { t: 'deploy'; loadout: WeaponId[]; helmet?: HelmetId; tool?: string }
