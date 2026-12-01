@@ -245,6 +245,7 @@ Still to do, in this order (one PR each, merged in turn):
    Done in the rename-keeps-stats PR: `supabase/leaderboard.sql` (run it once in the Supabase SQL editor) adds minutes played (`seconds` column) and the `rename_player(old, new)` function. It moves a row and never overwrites another name. Only the service role can call it, so the game server must do the rename; wiring that call (and how the server knows a device owns the old name) is still open. The leaderboard now records minutes per match. Owner runs the SQL and redeploys Render.
    Also (owner's request, 2026-12-01): each leaderboard name opens a career panel with matches, wins, win rate, kills, deaths, kills per death, minutes played and minutes per match. Minutes need the new `seconds` column: the browser and the server now send each match's length (capped at 3600 s). Old rows show 0 minutes until they play again.
 7. **End-of-match damage stats**: a results screen with damage dealt and taken.
+   Done in the damage-stats PR: each player's `damageDealt` and `damageTaken` (health and guard, never self-damage or protected hits) are counted in `shared/sim/match.ts` and sent in the arena snapshot. The results screen (`client/src/ui/Results.tsx`) shows each row's damage and yours in the summary. Offline and online alike. Tests: `tests/damage-stats.test.ts`.
 8. **Gun balance**: owner to name the guns that feel the same.
 
 Also pending: Render needs a manual deploy for the unlimited kills and the sniper change to apply online.

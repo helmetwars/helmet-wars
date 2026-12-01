@@ -227,13 +227,16 @@ export interface MatchResult {
   finished: boolean;
   kills: number;
   deaths: number;
+  /** Damage you dealt to others and took, over the match. */
+  dealt: number;
+  taken: number;
   /** Seconds the match has run. */
   seconds: number;
   shots: number;
   hits: number;
   bestStreak: number;
   weaponKills: Partial<Record<WeaponId, number>>;
-  scores: { name: string; helmet: HelmetId; kills: number; deaths: number; you: boolean }[];
+  scores: { name: string; helmet: HelmetId; kills: number; deaths: number; dealt: number; taken: number; you: boolean }[];
   winner: string;
 }
 
@@ -709,9 +712,11 @@ export class Game {
       finished,
       kills: you.kills,
       deaths: you.deaths,
+      dealt: you.damageDealt,
+      taken: you.damageTaken,
       seconds: Math.round(match.config.durationSeconds - match.timeLeft),
       ...this.tally,
-      scores: standings.map((p) => ({ name: p.name, helmet: p.helmet, kills: p.kills, deaths: p.deaths, you: p.external })),
+      scores: standings.map((p) => ({ name: p.name, helmet: p.helmet, kills: p.kills, deaths: p.deaths, dealt: p.damageDealt, taken: p.damageTaken, you: p.external })),
       winner: won ? 'Victory' : you.team === null ? `${leader.name} wins` : 'Defeat',
     });
   }

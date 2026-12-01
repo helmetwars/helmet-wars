@@ -70,6 +70,8 @@ export interface NetPlayer {
   respawnTimer: number;
   kills: number;
   deaths: number;
+  damageDealt: number;
+  damageTaken: number;
   streak: number;
   overlord: number;
   vigor: number;
@@ -427,6 +429,8 @@ export class Arena {
         respawnTimer: p.respawnTimer,
         kills: p.kills,
         deaths: p.deaths,
+        damageDealt: p.damageDealt,
+        damageTaken: p.damageTaken,
         streak: p.streak,
         overlord: Number.isFinite(p.overlord) ? p.overlord : 1e9,
         vigor: p.vigor,
