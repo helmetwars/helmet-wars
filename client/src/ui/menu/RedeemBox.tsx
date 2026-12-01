@@ -21,6 +21,7 @@ export function RedeemBox({ refresh }: { refresh(): void }) {
     }
     if (outcome.kind === 'joke') return say(outcome.text, 'bad');
     if (outcome.kind === 'admin') return say('Right code. haha no admin for you', 'bad');
+    if (outcome.kind === 'decoy') return say('haha got fooled', 'bad');
     say('That code does not exist.', 'bad');
   };
 

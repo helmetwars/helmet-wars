@@ -23,6 +23,8 @@ export function AdminPanel({ refresh }: { refresh(): void }) {
           if (outcome.kind === 'admin') {
             setAdmin(true);
             setOn(true);
+          } else if (outcome.kind === 'decoy') {
+            setNote('haha got fooled');
           }
         }}
       >
