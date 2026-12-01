@@ -1,5 +1,4 @@
 import { recordResults } from './leaderboard';
-import { FriendBook, supabaseStore } from './friends';
 import {
   Arena,
   COSMETICS,
@@ -108,9 +107,6 @@ export class Rooms {
   private readonly where = new Map<Connection, { room: Room; member: Member }>();
   private nextId = 1;
 
-  /** Friend requests and friend lists; kept in Supabase when it is configured. */
-  private readonly friendBook = new FriendBook(supabaseStore(), (codes) => this.presence(codes));
-
   constructor(private readonly random: (max: number) => number) {}
 
   get count(): number {
@@ -124,11 +120,6 @@ export class Rooms {
       this.leave(connection);
       if (message.t === 'create') this.create(connection, message.profile, message.friend);
       else this.join(connection, String(message.code ?? ''), message.profile, message.friend);
-      return;
-    }
-    if (message.t === 'fr') {
-      if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
-      void this.friendBook.handle(message).then((reply) => connection.send(reply));
       return;
     }
     if (message.t === 'who') {
