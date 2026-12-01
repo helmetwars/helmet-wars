@@ -138,14 +138,6 @@ Last updated 2026-11-28. Phase 1 and the start of Phase 2 (Scrapyard environment
 
 - Quick play (home and Play page) first asks which map, with the last one highlighted and a Surprise me choice (owner's request, 2026-11-28). Mode cards and the custom room keep using the saved map.
 
-### Friend requests (owner's request, 2026-11-30)
-
-- Adding a friend by code sends a **request**. They see it under "Wants to be friends" and must accept. Until then it shows as "Waiting for them to accept" on your side.
-- The server keeps requests and friendships in Supabase (`server/src/friends.ts`, rules tested in `tests/friend-requests.test.ts`), so they survive the Render server sleeping. The old device-only friend list is no longer used.
-- Protocol: a new `fr` message (ops: list, send, accept, decline, remove). Version unchanged; an older server does not answer it.
-- **Setup:** create three tables in Supabase: `players` (code, name), `friend_requests` (from_code, to_code), `friend_links` (a, b). Turn on row-level security for each, with no policies. The server's secret key bypasses it.
-- A friend code is the only proof of identity: anyone who knows it can send a request or accept one for that code.
-
 ### Slow computers (owner's request, 2026-11-30)
 
 - **Low start for weak devices.** The first time a browser opens the game, a Chromebook, a machine with four or fewer cores, or one with four gigabytes of memory or less starts on the Low preset (`client/src/game/core/perf.ts`, applied in `settings.ts`). It is saved, and the player can change it in Settings. It does not run again.
