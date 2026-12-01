@@ -1,5 +1,4 @@
-import { NET, type ClientMessage, type FriendStatus, type NetProfile, type OpenRoom, type RoomInfo, type RoomSettings, type ServerMessage } from '@helmet-wars/shared';
-import { myFriendCode } from './friends';
+import { NET, type ClientMessage, type NetProfile, type OpenRoom, type RoomInfo, type RoomSettings, type ServerMessage } from '@helmet-wars/shared';
 import { TRANSPORTS, type Link, type Transport } from './transport';
 
 type Message<T extends ServerMessage['t']> = Extract<ServerMessage, { t: T }>;
@@ -70,11 +69,11 @@ export class Session {
   ) {}
 
   create(profile: NetProfile): void {
-    void this.enter({ t: 'create', v: NET.version, profile, friend: myFriendCode() });
+    void this.enter({ t: 'create', v: NET.version, profile });
   }
 
   join(code: string, profile: NetProfile): void {
-    void this.enter({ t: 'join', v: NET.version, code: code.trim().toUpperCase(), profile, friend: myFriendCode() });
+    void this.enter({ t: 'join', v: NET.version, code: code.trim().toUpperCase(), profile });
   }
 
   /** Rooms with people in them that you can join, fullest first. Null when no server answered. */
@@ -84,20 +83,6 @@ export class Session {
       if (!reply) continue;
       reply.link.close();
       if (reply.first.t === 'list') return reply.first.rooms;
-    }
-    return null;
-  }
-
-  /**
-   * Which of these friend codes are in a room right now, and where. A quick question that does not
-   * join anything. Null when no server answered (it may be asleep).
-   */
-  async friendsOnline(codes: string[]): Promise<Record<string, FriendStatus> | null> {
-    for (const address of this.addresses()) {
-      const reply = await this.ask(address, { t: 'who', v: NET.version, codes });
-      if (!reply) continue;
-      reply.link.close();
-      if (reply.first.t === 'who') return reply.first.friends;
     }
     return null;
   }

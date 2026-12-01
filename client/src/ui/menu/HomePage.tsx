@@ -2,10 +2,8 @@ import { ABILITIES, COSMETICS, HELMETS, PASS_REWARDS, QUESTS, XP_PER_LEVEL, cosm
 import { useEffect, useState } from 'react';
 import { claimDaily, levelOf } from '../../game/core/progress';
 import { recommend } from '../../game/core/recommend';
-import { loadFriends } from '../../game/networking/friends';
 import { Icon } from '../icons';
 import { AdminPanel } from './AdminPanel';
-import { Friends } from './Friends';
 import { QuickMaps } from './QuickMaps';
 import { Bar, Currency, ItemArt, Panel, Picture, RewardArt, equip, owns, rewardName, type MenuProps } from './common';
 
@@ -158,15 +156,21 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
       <div className="side">
         <AdminPanel refresh={refresh} />
         <Panel icon="bolt" title="Recommended" className="tips">
-          {recommend(profile, loadFriends().length).map((tip) => (
+          {recommend(profile, 0).map((tip) => (
             <button key={tip.text} className="tip" onClick={() => open(tip.target)}>
               {tip.text}
             </button>
           ))}
         </Panel>
 
-        <Panel icon="people" title="Friends" className="party">
-          <Friends online={online} open={open} />
+        <Panel icon="people" title="Play with friends" className="party">
+          <p className="friend-note">Create a room and share its code, or type a friend's room code to join.</p>
+          <button className="join-friend display" onClick={() => open('online')}>
+            <Icon name="plus" /> Create room
+          </button>
+          <button className="join-friend display" onClick={() => open('online')}>
+            <Icon name="link" /> Join room
+          </button>
         </Panel>
 
         <Panel icon="calendar" title="Daily quests" className="quests" action={<em><Icon name="clock" /> {left}</em>}>
