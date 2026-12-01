@@ -1354,3 +1354,4 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .redeem input { height: 36px; width: 200px; padding: 0 10px; border-radius: 8px; border: 2px solid rgb(255 255 255 / 0.2); background: rgb(0 0 0 / 0.3); color: #fff; text-transform: uppercase; letter-spacing: 0.08em; }
 .redeem button { height: 36px; padding: 0 16px; border-radius: 8px; background: #2263bd; color: #fff; }
 .redeem .status { width: 100%; margin: 0; }
+.fps { position: fixed; left: 8px; bottom: 6px; z-index: 60; padding: 2px 6px; border-radius: 5px; background: rgb(0 0 0 / 0.5); color: #cfe8cf; font: 600 12px ui-monospace, monospace; pointer-events: none; }

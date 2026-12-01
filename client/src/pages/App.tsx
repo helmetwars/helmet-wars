@@ -21,6 +21,7 @@ import { NameFirst } from '../ui/NameFirst';
 import { Pause } from '../ui/Pause';
 import { Redeploy } from '../ui/Redeploy';
 import { Results } from '../ui/Results';
+import { Fps } from '../ui/Fps';
 import { Stage } from '../ui/Stage';
 import { TouchControls } from '../ui/TouchControls';
 
@@ -346,6 +347,7 @@ export function App() {
   return (
     <main className={TOUCH ? 'touch' : undefined}>
       <canvas ref={canvas} />
+      <Fps />
       {problem && phase !== 'playing' && <p className="problem">{problem}</p>}
       {phase === 'playing' && hud && <Hud hud={hud} />}
       {TOUCH && phase === 'playing' && hud && game.current && <TouchControls input={game.current.input} hud={hud} pause={pause} />}
