@@ -37,8 +37,20 @@ export class Skirmish {
   /** The gun the last airdrop gave you, once you take it. */
   airdropGun: WeaponId | null = null;
   static readonly AIRDROP_GUNS: WeaponId[] = ['eagle', 'thumper', 'longshot'];
-  /** Set while you hold interact this tick: takes the airdrop if you are standing at it. */
+  /** Set while you hold interact this tick: opens the airdrop choice if you are standing at it. */
   pickupAirdrop = false;
+  /** True while you are at the box and can choose one of the airdrop guns. */
+  airdropPicking = false;
+
+  /** Takes the box as `gun`, one of the airdrop guns. False if there is no open choice or the gun is not on offer. */
+  takeAirdrop(gun: WeaponId): boolean {
+    if (!this.airdrop || !this.airdropPicking || !Skirmish.AIRDROP_GUNS.includes(gun)) return false;
+    this.airdropGun = gun;
+    this.airdrop = null;
+    this.airdropPicking = false;
+    this.pickupAirdrop = false;
+    return true;
+  }
   private decoyWait = 0;
   private decoyCount = 0;
   /** What each bot is wearing. */
@@ -235,11 +247,9 @@ export class Skirmish {
       const spot = this.match.map.nav[Math.floor(this.rng() * this.match.map.nav.length)];
       if (spot) this.airdrop = { position: { ...spot.position }, wait: 0 };
     }
-    if (this.airdrop && this.you.alive && distance(this.you.move.position, this.airdrop.position) < 2 && this.pickupAirdrop) {
-      this.airdropGun = Skirmish.AIRDROP_GUNS[Math.floor(this.rng() * Skirmish.AIRDROP_GUNS.length)]!;
-      this.airdrop = null;
-      this.pickupAirdrop = false;
-    }
+    // Standing at the box and pressing interact opens the choice; takeAirdrop() gives the gun.
+    const atBox = !!this.airdrop && this.you.alive && distance(this.you.move.position, this.airdrop.position) < 2;
+    this.airdropPicking = atBox && (this.airdropPicking || this.pickupAirdrop);
     for (const decoy of [...this.decoys]) {
       decoy.left -= dt;
       const body = match.players.get(decoy.id);

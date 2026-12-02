@@ -1475,3 +1475,12 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .controls .key-cap.listening { background: #ffc02e; color: #1a1a1a; border-color: #ffc02e; }
 .controls .key-extra { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
 .decoy-wait { opacity: 0.85; font-size: 13px; }
+
+/* Airdrop: pick one of the guns while standing at the box. */
+.airdrop-pick { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); display: grid; gap: 10px; padding: 16px 18px; border-radius: 14px; border-top: 4px solid #ffd23f; background: rgb(20 23 34 / 0.9); pointer-events: auto; text-align: center; }
+.airdrop-pick small { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #ffd23f; }
+.airdrop-pick > div { display: flex; gap: 10px; }
+.airdrop-pick button { display: grid; gap: 4px; width: 190px; padding: 12px; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 10px; background: rgb(255 255 255 / 0.06); color: inherit; cursor: pointer; }
+.airdrop-pick button:hover { border-color: #ffd23f; }
+.airdrop-pick b { font-size: 20px; text-transform: uppercase; }
+.airdrop-pick span { font-size: 12px; opacity: 0.8; }

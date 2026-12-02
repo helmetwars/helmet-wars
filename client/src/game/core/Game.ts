@@ -142,6 +142,8 @@ export interface HudState {
   ability: { id: AbilityId; name: string; wait: number; ready: number; active: string };
   /** Seconds until the decoy can be used again; 0 when ready or not offline. */
   decoy: number;
+  /** The guns you can take from the airdrop box you are standing at, or null when there is no choice. */
+  airdrop: WeaponId[] | null;
   /** Tool brawl: no guns to show. */
   toolsOnly: boolean;
   /** Your display name. */
@@ -687,6 +689,7 @@ export class Game {
   private multi = 0;
   private readonly modes = new ModeView();
   private readonly airdrop = new AirdropView();
+  private airdropShown = false;
   /** Distance walked since the last footstep, yours and everyone else's. */
   private stride = 0;
   private readonly walked = new Map<string, { x: number; z: number; far: number }>();
@@ -910,6 +913,10 @@ export class Game {
     else if (this.battle) {
       // The match flies the grenades, so that they hurt everyone alike.
       const events = (this.battle as Skirmish).step(this.move, this.input.yaw, TICK_DT);
+      // Choosing an airdrop gun: free the mouse so the cards can be clicked.
+      const picking = (this.battle as Skirmish).airdropPicking;
+      if (picking && !this.airdropShown) document.pointerLockElement && document.exitPointerLock();
+      this.airdropShown = picking;
       // An airdrop gun goes into your primary slot.
       const drop = (this.battle as Skirmish).airdropGun;
       if (drop) {
@@ -1674,6 +1681,12 @@ export class Game {
     };
   }
 
+  /** Takes the airdrop box as `gun` (offline only), then gets the mouse back for the game. */
+  takeAirdrop(gun: WeaponId): void {
+    if (this.online || !this.battle || !(this.battle as Skirmish).takeAirdrop(gun)) return;
+    Promise.resolve(this.canvas.requestPointerLock()).catch(() => {});
+  }
+
   hud(): HudState {
     const m = this.move;
     const s = this.practice;
@@ -1733,6 +1746,7 @@ export class Game {
         active: this.battle?.you.cloak ? `Cloaked ${Math.ceil(this.battle.you.cloak)}s` : this.battle?.you.guard ? `Shield ${Math.ceil(this.battle.you.guard)}` : s.slow > 0 ? `Slowed ${Math.ceil(s.slow)}s` : '',
       },
       decoy: this.battle && !this.online ? (this.battle as Skirmish).decoyCooldown() : 0,
+      airdrop: this.battle && !this.online && (this.battle as Skirmish).airdropPicking ? Skirmish.AIRDROP_GUNS : null,
       name: this.settings.name,
       toolsOnly: this.battle?.match.config.rules === 'tools',
       map: this.mapState(),
