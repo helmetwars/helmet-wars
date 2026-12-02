@@ -1494,3 +1494,16 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
   .stage.compact .logo img { width: 124px; }
   .stage.compact .nav .tab { flex: 0 0 auto; min-width: 74px; height: 58px; font-size: 13px; }
 }
+
+/* ---------- Home polish: the top bar fits in narrower desktop windows; quest rows read as one line each ---------- */
+@media (min-width: 1151px) and (max-width: 1800px) {
+  .logo { width: 236px; }
+  .logo img { width: 180px; }
+  .nav .tab { min-width: 90px; padding: 0 6px; font-size: 14px; }
+  .wallet { padding-right: 14px; }
+  .profile { padding: 0 14px; }
+  .profile span { width: 96px; }
+}
+.quest { grid-template-columns: minmax(0, 1fr) 64px 84px; column-gap: 14px; }
+.quest .bar { height: 10px; }
+.quest small { font-variant-numeric: tabular-nums; }
