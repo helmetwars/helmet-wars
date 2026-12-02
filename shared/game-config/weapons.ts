@@ -186,6 +186,19 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
   },
   // RPG: fires a projectile, not a hitscan shot. Damage comes from the blast (game-config/projectiles.ts).
   // The rocket and cluster models are placeholders: they reuse existing gun models until Meshy or Blender makes theirs.
+  // Heavy pistols. Placeholder models: they reuse the pistol models until new ones exist.
+  deadeye: {
+    id: 'deadeye', name: 'Deadeye', kind: 'Heavy Pistol', category: 'pistol', damage: 70, pellets: 1, critMultiplier: 1.6, fireInterval: 0.9, automatic: false,
+    magazine: 4, reserve: 12, reloadTime: 2.2, equipTime: 0.4, spreadHip: deg(0.8), spreadAds: deg(0.05), bloomPerShot: deg(0.4),
+    bloomMax: deg(1.5), bloomRecovery: deg(6), movementSpread: deg(0), recoilPitch: deg(3), recoilYaw: deg(0.4),
+    falloffStart: 60, falloffEnd: 140, minDamage: 0.8, range: 160, adsFov: 40, adsMoveMultiplier: 0.7, adsDamage: 1.1,
+  },
+  vanguard: {
+    id: 'vanguard', name: 'Vanguard', kind: 'Heavy Pistol', category: 'pistol', damage: 13, pellets: 1, critMultiplier: 1.4, fireInterval: 0.11, automatic: true,
+    magazine: 24, reserve: 72, reloadTime: 1.9, equipTime: 0.35, spreadHip: deg(1.4), spreadAds: deg(0.45), bloomPerShot: deg(0.2),
+    bloomMax: deg(2), bloomRecovery: deg(9), movementSpread: deg(0), recoilPitch: deg(0.7), recoilYaw: deg(0.3),
+    falloffStart: 16, falloffEnd: 40, minDamage: 0.6, range: 100, adsFov: 62, adsMoveMultiplier: 0.8,
+  },
   rocket: {
     id: 'rocket', name: 'Rocket', kind: 'RPG', category: 'rpg', damage: 0, pellets: 0, critMultiplier: 1, fireInterval: 1.4, automatic: false,
     magazine: 2, reserve: 6, reloadTime: 2.8, equipTime: 0.5, spreadHip: deg(0.2), spreadAds: deg(0.2), bloomPerShot: 0,
@@ -209,7 +222,7 @@ export const hitsToKill = (w: WeaponConfig, health = FREE_FOR_ALL.maxHealth) => 
  */
 export const LOADOUT_OPTIONS: readonly (readonly WeaponId[])[] = [
   ['ripper', 'zipper', 'boomstick', 'longshot', 'tagger', 'stinger', 'hauler', 'eagle', 'whisper', 'thumper', 'buzzsaw', 'rocket', 'cluster'],
-  ['sidekick', 'cannon'],
+  ['sidekick', 'cannon', 'deadeye', 'vanguard'],
 ];
 
 /** The default choice for each slot. */
