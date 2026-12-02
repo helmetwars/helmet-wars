@@ -9,6 +9,8 @@ interface Opponent {
   model: PlayerModel;
   tag: THREE.Sprite;
   bar: THREE.Sprite;
+  /** A ring under the feet in team modes: blue or red for the side. */
+  ring: THREE.Mesh;
   previous: THREE.Vector3;
   /** The helmet currently shown, so the Overlord swap loads once. */
   worn: string;
@@ -29,8 +31,13 @@ export class Opponents {
     tag.scale.set(1.9, 0.4, 1);
     const bar = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#6ee86e', toneMapped: false }));
     bar.center.set(0.5, 0.5);
-    this.group.add(model.root, tag, bar);
-    view = { model, tag, bar, previous: new THREE.Vector3().copy(p.move.position), worn: '', side: '' };
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.42, 0.52, 32),
+      new THREE.MeshBasicMaterial({ color: '#35b8ff', transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }),
+    );
+    ring.rotation.x = -Math.PI / 2;
+    this.group.add(model.root, tag, bar, ring);
+    view = { model, tag, bar, ring, previous: new THREE.Vector3().copy(p.move.position), worn: '', side: '' };
     this.views.set(p.id, view);
     return view;
   }
@@ -57,6 +64,10 @@ export class Opponents {
       const look = looks?.get(p.id);
       // Teammates and sides can change, so the tag follows.
       const side = p.team === 0 ? '#35b8ff' : '#ff5a3c';
+      // Team modes: a blue or red ring under each player, so you can tell your side at a glance.
+      view.ring.visible = p.team !== null && p.alive;
+      view.ring.position.set(p.move.position.x, p.move.position.y + 0.03, p.move.position.z);
+      (view.ring.material as THREE.MeshBasicMaterial).color.set(side);
       if (view.side !== side) {
         view.side = side;
         view.tag.material.dispose();
