@@ -32,10 +32,48 @@ export function plain(name: string): string {
 }
 
 /** True when the name is fine to use. */
+/** Edit distance, to catch a word with one letter changed, added or dropped. */
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j]! + 1, next[j - 1]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    row = next;
+  }
+  return row[b.length]!;
+}
+
+/** True when the word's letters all appear in the name, in any order: catches scrambles like "ngiag" for "nigga". */
+const scrambled = (text: string, word: string) => {
+  const have = [...text];
+  for (const ch of word) {
+    const at = have.indexOf(ch);
+    if (at < 0) return false;
+    have.splice(at, 1);
+  }
+  return true;
+};
+
+/** True when the name is fine to use. Checks the plain spelling, scrambles, and near misses of the longer words. */
 export function isNameAllowed(name: string): boolean {
   const text = plain(name);
-  // A word also counts when its letters are separated (f.u.c.k) or padded with other letters.
-  return !BLOCKED.some((word) => text.includes(plain(word)));
+  const squeezed = text.replace(/(.)\1+/g, '$1');
+  return !BLOCKED.some((word) => {
+    const root = plain(word);
+    // A word also counts when its letters are separated (f.u.c.k) or padded with other letters.
+    if (text.includes(root)) return true;
+    // Longer words only: short ones match too many ordinary names.
+    if (word.length < 5) return false;
+    // Only in a short run of letters, so a long name that happens to hold the same letters is not caught.
+    for (let len = root.length; len <= root.length + 2; len++) {
+      for (let i = 0; i + len <= squeezed.length; i++) if (scrambled(squeezed.slice(i, i + len), root)) return true;
+    }
+    // One letter off, for longer roots only: short ones would catch ordinary names (prick and prok).
+    if (root.length < 6) return false;
+    return distance(squeezed, root) <= 1 || squeezed.split('').some((_, i) => distance(squeezed.slice(i, i + root.length), root) <= 1);
+  });
 }
 
 /** The name as it will be kept: trimmed, cut to 32 letters, with markup removed. Falls back to 'Player'. */
