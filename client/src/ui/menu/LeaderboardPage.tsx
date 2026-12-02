@@ -12,15 +12,7 @@ type Row = Career;
 type State = { status: 'off' } | { status: 'loading' } | { status: 'error' } | { status: 'ready'; rows: Row[] };
 
 /** The best players from online matches, with every name that has played one. */
-export function LeaderboardPage({ profile }: MenuProps) {
-  // This device's own matches, bot and online alike.
-  const history = profile.history;
-  const yours = {
-    matches: history.length,
-    wins: history.filter((m) => m.won).length,
-    kills: history.reduce((sum, m) => sum + m.kills, 0),
-    deaths: history.reduce((sum, m) => sum + m.deaths, 0),
-  };
+export function LeaderboardPage(_props: MenuProps) {
   const [state, setState] = useState<State>(SUPABASE_URL && SUPABASE_KEY ? { status: 'loading' } : { status: 'off' });
   const [reload, setReload] = useState(0);
   /** The player whose career is open below the table. */
@@ -51,14 +43,6 @@ export function LeaderboardPage({ profile }: MenuProps) {
         <h1 className="display">Leaderboard</h1>
         <p className="board-note">Bot, offline and online matches all count. Tap a name to see their career.</p>
       </header>
-      <Panel icon="person" title="Your record on this device">
-        <div className="stat-grid">
-          <Tile label="Matches" value={yours.matches} />
-          <Tile label="Wins" value={yours.wins} />
-          <Tile label="Kills" value={yours.kills} />
-          <Tile label="Deaths" value={yours.deaths} />
-        </div>
-      </Panel>
       <Panel icon="people" title="Best players" action={<button className="view display" onClick={() => setReload((n) => n + 1)}>Refresh</button>}>
         {state.status === 'off' && <p className="status">The leaderboard is not connected yet.</p>}
         {state.status === 'loading' && <p className="status">Loading…</p>}
