@@ -1,18 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../icons';
+import { careerOf, type Career } from '../../game/core/career';
 import { Panel, type MenuProps } from './common';
 
 /** Where the leaderboard table lives. Both are public by design; the row-level security allows reading only. */
 const SUPABASE_URL = ((import.meta.env?.VITE_SUPABASE_URL as string | undefined) ?? '').trim().replace(/\/$/, '');
 const SUPABASE_KEY = ((import.meta.env?.VITE_SUPABASE_KEY as string | undefined) ?? '').trim();
 
-interface Row {
-  name: string;
-  matches: number;
-  wins: number;
-  kills: number;
-  deaths: number;
-}
+type Row = Career;
 
 type State = { status: 'off' } | { status: 'loading' } | { status: 'error' } | { status: 'ready'; rows: Row[] };
 
@@ -28,13 +23,15 @@ export function LeaderboardPage({ profile }: MenuProps) {
   };
   const [state, setState] = useState<State>(SUPABASE_URL && SUPABASE_KEY ? { status: 'loading' } : { status: 'off' });
   const [reload, setReload] = useState(0);
+  /** The player whose career is open below the table. */
+  const [picked, setPicked] = useState<Row | null>(null);
 
   useEffect(() => {
     if (!SUPABASE_URL || !SUPABASE_KEY) return;
     let live = true;
     setState({ status: 'loading' });
     // Most kills first, from bot and online matches alike.
-    const query = 'select=name,matches,wins,kills,deaths&order=kills.desc,deaths.asc&limit=100';
+    const query = 'select=name,matches,wins,kills,deaths,seconds&order=kills.desc,deaths.asc&limit=100';
     fetch(`${SUPABASE_URL}/rest/v1/leaderboard?${query}`, {
       headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${SUPABASE_KEY}` },
       cache: 'no-store',
@@ -81,7 +78,9 @@ export function LeaderboardPage({ profile }: MenuProps) {
                 <tr key={row.name}>
                   <td>{i + 1}</td>
                   <td>
-                    {i === 0 && <Icon name="crown" />} {row.name}
+                    <button className="link-button" onClick={() => setPicked(row)}>
+                      {i === 0 && <Icon name="crown" />} {row.name}
+                    </button>
                   </td>
                   <td>{row.kills}</td>
                   <td>{row.deaths}</td>
@@ -93,6 +92,31 @@ export function LeaderboardPage({ profile }: MenuProps) {
           </table>
         )}
       </Panel>
+      {picked && (
+        <Panel icon="person" title={`Career: ${picked.name}`} action={<button className="view display" onClick={() => setPicked(null)}>Close</button>}>
+          <CareerTable row={picked} />
+        </Panel>
+      )}
     </div>
+  );
+}
+
+/** Everything in one player's career: totals and the figures worked out from them. */
+function CareerTable({ row }: { row: Row }) {
+  const c = careerOf(row);
+  return (
+    <table className="board career">
+      <tbody>
+        <tr><th>Matches</th><td>{row.matches}</td></tr>
+        <tr><th>Wins</th><td>{row.wins} ({c.winRate}%)</td></tr>
+        <tr><th>Kills</th><td>{row.kills}</td></tr>
+        <tr><th>Deaths</th><td>{row.deaths}</td></tr>
+        <tr><th>Kills per death</th><td>{c.ratio.toFixed(2)}</td></tr>
+        <tr><th>Hours played</th><td>{(c.minutes / 60).toFixed(1)}</td></tr>
+        <tr><th>Minutes played</th><td>{c.minutes.toFixed(1)}</td></tr>
+        <tr><th>Minutes per match</th><td>{c.minutesPerMatch.toFixed(1)}</td></tr>
+        <tr><th>Kills per minute</th><td>{c.killsPerMinute.toFixed(2)}</td></tr>
+      </tbody>
+    </table>
   );
 }

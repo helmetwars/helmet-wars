@@ -15,6 +15,8 @@ export interface Result {
   won: boolean;
   kills: number;
   deaths: number;
+  /** Seconds in the match. */
+  seconds: number;
 }
 
 const URL_BASE = env.SUPABASE_URL?.replace(/\/$/, '') ?? '';
@@ -30,7 +32,7 @@ export async function recordResults(results: Result[]): Promise<void> {
       const response = await fetch(`${URL_BASE}/rest/v1/rpc/record_result`, {
         method: 'POST',
         headers: { apikey: KEY, authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ p_name: r.name.slice(0, 32), p_won: r.won, p_kills: r.kills, p_deaths: r.deaths }),
+        body: JSON.stringify({ p_name: r.name.slice(0, 32), p_won: r.won, p_kills: r.kills, p_deaths: r.deaths, p_seconds: Math.min(3600, Math.max(0, Math.floor(r.seconds))) }),
         signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) console.warn(`Leaderboard update failed: HTTP ${response.status}`);
