@@ -1,12 +1,12 @@
-import { LOADOUT_OPTIONS, WEAPONS, cosmetic, hitsToKill, type WeaponConfig, type WeaponId } from '@helmet-wars/shared';
+import { GRENADES, LOADOUT_OPTIONS, WEAPONS, cosmetic, hitsToKill, type GrenadeKind, type WeaponConfig, type WeaponId } from '@helmet-wars/shared';
 import { useState } from 'react';
 import { Icon } from '../icons';
 import { Picture, type MenuProps } from './common';
 
 const ORDER: readonly WeaponId[] = LOADOUT_OPTIONS.flat();
 
-const FILTERS: [WeaponConfig['category'] | 'all', string][] = [
-  ['all', 'All'], ['rifle', 'Rifles'], ['smg', 'SMGs'], ['shotgun', 'Shotguns'], ['sniper', 'Snipers'], ['pistol', 'Pistols'], ['lmg', 'Heavy'], ['rpg', 'RPGs'],
+const FILTERS: [WeaponConfig['category'] | 'all' | 'grenades', string][] = [
+  ['all', 'All'], ['grenades', 'Grenades'], ['rifle', 'Rifles'], ['smg', 'SMGs'], ['shotgun', 'Shotguns'], ['sniper', 'Snipers'], ['pistol', 'Pistols'], ['lmg', 'Heavy'], ['rpg', 'RPGs'],
 ];
 
 const degrees = (radians: number) => (radians * 180) / Math.PI;
@@ -77,6 +77,26 @@ export function ArmoryPage({ settings, change }: MenuProps) {
           );
         })}
       </div>
+      {(filter === 'all' || filter === 'grenades') && (
+        <>
+          <div className="armory-title">
+            <h1 className="display">Grenades</h1>
+            <p className="display">Press Q to throw. Everyone starts each life with one of each.</p>
+          </div>
+          <div className="grenade-rack">
+            {(Object.keys(GRENADES) as GrenadeKind[]).map((kind) => {
+              const g = GRENADES[kind];
+              return (
+                <div key={kind} className="grenade-card" style={{ '--grenade': g.color } as React.CSSProperties}>
+                  <b className="display">{g.name}</b>
+                  <small>{g.note}</small>
+                  <span className="grenade-key display">Q</span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </>
   );
 }
