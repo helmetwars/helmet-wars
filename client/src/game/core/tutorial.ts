@@ -2,7 +2,7 @@
  * The first lesson: one thing at a time, in practice, each step finished by doing it. This only
  * watches what you do; it changes nothing about the game.
  */
-export type Deed = 'look' | 'move' | 'jump' | 'slide' | 'aim' | 'shoot' | 'reload' | 'switch' | 'swing' | 'ability' | 'break' | 'pad';
+export type Deed = 'look' | 'move' | 'jump' | 'slide' | 'aim' | 'shoot' | 'reload' | 'switch' | 'swing' | 'ability' | 'break' | 'pad' | 'grenade' | 'decoy' | 'emote' | 'airdrop';
 
 interface Step {
   deed: Deed;
@@ -26,6 +26,10 @@ export const LESSON: readonly Step[] = [
   { deed: 'swing', need: 1, title: 'Use your tool', text: 'Press V to swing it. Each tool opens one kind of locked crate.', touch: 'Tap Tool. Each tool opens one kind of locked crate.' },
   { deed: 'ability', need: 1, title: 'Helmet ability', text: 'Press X. Every helmet has its own.', touch: 'Tap your ability button.' },
   { deed: 'break', need: 1, title: 'Break a crate', text: 'Shoot a wooden crate until it breaks, then collect what drops.', touch: 'Shoot a wooden crate until it breaks, then collect what drops.' },
+  { deed: 'grenade', need: 1, title: 'Grenades', text: 'Press Q to throw a grenade. You start each life with one frag, one flash and one smoke.', touch: 'Tap the grenade button to throw.' },
+  { deed: 'decoy', need: 1, title: 'Decoy', text: 'Press H. A grey copy of you wanders for 8 seconds and draws fire. It cannot shoot.', touch: 'Tap Decoy to put one out.' },
+  { deed: 'emote', need: 1, title: 'Emote', text: 'Press B to wave. Everyone can see it.', touch: 'Tap Emote.' },
+  { deed: 'airdrop', need: 1, title: 'Airdrops', text: 'A box lands on the map every minute. Walk to it and press E for one of three strong guns.', touch: 'Walk to the box and tap Interact.' },
   { deed: 'pad', need: 1, title: 'Jump pad', text: 'Run onto a blue pad. It flings you the way you are moving.', touch: 'Run onto a blue pad. It flings you the way you are moving.' },
 ];
 
