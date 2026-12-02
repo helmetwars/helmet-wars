@@ -89,7 +89,7 @@ export function stepMovement(
   // What you asked for, before any ladder help: a climb is judged by this, not by the walk along the wall.
   const asked = { x: wx, z: wz };
   // Walking at a ladder from the side would run into the wall: walk along the wall to its front instead.
-  const along = wishLen > 0 ? ladderAlong(ladders, s, wx / wishLen, wz / wishLen, tuning) : null;
+  const along = wishLen > 0 ? ladderAlong(ladders, s, wx / wishLen, wz / wishLen, tuning, solids) : null;
   if (along) {
     wx = along.x;
     wz = along.z;
@@ -249,7 +249,7 @@ export function stepMovement(
  * Walking along a wall toward a ladder's front, when you are beside it and the wish points at it. The
  * unit direction along the wall, or null when no ladder is close enough to help.
  */
-export function ladderAlong(ladders: readonly Ladder[], s: MoveState, wx: number, wz: number, tuning: MovementTuning = M): { x: number; z: number; entry: boolean } | null {
+export function ladderAlong(ladders: readonly Ladder[], s: MoveState, wx: number, wz: number, tuning: MovementTuning = M, solids: readonly Solid[] = []): { x: number; z: number; entry: boolean } | null {
   for (const l of ladders) {
     if (s.position.y < l.position.y - 0.2 || s.position.y > l.top + 0.35) continue;
     const dx = s.position.x - l.position.x;
@@ -267,9 +267,18 @@ export function ladderAlong(ladders: readonly Ladder[], s: MoveState, wx: number
     // Otherwise along the wall, toward the middle of the ladder. Only on the ground: in the air you are already on it.
     if (!s.grounded) continue;
     const sign = side > 0 ? -1 : 1;
-    return { x: l.facing.z * sign, z: -l.facing.x * sign, entry: false };
+    const ux = l.facing.z * sign;
+    const uz = -l.facing.x * sign;
+    // Never walk off the end of the wall: only when there is floor where the next step lands.
+    if (solids.length && !hasFloorNear(solids, s.position.x + ux * 0.8, s.position.z + uz * 0.8, s.position.y)) continue;
+    return { x: ux, z: uz, entry: false };
   }
   return null;
+}
+
+/** True if some floor lies under (x, z) at about the height `y`, so a step there does not fall off an edge. */
+function hasFloorNear(solids: readonly Solid[], x: number, z: number, y: number): boolean {
+  return solids.some((s) => overlapsXZ(s, x, z, 0.3) && Math.abs(topUnder(s, x, z, 0.3) - y) <= 0.7);
 }
 
 /** The ladder within reach of these feet. */
