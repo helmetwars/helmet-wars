@@ -1062,6 +1062,15 @@ export class Game {
       if (effect.push) this.shove(effect.push);
       if (effect.damage > 0) this.handle(damagePlayer(this.practice, effect.damage), 'your own grenade');
       this.handle(blastDestructibles(this.practice, this.map.solids, blast, this.move.position, this.rng), 'an exploding barrel');
+      // Offline, the bots are in the match: a blast hurts them too.
+      const match = this.battle?.match;
+      if (match && !this.online) {
+        for (const p of [...match.players.values()]) {
+          if (!p.alive || p.id === YOU) continue;
+          const hit = blastEffect(this.map.solids, blast, p.move.position);
+          if (hit.damage > 0) this.react(match.damage(blast.owner, p.id, hit.damage));
+        }
+      }
     }
   }
 
