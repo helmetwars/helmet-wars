@@ -348,7 +348,7 @@ export function App() {
       <canvas ref={canvas} />
       <Fps />
       {problem && phase !== 'playing' && <p className="problem">{problem}</p>}
-      {phase === 'playing' && hud && <Hud hud={hud} />}
+      {phase === 'playing' && hud && <Hud hud={hud} onAirdrop={(gun) => game.current?.takeAirdrop(gun)} />}
       {phase === 'playing' && hud && loadSettings().emoteButton && (
         <button className="emote-button display" aria-label="Emote" onClick={() => game.current?.requestEmote()}>
           B · Emote

@@ -1,4 +1,4 @@
-import { GRENADE_RULES, NO_KILL_LIMIT, WEAPONS, type AbilityId } from '@helmet-wars/shared';
+import { GRENADE_RULES, NO_KILL_LIMIT, WEAPONS, type AbilityId, type WeaponId } from '@helmet-wars/shared';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { FLAIR } from '../game/player/emotes';
 import type { BattleState, HudState } from '../game/core/Game';
@@ -71,7 +71,7 @@ const ABILITY_ICON: Record<AbilityId, IconName> = { dash: 'dash', shield: 'shiel
 // Prefixed names: "hurt" alone is already the damage direction marker.
 const healthTone = (share: number) => (share > 0.6 ? 'health-good' : share > 0.3 ? 'health-hurt' : 'health-critical');
 
-export function Hud({ hud }: { hud: HudState }) {
+export function Hud({ hud, onAirdrop }: { hud: HudState; onAirdrop?: (gun: WeaponId) => void }) {
   const [largeMap, setLargeMap] = useState(false);
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.code === 'KeyM' && !e.repeat && setLargeMap((open) => !open);
@@ -97,6 +97,19 @@ export function Hud({ hud }: { hud: HudState }) {
             </span>
           )}
           <p>{hud.goal.text}</p>
+        </div>
+      )}
+      {hud.airdrop && (
+        <div className="airdrop-pick">
+          <small className="display">Airdrop · choose one</small>
+          <div>
+            {hud.airdrop.map((gun) => (
+              <button key={gun} type="button" onClick={() => onAirdrop?.(gun)}>
+                <b className="display">{WEAPONS[gun].name}</b>
+                <span>{WEAPONS[gun].kind}</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
       {hud.lesson && (
