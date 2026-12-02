@@ -1,5 +1,17 @@
 [
   {
+    "hash": "aaed951",
+    "date": "2026-12-02",
+    "title": "Offline grenade and rocket blasts damage the bots too",
+    "pr": 52
+  },
+  {
+    "hash": "a85c8f5",
+    "date": "2026-12-01",
+    "title": "Refresh the Versions list with the latest changes",
+    "pr": 51
+  },
+  {
     "hash": "2e9b53c",
     "date": "2026-12-01",
     "title": "Map chooser sits above the home screen, so every map shows",

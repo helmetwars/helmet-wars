@@ -1367,3 +1367,28 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .leaderboard .board.career th { text-align: left; font-size: 15px; }
 .leaderboard .board.career td { font-size: 20px; text-align: right; }
 .leaderboard .board.career td:nth-child(2) { font-size: 20px; }
+
+/* Leaderboard and career, redesigned: rows you can tap, and stat tiles. */
+.leaderboard .lb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.leaderboard .lb-list li { margin: 0; }
+.leaderboard .lb-head, .leaderboard .lb-row { display: grid; grid-template-columns: 56px 1fr 80px 80px 80px; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; }
+.leaderboard .lb-head { font-size: 13px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+.leaderboard .lb-row { width: 100%; background: rgb(255 255 255 / 0.05); border: 1px solid transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+.leaderboard .lb-row:hover, .leaderboard .lb-row:focus-visible, .leaderboard .lb-row.open { background: rgb(255 255 255 / 0.1); border-color: var(--orange-lit); outline: none; }
+.leaderboard .lb-row > span:not(.lb-name) { text-align: right; font-weight: 700; }
+.leaderboard .lb-rank { font-weight: 800; color: var(--muted); }
+.leaderboard .lb-name { font-size: 18px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leaderboard .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.leaderboard .stat { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: rgb(255 255 255 / 0.06); }
+.leaderboard .stat-label { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+.leaderboard .stat-value { font-size: 24px; }
+@media (max-width: 600px) { .leaderboard .lb-head, .leaderboard .lb-row { grid-template-columns: 40px 1fr 56px 56px 56px; padding: 8px 10px; } .leaderboard .lb-name { font-size: 15px; } }
+
+/* Versions tab: one change per row, with its date and pull request. */
+.versions .changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 62vh; overflow-y: auto; }
+.versions .changes li { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: rgb(255 255 255 / 0.05); }
+.versions .change-date { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.versions .change-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.versions .change-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.1); color: inherit; font-size: 13px; font-weight: 700; text-decoration: none; }
+.versions .change-link:hover { background: var(--orange); }
+@media (max-width: 600px) { .versions .changes li { grid-template-columns: 1fr auto; } .versions .change-date { grid-column: 1 / -1; } }

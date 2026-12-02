@@ -49,12 +49,15 @@ export function LeaderboardPage({ profile }: MenuProps) {
     <div className="room-page leaderboard">
       <header>
         <h1 className="display">Leaderboard</h1>
+        <p className="board-note">Bot, offline and online matches all count. Tap a name to see their career.</p>
       </header>
-      <p className="board-note">Bot, offline and online matches all count. Online results are checked by the server; the rest are reported by each browser.</p>
       <Panel icon="person" title="Your record on this device">
-        <p className="status">
-          {yours.matches} matches · {yours.wins} wins · {yours.kills} kills · {yours.deaths} deaths
-        </p>
+        <div className="stat-grid">
+          <Tile label="Matches" value={yours.matches} />
+          <Tile label="Wins" value={yours.wins} />
+          <Tile label="Kills" value={yours.kills} />
+          <Tile label="Deaths" value={yours.deaths} />
+        </div>
       </Panel>
       <Panel icon="people" title="Best players" action={<button className="view display" onClick={() => setReload((n) => n + 1)}>Refresh</button>}>
         {state.status === 'off' && <p className="status">The leaderboard is not connected yet.</p>}
@@ -62,61 +65,59 @@ export function LeaderboardPage({ profile }: MenuProps) {
         {state.status === 'error' && <p className="status bad">Could not load the leaderboard. Try Refresh.</p>}
         {state.status === 'ready' && !state.rows.length && <p className="status">No online matches recorded yet.</p>}
         {state.status === 'ready' && state.rows.length > 0 && (
-          <table className="board">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Player</th>
-                <th>Kills</th>
-                <th>Deaths</th>
-                <th>Wins</th>
-                <th>Matches</th>
-              </tr>
-            </thead>
-            <tbody>
-              {state.rows.map((row, i) => (
-                <tr key={row.name}>
-                  <td>{i + 1}</td>
-                  <td>
-                    <button className="link-button" onClick={() => setPicked(row)}>
-                      {i === 0 && <Icon name="crown" />} {row.name}
-                    </button>
-                  </td>
-                  <td>{row.kills}</td>
-                  <td>{row.deaths}</td>
-                  <td>{row.wins}</td>
-                  <td>{row.matches}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ol className="lb-list">
+            <li className="lb-head" aria-hidden="true">
+              <span>#</span>
+              <span>Player</span>
+              <span>Kills</span>
+              <span>Deaths</span>
+              <span>Wins</span>
+            </li>
+            {state.rows.map((row, i) => (
+              <li key={row.name}>
+                <button className={`lb-row${picked?.name === row.name ? ' open' : ''}`} onClick={() => setPicked(row)} aria-label={`Career of ${row.name}`}>
+                  <span className="lb-rank">{i === 0 ? <Icon name="crown" /> : i + 1}</span>
+                  <span className="lb-name">{row.name}</span>
+                  <span>{row.kills}</span>
+                  <span>{row.deaths}</span>
+                  <span>{row.wins}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         )}
       </Panel>
       {picked && (
-        <Panel icon="person" title={`Career: ${picked.name}`} action={<button className="view display" onClick={() => setPicked(null)}>Close</button>}>
-          <CareerTable row={picked} />
+        <Panel icon="person" title={picked.name} action={<button className="view display" onClick={() => setPicked(null)}>Close</button>}>
+          <CareerTiles row={picked} />
         </Panel>
       )}
     </div>
   );
 }
 
+function Tile({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="stat">
+      <span className="stat-label">{label}</span>
+      <b className="stat-value display">{value}</b>
+    </div>
+  );
+}
+
 /** Everything in one player's career: totals and the figures worked out from them. */
-function CareerTable({ row }: { row: Row }) {
+function CareerTiles({ row }: { row: Row }) {
   const c = careerOf(row);
   return (
-    <table className="board career">
-      <tbody>
-        <tr><th>Matches</th><td>{row.matches}</td></tr>
-        <tr><th>Wins</th><td>{row.wins} ({c.winRate}%)</td></tr>
-        <tr><th>Kills</th><td>{row.kills}</td></tr>
-        <tr><th>Deaths</th><td>{row.deaths}</td></tr>
-        <tr><th>Kills per death</th><td>{c.ratio.toFixed(2)}</td></tr>
-        <tr><th>Hours played</th><td>{(c.minutes / 60).toFixed(1)}</td></tr>
-        <tr><th>Minutes played</th><td>{c.minutes.toFixed(1)}</td></tr>
-        <tr><th>Minutes per match</th><td>{c.minutesPerMatch.toFixed(1)}</td></tr>
-        <tr><th>Kills per minute</th><td>{c.killsPerMinute.toFixed(2)}</td></tr>
-      </tbody>
-    </table>
+    <div className="stat-grid career">
+      <Tile label="Hours played" value={(c.minutes / 60).toFixed(1)} />
+      <Tile label="Matches" value={row.matches} />
+      <Tile label="Wins" value={`${row.wins} · ${c.winRate}%`} />
+      <Tile label="Kills" value={row.kills} />
+      <Tile label="Deaths" value={row.deaths} />
+      <Tile label="Kills per death" value={c.ratio.toFixed(2)} />
+      <Tile label="Minutes per match" value={c.minutesPerMatch.toFixed(1)} />
+      <Tile label="Kills per minute" value={c.killsPerMinute.toFixed(2)} />
+    </div>
   );
 }
