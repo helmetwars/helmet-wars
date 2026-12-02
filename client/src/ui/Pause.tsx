@@ -39,7 +39,7 @@ export function Pause({ settings, change, resume, leave, online, code, switchTea
         <Mouse settings={settings} change={change} />
         <Audio settings={settings} change={change} />
         <Graphics settings={settings} change={change} />
-        <Controls />
+        <Controls settings={settings} change={change} />
       </section>
     </div>
   );
