@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../icons';
 import { careerOf, type Career } from '../../game/core/career';
-import { Panel, type MenuProps } from './common';
+import { type MenuProps } from './common';
 
 /** Where the leaderboard table lives. Both are public by design; the row-level security allows reading only. */
 const SUPABASE_URL = ((import.meta.env?.VITE_SUPABASE_URL as string | undefined) ?? '').trim().replace(/\/$/, '');
@@ -43,7 +43,11 @@ export function LeaderboardPage(_props: MenuProps) {
         <h1 className="display">Leaderboard</h1>
         <p className="board-note">Bot, offline and online matches all count. Tap a name to see their career.</p>
       </header>
-      <Panel icon="people" title="Best players" action={<button className="view display" onClick={() => setReload((n) => n + 1)}>Refresh</button>}>
+      <section className="lb-section">
+        <div className="lb-title">
+          <h2 className="display"><Icon name="people" /> Best players</h2>
+          <button className="view display" onClick={() => setReload((n) => n + 1)}>Refresh</button>
+        </div>
         {state.status === 'off' && <p className="status">The leaderboard is not connected yet.</p>}
         {state.status === 'loading' && <p className="status">Loading…</p>}
         {state.status === 'error' && <p className="status bad">Could not load the leaderboard. Try Refresh.</p>}
@@ -70,7 +74,7 @@ export function LeaderboardPage(_props: MenuProps) {
             ))}
           </ol>
         )}
-      </Panel>
+      </section>
       {picked && (
         <div className="closer career-closer" onClick={() => setPicked(null)}>
           <div className="panel career-card" role="dialog" aria-label={`Career of ${picked.name}`} onClick={(e) => e.stopPropagation()}>
@@ -96,11 +100,17 @@ function Tile({ label, value }: { label: string; value: string | number }) {
 }
 
 /** Everything in one player's career: totals and the figures worked out from them. */
+/** Seconds as hours, minutes and seconds, e.g. "2h 05m 09s". */
+function clock(totalSeconds: number): string {
+  const t = Math.max(0, Math.floor(totalSeconds));
+  return `${Math.floor(t / 3600)}h ${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}m ${String(t % 60).padStart(2, '0')}s`;
+}
+
 function CareerTiles({ row }: { row: Row }) {
   const c = careerOf(row);
   return (
     <div className="stat-grid career">
-      <Tile label="Hours played" value={(c.minutes / 60).toFixed(1)} />
+      <Tile label="Time played" value={clock(row.seconds)} />
       <Tile label="Matches" value={row.matches} />
       <Tile label="Wins" value={`${row.wins} · ${c.winRate}%`} />
       <Tile label="Kills" value={row.kills} />
