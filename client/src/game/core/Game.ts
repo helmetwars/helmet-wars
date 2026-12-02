@@ -318,6 +318,8 @@ export class Game {
   private practiceWait = 0;
   /** Seconds left of an emote; the view steps back so you can see it. */
   private emoting = 0;
+  /** Set by the on-screen emote button, which does what the emote key does. */
+  private emoteRequest = false;
   private said: HudState['emote'] = null;
   /** Camera kick still waiting to drift back, radians. */
   private recoil = 0;
@@ -790,7 +792,9 @@ export class Game {
     const abilityPressed = this.input.pressed('ability');
     const swingPressed = this.input.pressed('melee');
     const brawl = this.battle?.match.config.rules === 'tools';
-    if (this.input.pressed('emote') && !this.down && this.emoting <= 0) {
+    const wantsEmote = this.input.pressed('emote') || this.emoteRequest;
+    this.emoteRequest = false;
+    if (wantsEmote && !this.down && this.emoting <= 0) {
       const worn = cosmetic(this.settings.emote);
       if (worn?.emote) {
         this.body.perform(worn.emote, worn.name);
@@ -891,6 +895,8 @@ export class Game {
       for (const blast of events.blasts) this.showBlast(blast);
       if (events.push && !this.down) this.shove(events.push);
       this.handle(events.practice.filter((e) => e.type !== 'eliminated'), 'an exploding barrel');
+      // Health hit zero here: the elimination was dropped above, so go down now, or you sit at 0 HP alive.
+      if (events.practice.some((e) => e.type === 'eliminated') && !this.down) this.fall({ by: 'an exploding barrel', helmet: this.settings.helmet });
       this.react(events.match);
     } else this.explode([...this.map.solids, ...destructibleSolids(this.practice)]);
     if (!input.fire && this.recoil > 0) {
@@ -914,6 +920,7 @@ export class Game {
     for (const blast of news.blasts) this.showBlast(blast);
     if (news.push && !this.down) this.shove(news.push);
     this.handle(news.practice.filter((e) => e.type !== 'eliminated'), 'an exploding barrel', true);
+    if (news.practice.some((e) => e.type === 'eliminated') && !this.down) this.fall({ by: 'an exploding barrel', helmet: this.settings.helmet });
     this.react(news.match);
   }
 
@@ -1013,6 +1020,11 @@ export class Game {
     }
     at.set(YOU_REPLAY, { ...this.move.position, yaw: this.input.yaw, pitch: this.input.pitch });
     return at;
+  }
+
+  /** The on-screen emote button: same as pressing the emote key. */
+  requestEmote(): void {
+    this.emoteRequest = true;
   }
 
   /** Ends the replay early. */

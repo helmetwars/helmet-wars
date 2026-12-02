@@ -347,6 +347,11 @@ export function App() {
       <Fps />
       {problem && phase !== 'playing' && <p className="problem">{problem}</p>}
       {phase === 'playing' && hud && <Hud hud={hud} />}
+      {phase === 'playing' && hud && loadSettings().emoteButton && (
+        <button className="emote-button display" aria-label="Emote" onClick={() => game.current?.requestEmote()}>
+          B · Emote
+        </button>
+      )}
       {TOUCH && phase === 'playing' && hud && game.current && <TouchControls input={game.current.input} hud={hud} pause={pause} />}
       {phase === 'playing' && hurt && <div key={`edge-${hurt.id}`} className="hurt-edge" />}
       {phase === 'playing' && hurt && (

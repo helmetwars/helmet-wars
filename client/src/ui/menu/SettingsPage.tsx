@@ -156,6 +156,7 @@ function Accessibility({ settings, change }: Props) {
       <Toggle label="Weapon sway while moving" on={settings.cameraShake} set={(cameraShake) => change({ cameraShake })} />
       <Toggle label="Reduce menu motion" on={settings.reduceMotion} set={(reduceMotion) => change({ reduceMotion })} />
       <Toggle label="Show replays after an elimination" on={settings.replays} set={(replays) => change({ replays })} />
+      <Toggle label="Show the emote button in matches" on={settings.emoteButton} set={(emoteButton) => change({ emoteButton })} />
       <div className="segment">
         <span>Colorblind mode</span>
         <Soon />

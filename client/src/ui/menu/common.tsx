@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { Look as GameLook } from '../../game/core/Game';
 import type { Session, SessionState } from '../../game/networking/session';
 import type { Profile } from '../../game/core/progress';
-import type { Settings } from '../../game/core/settings';
+import { DEFAULT_SETTINGS, type Settings } from '../../game/core/settings';
 import { Coin, Icon, type IconName } from '../icons';
 import { useThumbnail, type Look } from '../thumbnails';
 
@@ -192,15 +192,28 @@ export function equipped(settings: Settings, item: Cosmetic): boolean {
   return settings.wrap === item.id;
 }
 
-/** The settings change that wears an item. */
+/** The settings change that wears an item. One helmet, one wrap or skin at a time. */
 export function equip(settings: Settings, item: Cosmetic): Partial<Settings> {
   if (item.type === 'helmet') return { helmet: item.helmet! };
   if (item.type === 'skin') return { helmet: item.helmet!, skins: { ...settings.skins, [item.helmet!]: item.id } };
-  if (item.type === 'weapon') return { weaponSkins: { ...settings.weaponSkins, [item.weapon!]: item.id } };
+  // A single gun skin takes the place of a wrap, so only one of the two is ever worn.
+  if (item.type === 'weapon') return { weaponSkins: { ...settings.weaponSkins, [item.weapon!]: item.id }, wrap: '' };
   if (item.type === 'emote') return { emote: item.id };
   if (item.type === 'tool' || item.type === 'tracer' || item.type === 'finisher') return { [item.type]: item.id };
   // A wrap covers every gun, so it takes the place of single skins.
   return { wrap: item.id, weaponSkins: {} };
+}
+
+/** Takes an item off: the default for its slot comes back. */
+export function unequip(settings: Settings, item: Cosmetic): Partial<Settings> {
+  if (item.type === 'helmet') return { helmet: DEFAULT_SETTINGS.helmet };
+  if (item.type === 'skin') return { skins: { ...settings.skins, [item.helmet!]: '' } };
+  if (item.type === 'weapon') {
+    const { [item.weapon!]: _gone, ...rest } = settings.weaponSkins;
+    return { weaponSkins: rest };
+  }
+  if (item.type === 'emote' || item.type === 'tool' || item.type === 'tracer' || item.type === 'finisher') return { [item.type]: DEFAULT_SETTINGS[item.type] };
+  return { wrap: '' };
 }
 
 export function sourceOf(item: Cosmetic): 'shop' | 'pass' {
