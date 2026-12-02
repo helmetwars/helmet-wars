@@ -1,5 +1,17 @@
 [
   {
+    "hash": "2e9b53c",
+    "date": "2026-12-01",
+    "title": "Map chooser sits above the home screen, so every map shows",
+    "pr": 50
+  },
+  {
+    "hash": "cf0847f",
+    "date": "2026-12-01",
+    "title": "Versions tab: every change to the game, from git history",
+    "pr": 49
+  },
+  {
     "hash": "8eeb255",
     "date": "2026-12-01",
     "title": "Leaderboard: career panel and minutes back, with hours shown",
