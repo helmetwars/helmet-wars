@@ -43,3 +43,13 @@ export function cleanName(name: string): string {
   const kept = (typeof name === 'string' ? name : '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 32);
   return kept && isNameAllowed(kept) ? kept : 'Player';
 }
+
+/** A name as it is shown on the leaderboard: a flagged name keeps its first half and the rest becomes *, so it stays readable. */
+export function censored(name: string): string {
+  if (isNameAllowed(name)) return name;
+  const keep = Math.ceil(name.length / 2);
+  return name
+    .split('')
+    .map((ch, i) => (i < keep || ch === ' ' ? ch : '*'))
+    .join('');
+}

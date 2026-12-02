@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Icon } from '../icons';
 import { careerOf, type Career } from '../../game/core/career';
 import { type MenuProps } from './common';
+import { censored } from '@helmet-wars/shared';
 
 /** Where the leaderboard table lives. Both are public by design; the row-level security allows reading only. */
 const SUPABASE_URL = ((import.meta.env?.VITE_SUPABASE_URL as string | undefined) ?? '').trim().replace(/\/$/, '');
@@ -65,7 +66,7 @@ export function LeaderboardPage(_props: MenuProps) {
               <li key={row.name}>
                 <button className={`lb-row${picked?.name === row.name ? ' open' : ''}`} onClick={() => setPicked(row)} aria-label={`Career of ${row.name}`}>
                   <span className="lb-rank">{i === 0 ? <Icon name="crown" /> : i + 1}</span>
-                  <span className="lb-name">{row.name}</span>
+                  <span className="lb-name">{censored(row.name)}</span>
                   <span>{row.kills}</span>
                   <span>{row.deaths}</span>
                   <span>{row.wins}</span>
@@ -81,7 +82,7 @@ export function LeaderboardPage(_props: MenuProps) {
             <button className="shut" aria-label="Close" onClick={() => setPicked(null)}>
               ✕
             </button>
-            <h2 className="display career-name">{picked.name}</h2>
+            <h2 className="display career-name">{censored(picked.name)}</h2>
             <CareerTiles row={picked} />
           </div>
         </div>
