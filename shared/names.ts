@@ -4,7 +4,7 @@
  */
 
 /** Rude words, written in their plain form. Checked after the tricks below are undone. */
-const BLOCKED = ['fuck', 'fck', 'shit', 'bitch', 'btch', 'cunt', 'nigger', 'nigga', 'faggot', 'fag', 'retard', 'rape', 'rapist', 'nazi', 'hitler', 'porn', 'dick', 'cock', 'pussy', 'whore', 'slut', 'bastard', 'kike', 'spic', 'chink', 'gook', 'wetback', 'tranny', 'dyke', 'twat', 'wank', 'prick', 'jizz', 'anus', 'boob', 'tits', 'penis', 'vagina', 'nude', 'nsfw', 'hentai', 'molest', 'pedo', 'pedophile', 'incest', 'terrorist', 'jihad', 'kys', 'stfu', 'gtfo', 'dumbass', 'asshole', 'arsehole', 'motherfucker', 'bullshit', 'cocksucker', 'dildo', 'dipshit', 'shitface'];
+const BLOCKED = ['nigg', 'assblaster', 'fuck', 'fck', 'shit', 'bitch', 'btch', 'cunt', 'nigger', 'nigga', 'faggot', 'fag', 'retard', 'rape', 'rapist', 'nazi', 'hitler', 'porn', 'dick', 'cock', 'pussy', 'whore', 'slut', 'bastard', 'kike', 'spic', 'chink', 'gook', 'wetback', 'tranny', 'dyke', 'twat', 'wank', 'prick', 'jizz', 'anus', 'boob', 'tits', 'penis', 'vagina', 'nude', 'nsfw', 'hentai', 'molest', 'pedo', 'pedophile', 'incest', 'terrorist', 'jihad', 'kys', 'stfu', 'gtfo', 'dumbass', 'asshole', 'arsehole', 'motherfucker', 'bullshit', 'cocksucker', 'dildo', 'dipshit', 'shitface'];
 
 /** Digits and symbols that stand in for letters. */
 const LOOKALIKES: [RegExp, string][] = [

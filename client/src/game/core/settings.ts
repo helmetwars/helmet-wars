@@ -1,3 +1,4 @@
+import { isNameAllowed } from '@helmet-wars/shared';
 import { VIEW_IDS, type ViewId } from '../player/views';
 import { TOUCH } from './touch';
 import { LOW_PRESET, isLowEnd } from './perf';
@@ -31,6 +32,8 @@ export interface Settings {
   autoPickHelmets: boolean;
   /** Dead players drop their helmet for others to take. Off: no helmet drops at all. */
   helmetDrops: boolean;
+  /** Set when your name was changed for breaking the rules, until you dismiss the notice. */
+  nameChanged?: boolean;
   /** Show a replay of whoever eliminated you before the respawn screen. */
   replays: boolean;
   /** Your key for each action, changed in Settings → Controls. Missing actions use the defaults. */
@@ -92,6 +95,11 @@ export function loadSettings(): Settings {
     if (!['low', 'medium', 'high'].includes(saved.quality)) saved.quality = DEFAULT_SETTINGS.quality;
     if (typeof saved.name !== 'string' || !saved.name.trim()) saved.name = DEFAULT_SETTINGS.name;
     saved.name = saved.name.slice(0, 32);
+    // A name that breaks the rules becomes Player N, and the menu says why.
+    if (!isNameAllowed(saved.name)) {
+      saved.name = `Player ${1 + Math.floor(Math.random() * 999)}`;
+      saved.nameChanged = true;
+    }
     if (![1, 3, 5, 10, 15].includes(Number(saved.matchMinutes))) saved.matchMinutes = DEFAULT_SETTINGS.matchMinutes;
     if (!['auto', 'blue', 'red'].includes(saved.team)) saved.team = 'auto';
     if (typeof saved.skins !== 'object' || !saved.skins) saved.skins = {};

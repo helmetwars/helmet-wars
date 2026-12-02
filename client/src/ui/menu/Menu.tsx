@@ -1,4 +1,4 @@
-import { XP_PER_LEVEL, cosmetic, isNameAllowed } from '@helmet-wars/shared';
+import { XP_PER_LEVEL, cosmetic } from '@helmet-wars/shared';
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { levelOf } from '../../game/core/progress';
 import type { HeroPlace } from '../../game/player/menuHero';
@@ -64,9 +64,9 @@ export function Menu(props: MenuProps & { tab: Tab; place(place: HeroPlace | nul
   return (
     <>
       <div className={`shade on-${tab}`} />
-      {!isNameAllowed(settings.name) && (
-        <button className="flag-banner display" onClick={() => open('settings')}>
-          Your name was flagged, change it →
+      {settings.nameChanged && (
+        <button className="flag-banner display" onClick={() => props.change({ nameChanged: false })}>
+          Your name was changed because it violated the rules. Tap to dismiss.
         </button>
       )}
       <nav className="nav">
