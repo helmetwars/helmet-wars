@@ -39,6 +39,8 @@ export interface WeaponConfig {
   range: number;
   adsFov: number;
   adsMoveMultiplier: number;
+  /** Damage multiplier while aiming down the sight. Default 1 (none). */
+  adsDamage?: number;
 }
 
 const deg = (d: number) => (d * Math.PI) / 180;
@@ -78,7 +80,7 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
     critMultiplier: 1.25,
     fireInterval: 0.85,
     automatic: false,
-    magazine: 2, reserve: 10,
+    magazine: 2, reserve: 40,
     reloadTime: 2.1,
     equipTime: 0.4,
     spreadHip: deg(4.5),
@@ -153,7 +155,7 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
     falloffStart: 24, falloffEnd: 55, minDamage: 0.6, range: 120, adsFov: 62, adsMoveMultiplier: 0.55,
   },
   eagle: {
-    id: 'eagle', name: 'Eagle', kind: 'Marksman Rifle', category: 'sniper', damage: 24, pellets: 1, critMultiplier: 1.7, fireInterval: 0.32, automatic: false,
+    id: 'eagle', name: 'Eagle', kind: 'Marksman Rifle', category: 'rifle', damage: 24, pellets: 1, critMultiplier: 1.7, fireInterval: 0.32, automatic: false, adsDamage: 1.2,
     magazine: 12, reserve: 24, reloadTime: 2, equipTime: 0.42, spreadHip: deg(3), spreadAds: deg(0.06), bloomPerShot: deg(0.7),
     bloomMax: deg(2.2), bloomRecovery: deg(6), movementSpread: deg(0), recoilPitch: deg(1.5), recoilYaw: deg(0.35),
     falloffStart: 60, falloffEnd: 120, minDamage: 0.7, range: 160, adsFov: 38, adsMoveMultiplier: 0.6,
@@ -166,7 +168,7 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
   },
   thumper: {
     id: 'thumper', name: 'Thumper', kind: 'Auto Shotgun', category: 'shotgun', damage: 2, pellets: 8, critMultiplier: 1.25, fireInterval: 0.32, automatic: true,
-    magazine: 2, reserve: 12, reloadTime: 2.9, equipTime: 0.5, spreadHip: deg(5.2), spreadAds: deg(4), bloomPerShot: deg(0.5),
+    magazine: 2, reserve: 40, reloadTime: 2.9, equipTime: 0.5, spreadHip: deg(5.2), spreadAds: deg(4), bloomPerShot: deg(0.5),
     bloomMax: deg(2), bloomRecovery: deg(8), movementSpread: deg(0), recoilPitch: deg(1.5), recoilYaw: deg(0.6),
     falloffStart: 6, falloffEnd: 18, minDamage: 0.25, range: 40, adsFov: 70, adsMoveMultiplier: 0.75,
   },

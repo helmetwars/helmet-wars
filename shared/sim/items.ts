@@ -337,8 +337,11 @@ export function fireShot(
   rng: () => number,
   spread = 0,
   opponents: HitTarget[] = [],
+  aiming = false,
 ): Shot {
   const w = currentWeapon(s.weapon);
+  // Aiming down the sight can add damage (the Eagle's marksman bonus).
+  const aimed = aiming ? (w.adsDamage ?? 1) : 1;
   s.weapon.bloom = Math.min(w.bloomMax, s.weapon.bloom + w.bloomPerShot);
   const boost = s.boosts.damage > 0 ? R.damageFactor : 1;
   const pellets: ShotPellet[] = [];
@@ -370,7 +373,7 @@ export function fireShot(
       }
     }
     const end = vec3(eye.x + direction.x * reach, eye.y + direction.y * reach, eye.z + direction.z * reach);
-    const dealt = w.damage * damageFalloff(w, reach) * boost;
+    const dealt = w.damage * damageFalloff(w, reach) * boost * aimed;
     if (victim) {
       const crit = end.y >= victim.position.y + victim.height * HITBOX.critFrom;
       const total = victims.get(victim.id) ?? { damage: 0, crit: false };

@@ -135,7 +135,8 @@ export function blastEffect(solids: Solid[], blast: Blast, feet: Vec3): { damage
   const chest = vec3(feet.x, feet.y + 0.8, feet.z);
   const d = distance(centre, chest);
   const strength = clamp(1 - d / config.radius, 0, 1);
-  if (strength <= 0 || !hasLineOfSight(solids, centre, chest)) return { damage: 0, push: null, blind: 0 };
+  // A blast right on someone hurts them even if a wall is between the blast point and their chest.
+  if (strength <= 0 || (d > 1.5 && !hasLineOfSight(solids, centre, chest))) return { damage: 0, push: null, blind: 0 };
   const blind = config.blind * strength;
   if (config.push <= 0) return { damage: config.damage * strength, push: null, blind };
   const speed = config.push * (0.45 + 0.55 * strength);

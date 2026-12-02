@@ -1218,7 +1218,7 @@ export class Game {
       this.body.fire();
       return;
     }
-    const shot = fireShot(state, solids, eye, aim, feet, this.rng, this.spread(aiming), this.battle?.targets());
+    const shot = fireShot(state, solids, eye, aim, feet, this.rng, this.spread(aiming), this.battle?.targets(), aiming);
     this.tally.shots++;
     if (shot.hits.length) this.tally.hits++;
     const toward = new THREE.Vector3().copy(shot.pellets[0]!.end).sub(new THREE.Vector3().copy(eye)).normalize();

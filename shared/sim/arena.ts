@@ -559,7 +559,7 @@ export class Arena {
       return;
     }
     const health = human.items.health;
-    const shot = fireShot(human.items, this.map.solids, eye, lookDirection(yaw, pitch), you.move.position, this.rng, spread, targets);
+    const shot = fireShot(human.items, this.map.solids, eye, lookDirection(yaw, pitch), you.move.position, this.rng, spread, targets, aiming);
     const pellets: PelletResult[] = shot.pellets.map((p) => ({
       end: p.end,
       normal: p.struck === 'world' || p.struck === 'target' ? p.normal : null,
