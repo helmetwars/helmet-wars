@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { loadSettings } from '../game/core/settings';
 
-/** Frames per second, counted from the browser's own frame timing. Shown on every screen. */
+/** Frames per second and your name, top left, on every screen. Ping is not measured yet. */
 export function Fps() {
   const [fps, setFps] = useState(0);
+  const [name] = useState(() => loadSettings().name);
   useEffect(() => {
     let frames = 0;
     let since = performance.now();
@@ -20,8 +22,8 @@ export function Fps() {
     return () => cancelAnimationFrame(frame);
   }, []);
   return (
-    <div className="fps" aria-label="Frames per second">
-      {fps} FPS
+    <div className="fps" aria-label="Frames per second and player name">
+      {fps} FPS · {name}
     </div>
   );
 }
