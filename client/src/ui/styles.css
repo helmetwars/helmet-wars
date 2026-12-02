@@ -1484,3 +1484,13 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .airdrop-pick button:hover { border-color: #ffd23f; }
 .airdrop-pick b { font-size: 20px; text-transform: uppercase; }
 .airdrop-pick span { font-size: 12px; opacity: 0.8; }
+
+/* ---------- Menu polish: the FPS badge sits in a corner clear of the logo; the top bar scrolls sideways on phones ---------- */
+.fps { left: 8px; top: auto; bottom: 8px; }
+@media (max-width: 600px) {
+  .stage.compact .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .stage.compact .nav::-webkit-scrollbar { display: none; }
+  .stage.compact .logo { flex: 0 0 auto; padding-left: 12px; }
+  .stage.compact .logo img { width: 124px; }
+  .stage.compact .nav .tab { flex: 0 0 auto; min-width: 74px; height: 58px; font-size: 13px; }
+}
