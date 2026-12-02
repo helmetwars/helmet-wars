@@ -1356,10 +1356,3 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .redeem .status { width: 100%; margin: 0; }
 .fps { position: fixed; left: 8px; bottom: 6px; z-index: 60; padding: 2px 6px; border-radius: 5px; background: rgb(0 0 0 / 0.5); color: #cfe8cf; font: 600 12px ui-monospace, monospace; pointer-events: none; }
 .flash-overlay { position: fixed; inset: 0; z-index: 65; background: #fff; pointer-events: none; opacity: 0; }
-
-/* Clickable player name on the leaderboard, and the career panel under the table. */
-.leaderboard .link-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-.leaderboard .link-button:hover, .leaderboard .link-button:focus-visible { text-decoration: underline; }
-.leaderboard .board.career th { text-align: left; font-size: 15px; }
-.leaderboard .board.career td { font-size: 20px; text-align: right; }
-.leaderboard .board.career td:nth-child(2) { font-size: 20px; }
