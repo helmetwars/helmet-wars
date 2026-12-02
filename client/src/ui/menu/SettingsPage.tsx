@@ -8,7 +8,7 @@ import { Panel, Rail, Soon, Title, type MenuProps } from './common';
 import { AdminPanel } from './AdminPanel';
 import { RedeemBox } from './RedeemBox';
 
-type Section = 'general' | 'controls' | 'audio' | 'graphics' | 'access' | 'account' | 'codes';
+type Section = 'controls' | 'audio' | 'graphics' | 'access' | 'account' | 'codes';
 
 export const CONTROLS: [string, string][] = [
   ['Move (runs forward)', 'W A S D'], ['Aim (hold)', 'Shift / right click'], ['Jump', 'Space'], ['Slide / hold breath', 'C / Ctrl'], ['Shoot', 'Left click / F'],
@@ -239,10 +239,10 @@ function Practice({ settings, change }: Props) {
 }
 
 export function SettingsPage({ settings, change, refresh }: MenuProps) {
-  const [section, setSection] = useState<Section>('general');
+  const [section, setSection] = useState<Section>('controls');
   const props = { settings, change };
   const options: [Section, string, IconName][] = [
-    ['general', 'General', 'settings'], ['controls', 'Controls', 'gamepad'], ['audio', 'Audio', 'speaker'],
+    ['controls', 'Controls', 'gamepad'], ['audio', 'Audio', 'speaker'],
     ['graphics', 'Graphics', 'monitor'], ['access', 'Accessibility', 'person'], ['account', 'Account', 'person'], ['codes', 'Codes', 'sparkle'],
   ];
   return (
@@ -252,14 +252,14 @@ export function SettingsPage({ settings, change, refresh }: MenuProps) {
       <button className="reset display" onClick={() => change({ ...DEFAULT_SETTINGS, name: settings.name, helmet: settings.helmet, skins: settings.skins, wrap: settings.wrap, weaponSkins: settings.weaponSkins, emote: settings.emote, tool: settings.tool, tracer: settings.tracer, finisher: settings.finisher, loadout: settings.loadout })}>
         <Icon name="reset" /> Reset to default
       </button>
-      <div className={section === 'general' ? 'prefs all' : 'prefs'}>
-        {(section === 'general' || section === 'controls') && <Controls {...props} />}
-        {(section === 'general' || section === 'controls') && <Mouse {...props} />}
-        {(section === 'general' || section === 'audio') && <Audio {...props} />}
-        {section === 'general' && <MatchLength {...props} />}
-        {(section === 'general' || section === 'graphics') && <Graphics {...props} />}
-        {(section === 'general' || section === 'access') && <Accessibility {...props} />}
-        {(section === 'general' || section === 'account') && <Account {...props} />}
+      <div className="prefs">
+        {section === 'controls' && <Controls {...props} />}
+        {section === 'controls' && <Mouse {...props} />}
+        {section === 'audio' && <Audio {...props} />}
+        {section === 'access' && <MatchLength {...props} />}
+        {section === 'graphics' && <Graphics {...props} />}
+        {section === 'access' && <Accessibility {...props} />}
+        {section === 'account' && <Account {...props} />}
         {section === 'codes' && <Codes refresh={refresh} />}
         {section === 'controls' && <Practice {...props} />}
       </div>
