@@ -37,14 +37,17 @@ export function buildLauncher(variant: 'rocket' | 'cluster', muzzle: number): TH
     group.add(ring);
     tube(0.215, 0.07, front + 0.05, 0, 0.03, accent);
   } else {
-    // Four small tubes in a square at the front, like the clustered launcher.
-    for (const [x, y] of [[-0.09, 0.09], [0.09, 0.09], [-0.09, -0.09], [0.09, -0.09]] as const) {
-      tube(0.085, 0.8, front - 0.25, x, y);
-      const hole = new THREE.Mesh(new THREE.CircleGeometry(0.06, 16), bore);
-      hole.position.set(x, y, muzzle + 0.005);
-      group.add(hole);
+    // A pod of six small tubes (two rows of three) at the front: the cluster launcher reads differently at a glance.
+    box(0.44, 0.36, 0.5, front - 0.12, 0.02, paint);
+    for (const x of [-0.12, 0, 0.12]) {
+      for (const y of [0.1, -0.06]) {
+        tube(0.075, 0.5, front + 0.02, x, y, dark);
+        const hole = new THREE.Mesh(new THREE.CircleGeometry(0.055, 16), bore);
+        hole.position.set(x, y, muzzle + 0.005);
+        group.add(hole);
+      }
     }
-    box(0.26, 0.26, 0.04, front + 0.02, 0, accent);
+    box(0.46, 0.05, 0.3, front - 0.12, 0.2, accent);
   }
 
   // Pistol grip, angled back under the receiver.

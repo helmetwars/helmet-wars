@@ -1460,3 +1460,10 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .pause-weapons > span { font-size: 14px; text-transform: uppercase; color: var(--muted); }
 .pause-weapons > button { padding: 8px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.12); text-align: left; font-weight: 700; }
 .pause-weapons > button[aria-pressed='true'] { border-color: #ffc02e; background: rgb(255 192 46 / 0.18); }
+
+/* Grenades in the armory: one card each, coloured like the grenade. */
+.grenade-rack { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0 4px 24px; }
+.grenade-card { position: relative; display: grid; gap: 6px; padding: 16px; border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--grenade) 35%, #111 65%), rgb(12 14 24 / 0.9)); border: 2px solid color-mix(in srgb, var(--grenade) 70%, #fff 30%); }
+.grenade-card b { font-size: 22px; text-transform: uppercase; }
+.grenade-card small { color: #dfe5f2; font-size: 14px; }
+.grenade-key { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / 0.14); font-size: 16px; }
