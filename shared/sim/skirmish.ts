@@ -160,6 +160,11 @@ export class Skirmish {
   }
 
   /** Uses your helmet's ability, if it is ready. Movement is applied by whoever moves you. */
+  /** Seconds until the next decoy can be put out (0 when ready). */
+  decoyCooldown(): number {
+    return Math.ceil(this.decoyWait);
+  }
+
   ability(): MatchEvent | null {
     return useAbility(this.match, this.you);
   }

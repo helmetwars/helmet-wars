@@ -139,6 +139,8 @@ export interface HudState {
   overview: boolean;
   thirdPerson: boolean;
   ability: { id: AbilityId; name: string; wait: number; ready: number; active: string };
+  /** Seconds until the decoy can be used again; 0 when ready or not offline. */
+  decoy: number;
   /** Tool brawl: no guns to show. */
   toolsOnly: boolean;
   /** Your display name. */
@@ -1712,6 +1714,7 @@ export class Game {
         // Each active effect counts down in seconds, so you can see how long it lasts.
         active: this.battle?.you.cloak ? `Cloaked ${Math.ceil(this.battle.you.cloak)}s` : this.battle?.you.guard ? `Shield ${Math.ceil(this.battle.you.guard)}` : s.slow > 0 ? `Slowed ${Math.ceil(s.slow)}s` : '',
       },
+      decoy: this.battle && !this.online ? (this.battle as Skirmish).decoyCooldown() : 0,
       name: this.settings.name,
       toolsOnly: this.battle?.match.config.rules === 'tools',
       map: this.mapState(),
