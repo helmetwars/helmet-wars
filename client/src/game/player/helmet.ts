@@ -1,3 +1,4 @@
+import { buildLauncher } from '../weapons/launcher';
 import { HELMETS, MATERIALS, cosmetic, type HelmetId, type WeaponId } from '@helmet-wars/shared';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -87,6 +88,9 @@ export interface Kit {
 
 const kits = new Map<string, Promise<Kit>>();
 
+/** Where each RPG's muzzle sits in the viewmodel (matches SHAPES in viewmodel.ts). */
+const LAUNCHER_MUZZLE: Record<'rocket' | 'cluster', number> = { rocket: 1.1, cluster: 0.65 };
+
 /** Helmet and weapons with the equipped paint, loaded once each. Clone before adding to a scene. */
 export function loadKit(id: HelmetId, skin = '', wrap = '', weaponSkins: Partial<Record<WeaponId, string>> = {}, tool = ''): Promise<Kit> {
   const key = `${id}|${skin}|${wrap}|${JSON.stringify(weaponSkins)}|${tool}`;
@@ -99,7 +103,7 @@ export function loadKit(id: HelmetId, skin = '', wrap = '', weaponSkins: Partial
       loadHelmet(id, worn?.helmet === id ? worn.paint : undefined),
       loadModel(`hw_tool_${melee.tool ?? 'wrench'}`, HELMETS[id].color, melee.paint),
       // A gun's own skin wins over the wrap.
-      ...weapons.map((weapon) => loadModel(WEAPON_MODELS[weapon], HELMETS[id].color, cosmetic(weaponSkins[weapon] ?? '')?.paint ?? cosmetic(wrap)?.paint)),
+      ...weapons.map((weapon) => (weapon === 'rocket' || weapon === 'cluster' ? Promise.resolve(buildLauncher(weapon, LAUNCHER_MUZZLE[weapon])) : loadModel(WEAPON_MODELS[weapon], HELMETS[id].color, cosmetic(weaponSkins[weapon] ?? '')?.paint ?? cosmetic(wrap)?.paint))),
     ]).then(([helmet, held, ...guns]) => ({
       helmet: helmet!,
       tool: held!,
