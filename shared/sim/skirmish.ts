@@ -31,6 +31,14 @@ export class Skirmish {
   private readonly bots: BotController[];
   /** Decoys you have put out: they wander for a few seconds, cannot shoot, and fall to one hit. */
   private readonly decoys: { id: string; left: number; turn: number }[] = [];
+  /** An airdrop box: lands every minute at a spot; walk to it and press interact for one of three strong guns. */
+  airdrop: { position: Vec3; wait: number } | null = null;
+  private airdropClock = 60;
+  /** The gun the last airdrop gave you, once you take it. */
+  airdropGun: WeaponId | null = null;
+  static readonly AIRDROP_GUNS: WeaponId[] = ['eagle', 'thumper', 'longshot'];
+  /** Set while you hold interact this tick: takes the airdrop if you are standing at it. */
+  pickupAirdrop = false;
   private decoyWait = 0;
   private decoyCount = 0;
   /** What each bot is wearing. */
@@ -220,6 +228,18 @@ export class Skirmish {
     const inputs = new Map(this.bots.map((b) => [b.playerId, match.ended ? emptyInput(match.players.get(b.playerId)?.yaw) : b.update(match, dt)]));
     // Decoys wander: walk forward, turn now and then. No aim and no fire.
     this.decoyWait = Math.max(0, this.decoyWait - dt);
+    // Airdrops: a box lands every minute, somewhere on the map, and stays until someone takes it.
+    this.airdropClock -= dt;
+    if (this.airdropClock <= 0 && !this.airdrop) {
+      this.airdropClock = 60;
+      const spot = this.match.map.nav[Math.floor(this.rng() * this.match.map.nav.length)];
+      if (spot) this.airdrop = { position: { ...spot.position }, wait: 0 };
+    }
+    if (this.airdrop && this.you.alive && distance(this.you.move.position, this.airdrop.position) < 2 && this.pickupAirdrop) {
+      this.airdropGun = Skirmish.AIRDROP_GUNS[Math.floor(this.rng() * Skirmish.AIRDROP_GUNS.length)]!;
+      this.airdrop = null;
+      this.pickupAirdrop = false;
+    }
     for (const decoy of [...this.decoys]) {
       decoy.left -= dt;
       const body = match.players.get(decoy.id);

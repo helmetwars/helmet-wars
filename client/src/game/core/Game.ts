@@ -799,6 +799,7 @@ export class Game {
       this.battle.you.autoPick = this.settings.autoPickHelmets;
       this.battle.you.wantsPickup = interact;
     }
+    if (this.battle && !this.online) (this.battle as Skirmish).pickupAirdrop = interact;
     const toss = this.input.pressed('grenade');
     const abilityPressed = this.input.pressed('ability');
     const swingPressed = this.input.pressed('melee');
@@ -903,6 +904,13 @@ export class Game {
     else if (this.battle) {
       // The match flies the grenades, so that they hurt everyone alike.
       const events = (this.battle as Skirmish).step(this.move, this.input.yaw, TICK_DT);
+      // An airdrop gun goes into your primary slot.
+      const drop = (this.battle as Skirmish).airdropGun;
+      if (drop) {
+        (this.battle as Skirmish).airdropGun = null;
+        this.practice.weapon = createWeaponState(0, [drop, this.settings.loadout[1]!]);
+        this.say(`Airdrop: ${WEAPONS[drop].name}`);
+      }
       for (const blast of events.blasts) this.showBlast(blast);
       if (events.push && !this.down) this.shove(events.push);
       this.handle(events.practice.filter((e) => e.type !== 'eliminated'), 'an exploding barrel');
