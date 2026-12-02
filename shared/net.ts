@@ -65,6 +65,8 @@ export interface RoomSettings {
   /** Bots added to a free-for-all. Team modes are filled with bots up to size. */
   bots: number;
   health: HealthMode;
+  /** Sides in a team mode, 2 to 7. Absent (older clients): two. */
+  teams?: number;
 }
 
 export interface RoomMember extends NetProfile {
