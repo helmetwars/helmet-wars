@@ -1174,7 +1174,7 @@ export class Game {
     if (this.down) return;
     this.down = down.by;
     // Show it from over their shoulder, if we saw enough of it.
-    const frames = killer ? this.memory.take().filter((m) => m.at.has(killer) && m.at.has(YOU_REPLAY)) : [];
+    const frames = killer && this.settings.replays ? this.memory.take().filter((m) => m.at.has(killer) && m.at.has(YOU_REPLAY)) : [];
     this.replay = frames.length > 30 ? { killer: killer!, frames, clock: 0 } : null;
     this.memory.clear();
     sound.death();
