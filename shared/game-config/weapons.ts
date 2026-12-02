@@ -146,13 +146,13 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
     id: 'stinger', name: 'Stinger', kind: 'SMG', category: 'smg', damage: 9, pellets: 1, critMultiplier: 1.4, fireInterval: 0.1, automatic: true,
     magazine: 25, reserve: 75, reloadTime: 1.4, equipTime: 0.3, spreadHip: deg(1.5), spreadAds: deg(0.65), bloomPerShot: deg(0.2),
     bloomMax: deg(1.9), bloomRecovery: deg(11), movementSpread: deg(0), recoilPitch: deg(0.3), recoilYaw: deg(0.16),
-    falloffStart: 10, falloffEnd: 30, minDamage: 0.55, range: 90, adsFov: 66, adsMoveMultiplier: 0.82,
+    falloffStart: 10, falloffEnd: 34, minDamage: 0.55, range: 90, adsFov: 66, adsMoveMultiplier: 0.82,
   },
   hauler: {
     id: 'hauler', name: 'Hauler', kind: 'LMG', category: 'lmg', damage: 8, pellets: 1, critMultiplier: 1.4, fireInterval: 0.088, automatic: true,
     magazine: 50, reserve: 150, reloadTime: 3.0, equipTime: 0.7, spreadHip: deg(2.6), spreadAds: deg(0.6), bloomPerShot: deg(0.25),
     bloomMax: deg(2.6), bloomRecovery: deg(8), movementSpread: deg(0), recoilPitch: deg(0.55), recoilYaw: deg(0.35),
-    falloffStart: 24, falloffEnd: 55, minDamage: 0.6, range: 120, adsFov: 62, adsMoveMultiplier: 0.55,
+    falloffStart: 24, falloffEnd: 60, minDamage: 0.6, range: 120, adsFov: 62, adsMoveMultiplier: 0.55,
   },
   eagle: {
     id: 'eagle', name: 'Eagle', kind: 'Marksman Rifle', category: 'rifle', damage: 24, pellets: 1, critMultiplier: 1.7, fireInterval: 0.32, automatic: false, adsDamage: 1.2,
@@ -180,7 +180,7 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
   },
   cannon: {
     id: 'cannon', name: 'Cannon', kind: 'Revolver', category: 'pistol', damage: 34, pellets: 1, critMultiplier: 1.7, fireInterval: 0.7, automatic: false,
-    magazine: 6, reserve: 18, reloadTime: 2.2, equipTime: 0.34, spreadHip: deg(1.2), spreadAds: deg(0.1), bloomPerShot: deg(1.8),
+    magazine: 5, reserve: 18, reloadTime: 2.2, equipTime: 0.34, spreadHip: deg(1.2), spreadAds: deg(0.1), bloomPerShot: deg(1.8),
     bloomMax: deg(3), bloomRecovery: deg(5), movementSpread: deg(0), recoilPitch: deg(3.2), recoilYaw: deg(0.6),
     falloffStart: 22, falloffEnd: 48, minDamage: 0.55, range: 100, adsFov: 58, adsMoveMultiplier: 0.8,
   },
@@ -194,7 +194,7 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
     falloffStart: 60, falloffEnd: 140, minDamage: 0.8, range: 160, adsFov: 40, adsMoveMultiplier: 0.7, adsDamage: 1.1,
   },
   vanguard: {
-    id: 'vanguard', name: 'Vanguard', kind: 'Heavy Pistol', category: 'pistol', damage: 13, pellets: 1, critMultiplier: 1.4, fireInterval: 0.11, automatic: true,
+    id: 'vanguard', name: 'Vanguard', kind: 'Heavy Pistol', category: 'pistol', damage: 11, pellets: 1, critMultiplier: 1.4, fireInterval: 0.11, automatic: true,
     magazine: 24, reserve: 72, reloadTime: 1.9, equipTime: 0.35, spreadHip: deg(1.4), spreadAds: deg(0.45), bloomPerShot: deg(0.2),
     bloomMax: deg(2), bloomRecovery: deg(9), movementSpread: deg(0), recoilPitch: deg(0.7), recoilYaw: deg(0.3),
     falloffStart: 16, falloffEnd: 40, minDamage: 0.6, range: 100, adsFov: 62, adsMoveMultiplier: 0.8,
