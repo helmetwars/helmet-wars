@@ -4,8 +4,10 @@ import { DEFAULT_SETTINGS, type Quality, type Settings } from '../../game/core/s
 import { VIEWS, VIEW_IDS } from '../../game/player/views';
 import { Icon, type IconName } from '../icons';
 import { Panel, Rail, Soon, Title, type MenuProps } from './common';
+import { AdminPanel } from './AdminPanel';
+import { RedeemBox } from './RedeemBox';
 
-type Section = 'general' | 'controls' | 'audio' | 'graphics' | 'access' | 'account';
+type Section = 'general' | 'controls' | 'audio' | 'graphics' | 'access' | 'account' | 'codes';
 
 export const CONTROLS: [string, string][] = [
   ['Move (runs forward)', 'W A S D'], ['Aim (hold)', 'Shift / right click'], ['Jump', 'Space'], ['Slide / hold breath', 'C / Ctrl'], ['Shoot', 'Left click / F'],
@@ -20,6 +22,17 @@ const QUALITY: Record<Quality, Partial<Settings>> = {
 };
 
 type Props = Pick<MenuProps, 'settings' | 'change'>;
+
+/** Redeem codes and the admin code, in one place: a code is typed here, not only in the shop. */
+function Codes({ refresh }: { refresh(): void }) {
+  return (
+    <Panel icon="sparkle" title="Codes">
+      <p className="status">Type a redeem code to unlock an item. Each code works once per browser.</p>
+      <RedeemBox refresh={refresh} />
+      <AdminPanel refresh={refresh} />
+    </Panel>
+  );
+}
 
 function Slider({ label, value, shown, min, max, step, set }: { label: string; value: number; shown: string; min: number; max: number; step: number; set(v: number): void }) {
   return (
@@ -177,12 +190,12 @@ function Practice({ settings, change }: Props) {
   );
 }
 
-export function SettingsPage({ settings, change }: MenuProps) {
+export function SettingsPage({ settings, change, refresh }: MenuProps) {
   const [section, setSection] = useState<Section>('general');
   const props = { settings, change };
   const options: [Section, string, IconName][] = [
     ['general', 'General', 'settings'], ['controls', 'Controls', 'gamepad'], ['audio', 'Audio', 'speaker'],
-    ['graphics', 'Graphics', 'monitor'], ['access', 'Accessibility', 'person'], ['account', 'Account', 'person'],
+    ['graphics', 'Graphics', 'monitor'], ['access', 'Accessibility', 'person'], ['account', 'Account', 'person'], ['codes', 'Codes', 'sparkle'],
   ];
   return (
     <>
@@ -198,6 +211,7 @@ export function SettingsPage({ settings, change }: MenuProps) {
         {(section === 'general' || section === 'graphics') && <Graphics {...props} />}
         {(section === 'general' || section === 'access') && <Accessibility {...props} />}
         {(section === 'general' || section === 'account') && <Account {...props} />}
+        {section === 'codes' && <Codes refresh={refresh} />}
         {section === 'controls' && <Practice {...props} />}
       </div>
     </>
