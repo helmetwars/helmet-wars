@@ -793,7 +793,7 @@ export class Game {
     this.previous.copy(this.move.position);
     const interact = this.input.pressed('interact') && !this.down;
     // Decoy: a grey copy of you that draws fire for a few seconds (offline).
-    if (this.input.pressed('decoy') && this.battle && !this.down && !this.menu && !this.online) (this.battle as Skirmish).decoy();
+    if (this.input.pressed('decoy') && this.battle && !this.down && !this.menu && !this.online && (this.battle as Skirmish).decoy()) this.did('decoy');
     if (this.battle) {
       // Dead helmets: picked up on contact, or only when you press interact over them.
       this.battle.you.autoPick = this.settings.autoPickHelmets;
@@ -801,12 +801,14 @@ export class Game {
     }
     if (this.battle && !this.online) (this.battle as Skirmish).pickupAirdrop = interact;
     const toss = this.input.pressed('grenade');
+    if (toss && !this.down) this.did('grenade');
     const abilityPressed = this.input.pressed('ability');
     const swingPressed = this.input.pressed('melee');
     const brawl = this.battle?.match.config.rules === 'tools';
     const wantsEmote = this.input.pressed('emote') || this.emoteRequest;
     this.emoteRequest = false;
     if (wantsEmote && !this.down && this.emoting <= 0) {
+      this.did('emote');
       const worn = cosmetic(this.settings.emote);
       if (worn?.emote) {
         this.body.perform(worn.emote, worn.name);
@@ -907,6 +909,7 @@ export class Game {
       // An airdrop gun goes into your primary slot.
       const drop = (this.battle as Skirmish).airdropGun;
       if (drop) {
+        this.did('airdrop');
         (this.battle as Skirmish).airdropGun = null;
         this.practice.weapon = createWeaponState(0, [drop, this.settings.loadout[1]!]);
         this.say(`Airdrop: ${WEAPONS[drop].name}`);
