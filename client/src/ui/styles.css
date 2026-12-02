@@ -1446,3 +1446,11 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 /* On-screen emote button in matches: bottom right, out of the way of the fight. */
 .emote-button { position: fixed; right: 16px; bottom: 96px; z-index: 30; padding: 10px 16px; border-radius: 12px; background: rgb(12 14 24 / 0.78); border: 2px solid rgb(255 255 255 / 0.2); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: 0.03em; }
 .emote-button:hover, .emote-button:focus-visible { border-color: #ffc02e; }
+
+/* Flagged name: a clear banner at the top that sends you to change it. */
+.flag-banner { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 45; padding: 12px 20px; border-radius: 12px; background: #d8362b; color: #fff; font-size: 16px; font-weight: 800; box-shadow: 0 8px 24px rgb(0 0 0 / 0.4); animation: congrats 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.flag-banner:hover, .flag-banner:focus-visible { background: #ff4a3d; }
+
+/* Congrats after a redeem code: it pops in and glows. */
+@keyframes congrats { 0% { opacity: 0; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { transform: scale(1); } }
+.redeem .status.good { animation: congrats 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; color: #ffc02e; text-shadow: 0 0 12px rgb(255 192 46 / 0.7); font-weight: 800; }
