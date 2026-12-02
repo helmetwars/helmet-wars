@@ -2,8 +2,13 @@ import type { WeaponId } from '../types';
 /** A kill goal too high to reach: the match then ends when the timer runs out (unlimited kills). */
 export const NO_KILL_LIMIT = 9999;
 
+/** Most sides a team match can have. */
+export const MAX_TEAMS = 7;
+
 export interface MatchConfig {
   durationSeconds: number;
+  /** How many sides a team match has, 2 to MAX_TEAMS. Absent: two. */
+  teams?: number;
   /** Dead players leave their helmet on the ground. Off: nothing to take. */
   helmetDrops?: boolean;
   scoreLimit: number;

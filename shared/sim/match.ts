@@ -1,5 +1,5 @@
 import { HELMET_IDS } from '../game-config/helmets';
-import { FREE_FOR_ALL, OBJECTIVES, modeLoadout, type MatchConfig } from '../game-config/match';
+import { FREE_FOR_ALL, MAX_TEAMS, OBJECTIVES, modeLoadout, type MatchConfig } from '../game-config/match';
 import { LOADOUT } from '../game-config/weapons';
 import { ITEM_RULES } from '../game-config/items';
 import { MOVEMENT } from '../game-config/movement';
@@ -120,7 +120,7 @@ export class Match {
   /** What the mode is fought over. */
   readonly objective: Objective;
   /** Eliminations made for each side. */
-  readonly teamScores = [0, 0];
+  readonly teamScores: number[];
   /** Things that block people and shots but come and go, such as breakable crates. */
   extraSolids: Solid[] = [];
   /** Smoke clouds that bots cannot see through. */
@@ -135,6 +135,7 @@ export class Match {
     seed = 1,
   ) {
     this.rng = createRng(seed);
+    this.teamScores = Array.from({ length: Math.min(MAX_TEAMS, Math.max(2, config.teams ?? 2)) }, () => 0);
     this.timeLeft = config.durationSeconds;
     this.objective = createObjective(map, config.rules);
   }
@@ -396,34 +397,50 @@ export class Match {
     return this.config.rules === 'tools' ? MELEE.brawlDamage : MELEE.damage;
   }
 
-  /** Whether one person leaving this side would leave it two short. */
-  private uneven(from: number): boolean {
-    const size = (team: number) => [...this.players.values()].filter((o) => o.team === team).length;
-    return size(1 - from) + 1 - (size(from) - 1) > 1;
+  /** Number of players on each side. */
+  private sizes(): number[] {
+    const sizes = this.teamScores.map(() => 0);
+    for (const o of this.players.values()) if (o.team !== null && o.team < sizes.length) sizes[o.team]!++;
+    return sizes;
   }
 
-  /** Whether this player may change sides fairly: the sides stay even, or a bot can trade places. */
-  canSwitch(id: string): boolean {
+  /** Whether moving one person from `from` to `to` would leave the sides more than one apart. */
+  private uneven(from: number, to: number): boolean {
+    const sizes = this.sizes();
+    sizes[from]!--;
+    sizes[to]!++;
+    return Math.max(...sizes) - Math.min(...sizes) > 1;
+  }
+
+  /** The side a player moves to by default: the next one round, so with two sides it is the other one. */
+  sideAfter(from: number): number {
+    return (from + 1) % this.teamScores.length;
+  }
+
+  /** Whether this player may change to side `to` fairly: the sides stay even, or a bot can trade places. */
+  canSwitch(id: string, to?: number): boolean {
     const p = this.players.get(id);
     if (!p || p.team === null || this.ended) return false;
-    return !this.uneven(p.team) || [...this.players.values()].some((o) => o.isBot && o.team === 1 - p.team!);
+    const target = to ?? this.sideAfter(p.team);
+    if (target === p.team || target < 0 || target >= this.teamScores.length) return false;
+    return !this.uneven(p.team, target) || [...this.players.values()].some((o) => o.isBot && o.team === target);
   }
 
   /**
-   * Moves a player to the other side and brings them back at a fresh spawn. A bot comes the other
-   * way if needed to keep the sides even. False if there is no fair way to do it.
+   * Moves a player to side `to` (by default the next side) and brings them back at a fresh spawn. A
+   * bot comes the other way if needed to keep the sides even. False if there is no fair way to do it.
    */
-  switchTeam(id: string): boolean {
-    if (!this.canSwitch(id)) return false;
+  switchTeam(id: string, to?: number): boolean {
+    if (!this.canSwitch(id, to)) return false;
     const p = this.players.get(id)!;
     const from = p.team!;
-    const to = 1 - from;
-    if (this.uneven(from)) {
-      const bot = [...this.players.values()].find((o) => o.isBot && o.team === to)!;
+    const target = to ?? this.sideAfter(from);
+    if (this.uneven(from, target)) {
+      const bot = [...this.players.values()].find((o) => o.isBot && o.team === target)!;
       bot.team = from;
       this.spawn(bot);
     }
-    p.team = to;
+    p.team = target;
     this.spawn(p);
     return true;
   }
