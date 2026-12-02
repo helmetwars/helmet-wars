@@ -793,6 +793,8 @@ export class Game {
     this.previous.copy(this.move.position);
     const interact = this.input.pressed('interact') && !this.down;
     // Decoy: a grey copy of you that draws fire for a few seconds (offline).
+    // Reading steps of the lesson: time passing counts as reading.
+    if (this.tutorial) this.did('read', TICK_DT);
     if (this.input.pressed('decoy') && this.battle && !this.down && !this.menu && !this.online && (this.battle as Skirmish).decoy()) this.did('decoy');
     if (this.battle) {
       // Dead helmets: picked up on contact, or only when you press interact over them.
