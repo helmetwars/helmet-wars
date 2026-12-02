@@ -24,7 +24,7 @@ export function RedeemBox({ refresh }: { refresh(): void }) {
       // The admin code works here too: it turns on admin for this browser.
       setAdmin(true);
       refresh();
-      return say('Congrats! Admin is on. Reopen this page to see the admin tools.', 'good');
+      return say('Congrats! Admin is on. The admin controls are below.', 'good');
     }
     if (outcome.kind === 'decoy') return say('haha got fooled', 'bad');
     say('That code does not exist.', 'bad');
