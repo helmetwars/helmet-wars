@@ -218,6 +218,8 @@ export function App() {
     (document.activeElement as HTMLElement | null)?.blur();
     g.paused = false;
     g.input.enabled = true;
+    // Weapons picked on the pause screen take effect now (online: at your next deploy).
+    g.applyLoadout();
     setPhase('playing');
     // On a phone there is no mouse to capture; go full screen and sideways instead.
     if (TOUCH) goLandscape();
