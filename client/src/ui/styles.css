@@ -1486,7 +1486,7 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .airdrop-pick span { font-size: 12px; opacity: 0.8; }
 
 /* ---------- Menu polish: the FPS badge sits in a corner clear of the logo; the top bar scrolls sideways on phones ---------- */
-.fps { left: 8px; top: auto; bottom: 8px; }
+.fps { left: 50%; top: auto; bottom: 4px; translate: -50% 0; }
 @media (max-width: 600px) {
   .stage.compact .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .stage.compact .nav::-webkit-scrollbar { display: none; }
@@ -1507,3 +1507,9 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .quest { grid-template-columns: minmax(0, 1fr) 64px 84px; column-gap: 14px; }
 .quest .bar { height: 10px; }
 .quest small { font-variant-numeric: tabular-nums; }
+
+/* ---------- Match HUD: health and ammo panels smaller on desktop, so they take less of the bottom of the screen ---------- */
+@media (min-width: 900px) {
+  .vitals { zoom: 0.72; left: 24px; bottom: 14px; }
+  .arsenal { zoom: 0.72; right: 18px; bottom: 14px; }
+}
