@@ -67,6 +67,10 @@ export interface PlayerState {
   blind: number;
   kills: number;
   deaths: number;
+  /** Pick up a dropped helmet on contact (default), or only when you press interact over it. */
+  autoPick?: boolean;
+  /** Set while you hold interact this tick. */
+  wantsPickup?: boolean;
   /** Health and guard taken off others, and off you, over this match. Not counted for yourself. */
   damageDealt: number;
   damageTaken: number;

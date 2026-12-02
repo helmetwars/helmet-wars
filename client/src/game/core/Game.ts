@@ -789,6 +789,11 @@ export class Game {
     if (this.battle) this.opponents.remember(this.battle.match);
     this.previous.copy(this.move.position);
     const interact = this.input.pressed('interact') && !this.down;
+    if (this.battle) {
+      // Dead helmets: picked up on contact, or only when you press interact over them.
+      this.battle.you.autoPick = this.settings.autoPickHelmets;
+      this.battle.you.wantsPickup = interact;
+    }
     const toss = this.input.pressed('grenade');
     const abilityPressed = this.input.pressed('ability');
     const swingPressed = this.input.pressed('melee');

@@ -189,6 +189,7 @@ function Accessibility({ settings, change }: Props) {
       <Toggle label="Reduce menu motion" on={settings.reduceMotion} set={(reduceMotion) => change({ reduceMotion })} />
       <Toggle label="Show replays after an elimination" on={settings.replays} set={(replays) => change({ replays })} />
       <Toggle label="Show the emote button in matches" on={settings.emoteButton} set={(emoteButton) => change({ emoteButton })} />
+      <Toggle label="Pick up dead helmets by walking over them" on={settings.autoPickHelmets} set={(autoPickHelmets) => change({ autoPickHelmets })} />
       <div className="segment">
         <span>Colorblind mode</span>
         <Soon />

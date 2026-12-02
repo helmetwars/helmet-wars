@@ -65,7 +65,10 @@ export function stepDrops(match: Match, dt: number, events: MatchEvent[]): void 
     const taker =
       drop.ttl > 0
         ? [...match.players.values()].find(
-            (p) => p.alive && p.id !== drop.owner && p.helmet !== drop.helmet && p.id !== match.objective.boss && near(p.move.position, drop.position, O.stealReach),
+            (p) =>
+              p.alive && p.id !== drop.owner && p.helmet !== drop.helmet && p.id !== match.objective.boss && near(p.move.position, drop.position, O.stealReach) &&
+              // Auto-pick takes it on contact; with auto-pick off, you must press interact over it.
+              (p.autoPick !== false || p.wantsPickup === true),
           )
         : undefined;
     if (taker) {
