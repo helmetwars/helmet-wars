@@ -559,7 +559,16 @@ export class Game {
   showMenu(menu: boolean): void {
     const changed = menu !== this.menu;
     this.menu = menu;
-    if (changed) this.light();
+    if (changed) {
+      this.setPixelRatio(this.settings.quality);
+      this.light();
+    }
+  }
+
+  /** Draws at the quality's resolution. The menu is only a backdrop, so it is drawn smaller to keep at least 30 frames a second. */
+  private setPixelRatio(quality: 'low' | 'medium' | 'high'): void {
+    const base = { low: 0.6, medium: 1, high: Math.min(window.devicePixelRatio, 1.25) }[quality];
+    this.renderer.setPixelRatio(this.menu ? Math.min(base, 0.75) : base);
   }
 
   /** The home screen is always in daylight; practice follows the setting. */
@@ -725,7 +734,7 @@ export class Game {
     // On the menus, the backdrop follows the map you choose.
     if (this.menu && !this.battle && settings.map !== this.wanted) this.useMap(settings.map).catch((error) => console.warn('Could not load the map:', error));
     this.renderer.toneMappingExposure = EXPOSURE * settings.brightness;
-    this.renderer.setPixelRatio({ low: 0.6, medium: 1, high: Math.min(window.devicePixelRatio, 1.25) }[settings.quality]);
+    this.setPixelRatio(settings.quality);
     this.renderer.shadowMap.enabled = settings.shadows;
     this.environment.sun.castShadow = settings.shadows;
     this.gun.shake = settings.cameraShake;
