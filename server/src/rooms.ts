@@ -123,6 +123,7 @@ export class Rooms {
       else this.join(connection, String(message.code ?? ''), message.profile, message.friend);
       return;
     }
+    if (message.t === 'ping') return connection.send({ t: 'pong', at: Number(message.at) || 0 });
     if (message.t === 'who') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
       return connection.send({ t: 'who', friends: this.presence(message.codes) });

@@ -101,12 +101,15 @@ export type ClientMessage =
   | { t: 'deploy'; loadout: WeaponId[]; helmet?: HelmetId; tool?: string }
   /** Back after a lost connection: the secret given with your place in the room. */
   | { t: 'resume'; v: number; token: string }
-  | { t: 'leave' };
+  | { t: 'leave' }
+  /** Measures the connection. The server answers with a pong carrying the same `at`. */
+  | { t: 'ping'; at: number };
 
 export type ServerMessage =
   /** `token` is yours alone: it takes your place back if the connection drops. */
   | { t: 'room'; room: RoomInfo; you: string; token?: string }
   | { t: 'error'; message: string; missing?: boolean }
+  | { t: 'pong'; at: number }
   /** Only the friend codes asked about that are in a room; the others are left out. */
   | { t: 'who'; friends: Record<string, FriendStatus> }
   /** Open rooms, fullest first. Each lists its code, how many people are in it, and its mode and map. */

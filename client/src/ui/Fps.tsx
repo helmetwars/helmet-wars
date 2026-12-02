@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadSettings } from '../game/core/settings';
+import { ping } from '../game/networking/session';
 
 /** Frames per second and your name, top left, on every screen. Ping is not measured yet. */
 export function Fps() {
@@ -23,7 +24,7 @@ export function Fps() {
   }, []);
   return (
     <div className="fps" aria-label="Frames per second and player name">
-      {fps} FPS · {name}
+      {fps} FPS · {ping.ms === null ? 'ping --' : `${ping.ms} ms`} · {name}
     </div>
   );
 }
