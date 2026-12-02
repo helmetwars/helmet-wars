@@ -6,6 +6,7 @@ import {
   DIFFICULTIES,
   HEALTH_MODES,
   HELMET_IDS,
+  MAX_TEAMS,
   MODES,
   NET,
   MAPS,
@@ -71,7 +72,7 @@ interface Room {
   over: number;
 }
 
-const DEFAULTS: RoomSettings = { mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 3, health: 'recover' };
+const DEFAULTS: RoomSettings = { mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 3, health: 'recover', teams: 2 };
 
 /** Never trust what arrives: names are trimmed, and everything else must be something real. */
 export function cleanProfile(raw: unknown): NetProfile {
@@ -99,6 +100,7 @@ export function cleanSettings(raw: unknown): RoomSettings {
     difficulty: typeof s.difficulty === 'string' && Object.hasOwn(DIFFICULTIES, s.difficulty) ? s.difficulty : DEFAULTS.difficulty,
     bots: Number.isInteger(s.bots) ? Math.min(7, Math.max(0, s.bots!)) : DEFAULTS.bots,
     health: typeof s.health === 'string' && Object.hasOwn(HEALTH_MODES, s.health) ? s.health : DEFAULTS.health,
+    teams: Number.isInteger(s.teams) ? Math.min(MAX_TEAMS, Math.max(2, s.teams!)) : 2,
   };
 }
 
@@ -145,7 +147,8 @@ export class Rooms {
       member.queue.push(message);
       if (member.queue.length > MAX_QUEUE) member.queue.shift();
     } else if (message.t === 'team') {
-      member.team = message.team === 0 || message.team === 1 ? message.team : null;
+      const sides = room.settings.teams ?? 2;
+      member.team = Number.isInteger(message.team) && message.team! >= 0 && message.team! < sides ? message.team! : null;
       if (!room.arena) this.announce(room);
     } else if (message.t === 'switch') room.arena?.switchTeam(member.id);
     else if (message.t === 'emote') room.arena?.emote(member.id, String(message.emote));

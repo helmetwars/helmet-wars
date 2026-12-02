@@ -1,4 +1,4 @@
-import { DIFFICULTIES, HEALTH_MODES, MODES, FREE_FOR_ALL, type DifficultyId, type HealthMode, type MatchConfig, type ModeId } from '../game-config/match';
+import { DIFFICULTIES, HEALTH_MODES, MODES, FREE_FOR_ALL, MAX_TEAMS, type DifficultyId, type HealthMode, type MatchConfig, type ModeId } from '../game-config/match';
 import { GRENADES, GRENADE_RULES } from '../game-config/grenades';
 import { HELMET_IDS } from '../game-config/helmets';
 import { abilityOf, useAbility } from './abilities';
@@ -138,6 +138,8 @@ export interface ArenaOptions {
   /** Computer players added alongside the people. */
   bots: number;
   health: HealthMode;
+  /** Sides in a team mode, 2 to MAX_TEAMS. Absent: two. */
+  teams?: number;
   seed?: number;
   config?: MatchConfig;
 }
@@ -181,31 +183,33 @@ export class Arena {
     const config = options.config ?? FREE_FOR_ALL;
     this.recovery = HEALTH_MODES[options.health].recovery;
     const people = players.slice(0, 8);
+    const sides = Math.min(MAX_TEAMS, Math.max(2, Math.round(options.teams ?? 2)));
     // A team mode needs someone on the other side.
     const least = mode.teams && people.length < 2 ? 1 : 0;
     const bots = clamp(Math.round(options.bots), least, Math.min(BOT_NAMES.length, 8 - people.length));
     const scoreLimit = options.config ? config.scoreLimit : mode.scoreLimit;
     this.match = new Match(
       map,
-      { ...config, scoreLimit, recovery: this.recovery, rules: mode.rules, botDamage: DIFFICULTIES[options.difficulty].damageToPeople },
+      { ...config, teams: sides, scoreLimit, recovery: this.recovery, rules: mode.rules, botDamage: DIFFICULTIES[options.difficulty].damageToPeople },
       seed,
     );
     this.world = createPracticeState(map);
     this.rng = createRng(seed * 31 + 7);
     // Where there are no grenades to find, the bots have none either.
     this.throwers = options.difficulty !== 'easy' && map.items.some((i) => i.kind === 'frag');
-    // People get the side they asked for while it has room; everyone else fills the smaller side.
-    const half = Math.ceil((people.length + bots) / 2);
-    const sizes = [0, 0];
+    // People get the side they asked for while it has room; everyone else fills the smallest side.
+    const cap = Math.ceil((people.length + bots) / sides);
+    const sizes = Array.from({ length: sides }, () => 0);
+    const wishes = (team: number | null | undefined) => Number.isInteger(team) && team! >= 0 && team! < sides;
     const seat = (wanted?: number | null): number | null => {
       if (!mode.teams) return null;
-      const smaller = sizes[0]! <= sizes[1]! ? 0 : 1;
-      const side = (wanted === 0 || wanted === 1) && sizes[wanted]! < half ? wanted : smaller;
+      const smallest = sizes.indexOf(Math.min(...sizes));
+      const side = wishes(wanted) && sizes[wanted!]! < cap ? wanted! : smallest;
       sizes[side]!++;
       return side;
     };
     // Those with a wish are seated first.
-    const order = [...people].sort((a, b) => Number(b.team === 0 || b.team === 1) - Number(a.team === 0 || a.team === 1));
+    const order = [...people].sort((a, b) => Number(wishes(b.team)) - Number(wishes(a.team)));
     const seats = new Map(order.map((p) => [p.id, seat(p.team)]));
     people.forEach((p) => {
       const loadout = cleanLoadout(p.loadout);
