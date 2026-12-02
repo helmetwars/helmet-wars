@@ -24,8 +24,8 @@ const TABS: [Tab, string, IconName][] = [
 
 /** Where the floating helmet appears on each page. */
 const PLACES: Partial<Record<Tab, HeroPlace>> = {
-  home: { x: 0.515, y: 0.39, size: 0.66, left: true, aerial: true },
-  play: { x: 0.505, y: 0.4, size: 0.7 },
+  home: { x: 0.515, y: 0.39, size: 0.78, left: true, aerial: true },
+  play: { x: 0.505, y: 0.4, size: 0.8 },
   locker: { x: 0.505, y: 0.4, size: 0.8 },
 };
 
