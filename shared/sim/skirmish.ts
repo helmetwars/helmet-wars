@@ -29,6 +29,10 @@ export class Skirmish {
   readonly match: Match;
   readonly you: PlayerState;
   private readonly bots: BotController[];
+  /** Decoys you have put out: they wander for a few seconds, cannot shoot, and fall to one hit. */
+  private readonly decoys: { id: string; left: number; turn: number }[] = [];
+  private decoyWait = 0;
+  private decoyCount = 0;
   /** What each bot is wearing. */
   readonly looks = new Map<string, Look>();
   private readonly rng: () => number;
@@ -140,6 +144,21 @@ export class Skirmish {
     return events;
   }
 
+  /** Puts out a decoy in front of you, if it is ready. A grey copy of you that wanders for 8 seconds and cannot shoot. */
+  decoy(): boolean {
+    if (this.decoyWait > 0 || !this.you.alive || this.match.ended) return false;
+    const id = `decoy-${++this.decoyCount}`;
+    const p = this.match.addPlayer(id, 'Decoy', { isBot: true, team: null });
+    const ahead = vec3(this.you.move.position.x - Math.sin(this.you.yaw) * 2, this.you.move.position.y, this.you.move.position.z - Math.cos(this.you.yaw) * 2);
+    p.move.position = { ...ahead };
+    p.move.grounded = true;
+    p.health = 40;
+    p.protection = 0;
+    this.decoys.push({ id, left: 8, turn: 0 });
+    this.decoyWait = 25;
+    return true;
+  }
+
   /** Uses your helmet's ability, if it is ready. Movement is applied by whoever moves you. */
   ability(): MatchEvent | null {
     return useAbility(this.match, this.you);
@@ -194,6 +213,23 @@ export class Skirmish {
       .filter((p) => p.cooldown <= 0 && (p.kind === 'health' || p.kind === 'golden' || p.kind === 'ammo'))
       .map((p) => ({ kind: p.kind as BotGoal, position: p.position }));
     const inputs = new Map(this.bots.map((b) => [b.playerId, match.ended ? emptyInput(match.players.get(b.playerId)?.yaw) : b.update(match, dt)]));
+    // Decoys wander: walk forward, turn now and then. No aim and no fire.
+    this.decoyWait = Math.max(0, this.decoyWait - dt);
+    for (const decoy of [...this.decoys]) {
+      decoy.left -= dt;
+      const body = match.players.get(decoy.id);
+      if (decoy.left <= 0 || !body || !body.alive) {
+        if (body) body.alive = false;
+        this.decoys.splice(this.decoys.indexOf(decoy), 1);
+        continue;
+      }
+      decoy.turn -= dt;
+      if (decoy.turn <= 0) {
+        body.yaw += (Math.random() - 0.5) * 2.5;
+        decoy.turn = 1 + Math.random() * 2;
+      }
+      inputs.set(decoy.id, { ...emptyInput(body.yaw), moveZ: 1 });
+    }
     const events = match.step(inputs, dt);
     this.reward(events);
     // A shock slows your own legs too.

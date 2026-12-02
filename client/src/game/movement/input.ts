@@ -1,7 +1,7 @@
 import { clamp, emptyInput, type InputCommand } from '@helmet-wars/shared';
 import { TOUCH, TOUCH_LOOK } from '../core/touch';
 
-export type Action = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'aim' | 'slide' | 'interact' | 'fire' | 'reload' | 'weapon1' | 'weapon2' | 'weapon3' | 'grenade' | 'emote' | 'melee' | 'ability';
+export type Action = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'aim' | 'slide' | 'interact' | 'fire' | 'reload' | 'weapon1' | 'weapon2' | 'weapon3' | 'grenade' | 'emote' | 'melee' | 'ability' | 'decoy';
 
 /** Key codes per action. C doubles for slide because browsers reserve Ctrl+W. */
 export const DEFAULT_BINDINGS: Record<Action, string[]> = {
@@ -24,6 +24,7 @@ export const DEFAULT_BINDINGS: Record<Action, string[]> = {
   emote: ['KeyB'],
   melee: ['KeyV'],
   ability: ['KeyX'],
+  decoy: ['KeyH'],
 };
 
 const MAX_PITCH = Math.PI / 2 - 0.02;

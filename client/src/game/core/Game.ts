@@ -790,6 +790,8 @@ export class Game {
     if (this.battle) this.opponents.remember(this.battle.match);
     this.previous.copy(this.move.position);
     const interact = this.input.pressed('interact') && !this.down;
+    // Decoy: a grey copy of you that draws fire for a few seconds (offline).
+    if (this.input.pressed('decoy') && this.battle && !this.down && !this.menu && !this.online) (this.battle as Skirmish).decoy();
     if (this.battle) {
       // Dead helmets: picked up on contact, or only when you press interact over them.
       this.battle.you.autoPick = this.settings.autoPickHelmets;
