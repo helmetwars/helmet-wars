@@ -203,7 +203,7 @@ export function Hud({ hud, onAirdrop }: { hud: HudState; onAirdrop?: (gun: Weapo
       </div>
 
       <div className="arsenal">
-        {grenade.count > 0 && (
+        {(
           <div className={grenade.count ? 'grenades' : 'grenades none'}>
             <span>
               <small>Grenades</small>

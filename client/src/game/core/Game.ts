@@ -985,7 +985,11 @@ export class Game {
 
   private toss(): void {
     const s = this.practice;
-    if (this.down || s.carried <= 0 || s.throwCooldown > 0) return;
+    if (this.down || s.throwCooldown > 0) return;
+    if (s.carried <= 0) {
+      this.say('No grenades: pick up a frag, flash or smoke crate on the map');
+      return;
+    }
     s.carried--;
     s.throwCooldown = GRENADE_RULES.cooldown;
     throwGrenade(s, s.carriedKind, 'you', this.eyes(), lookDirection(this.input.yaw, this.input.pitch));
