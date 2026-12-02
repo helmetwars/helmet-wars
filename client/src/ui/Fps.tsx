@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { loadSettings } from '../game/core/settings';
 import { ping } from '../game/networking/session';
 
-/** Frames per second and your name, top left, on every screen. Ping is not measured yet. */
+/** Frames per second, ping (online only) and your name, top left, on every screen. */
 export function Fps() {
   const [fps, setFps] = useState(0);
   const [name] = useState(() => loadSettings().name);
