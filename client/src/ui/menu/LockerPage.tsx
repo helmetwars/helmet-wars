@@ -1,7 +1,7 @@
 import { ABILITIES, COSMETICS, HELMETS, LOADOUT_OPTIONS, WEAPONS, cosmetic, hitsToKill, type Cosmetic, type WeaponId } from '@helmet-wars/shared';
 import { useEffect, useState } from 'react';
 import { Icon } from '../icons';
-import { ItemArt, Picture, Rail, Title, describe, equip, equipped, owns, previewOf, sourceOf, type MenuProps } from './common';
+import { ItemArt, Picture, Rail, Title, describe, equip, equipped, owns, previewOf, sourceOf, unequip, type MenuProps } from './common';
 
 type Section = 'helmet' | 'weapon' | 'emotes' | 'tools' | 'effects';
 
@@ -59,10 +59,10 @@ export function LockerPage(props: MenuProps) {
               {item.type === 'helmet' && ` Ability on X: ${ABILITIES[HELMETS[item.helmet!].ability].name}. ${ABILITIES[HELMETS[item.helmet!].ability].note}`}
             </p>
             {have ? (
-              <button className="secondary display" disabled={equipped(settings, item)} onClick={() => change(equip(settings, item))}>
+              <button className="secondary display" onClick={() => change(equipped(settings, item) ? unequip(settings, item) : equip(settings, item))}>
                 {equipped(settings, item) ? (
                   <>
-                    <Icon name="check" /> Equipped
+                    <Icon name="check" /> Unequip
                   </>
                 ) : (
                   'Equip'
