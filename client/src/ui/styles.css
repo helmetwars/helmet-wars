@@ -1317,7 +1317,8 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 }
 
 /* Quick play: which map? */
-.closer.quick-maps .panel { width: 760px; gap: 16px; animation: stamp 0.28s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.closer.quick-maps { z-index: 50; }
+.closer.quick-maps .panel { width: min(760px, 94vw); gap: 16px; animation: stamp 0.28s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 .quick-maps h2 { font-size: 36px; text-transform: uppercase; }
 .bot-level { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
 .bot-level > span { font-size: 16px; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
