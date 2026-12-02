@@ -97,6 +97,7 @@ import { createGlow } from './postprocessing';
 import { sound } from '../audio/sound';
 import { ModeView } from '../items/modeView';
 import { AirdropView } from '../items/airdropView';
+import { sideName } from './teams';
 import { Memory, REPLAY_EVERY, type Moment } from './replay';
 import type { Settings } from './settings';
 import { godMode, isAdmin } from './codes';
@@ -714,7 +715,7 @@ export class Game {
     if (!battle || !battle.switchTeam()) return;
     this.down = '';
     this.arrive(battle.you.move.position, battle.you.yaw);
-    this.say(`You joined the ${battle.you.team === 0 ? 'blue' : 'red'} team`);
+    this.say(`You joined the ${sideName(battle.you.team!)} team`);
   }
 
   /** Hands in the result of the current match once: at its end, or as you leave. */
@@ -1650,8 +1651,8 @@ export class Game {
       mode: this.mode,
       seconds: Math.ceil(match.timeLeft),
       scoreLimit: match.config.scoreLimit,
-      // Your side first.
-      teams: you.team === null ? null : [match.teamScores[you.team]!, match.teamScores[1 - you.team]!],
+      // Your side first, then the best of the other sides.
+      teams: you.team === null ? null : [match.teamScores[you.team]!, Math.max(...match.teamScores.filter((_, side) => side !== you.team))],
       team: you.team,
       players: match.standings().map((p) => ({
         name: p.name,

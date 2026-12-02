@@ -1,6 +1,7 @@
 import { cosmetic, currentWeapon, eyeHeight, horizontalSpeed, playerHeight, type Match, type PlayerState } from '@helmet-wars/shared';
 import * as THREE from 'three';
 import { nameTag } from '../core/labels';
+import { sideColor } from '../core/teams';
 import { loadKit } from './helmet';
 import type { Broken } from './breakage';
 import { PlayerModel } from './playerModel';
@@ -27,7 +28,7 @@ export class Opponents {
     if (view) return view;
     const model = new PlayerModel();
     // Teammates are marked in blue.
-    const tag = new THREE.Sprite(nameTag(p.name, p.team === 0 ? '#35b8ff' : '#ff5a3c'));
+    const tag = new THREE.Sprite(nameTag(p.name, p.team === null ? '#ff5a3c' : sideColor(p.team)));
     tag.scale.set(1.9, 0.4, 1);
     const bar = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#6ee86e', toneMapped: false }));
     bar.center.set(0.5, 0.5);
@@ -63,7 +64,7 @@ export class Opponents {
       const weapon = currentWeapon(p.weapon).id;
       const look = looks?.get(p.id);
       // Teammates and sides can change, so the tag follows.
-      const side = p.team === 0 ? '#35b8ff' : '#ff5a3c';
+      const side = p.team === null ? '#ff5a3c' : sideColor(p.team);
       // Team modes: a blue or red ring under each player, so you can tell your side at a glance.
       view.ring.visible = p.team !== null && p.alive;
       view.ring.position.set(p.move.position.x, p.move.position.y + 0.03, p.move.position.z);

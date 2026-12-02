@@ -3,6 +3,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { FLAIR } from '../game/player/emotes';
 import type { BattleState, HudState } from '../game/core/Game';
 import { PORTRAIT } from '../game/player/portrait';
+import { sideColor } from '../game/core/teams';
 import { TOUCH } from '../game/core/touch';
 import { Icon, type IconName } from './icons';
 import { Minimap } from './Minimap';
@@ -17,10 +18,11 @@ function Score({ battle }: { battle: BattleState }) {
   // Without teams: your score against the best of the others (points on the hill, otherwise kills).
   const rival = battle.players.find((p) => !p.you)?.score ?? 0;
   const [ours, theirs] = battle.teams ?? [you.score, rival];
+  // With more than two sides, the second number is the best of the other sides.
   const hill = battle.mode === 'hill';
   return (
     <>
-      <div className={battle.team === null ? 'matchbar' : `matchbar side-${battle.team}`} title={battle.scoreLimit >= NO_KILL_LIMIT ? 'Most kills when time runs out' : `First to ${battle.scoreLimit}`}>
+      <div className={battle.team === null ? 'matchbar' : `matchbar side-${battle.team}`} style={battle.team === null || battle.team < 2 ? undefined : { ['--ours' as string]: sideColor(battle.team) }} title={battle.scoreLimit >= NO_KILL_LIMIT ? 'Most kills when time runs out' : `First to ${battle.scoreLimit}`}>
         {/* Two team scores only mean something in team modes; free for all shows the clock alone. */}
         {battle.teams && <em className="ours">{ours}</em>}
         <b className="display">{clock(battle.seconds)}</b>
