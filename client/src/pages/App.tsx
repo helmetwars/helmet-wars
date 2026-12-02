@@ -71,7 +71,7 @@ export function App() {
   /** A new player in this browser has not chosen a name yet. */
   const [named, setNamed] = useState(hasName);
   const [hit, setHit] = useState<(ShotFeedback & { id: number }) | null>(null);
-  const [hurt, setHurt] = useState<{ id: number; angle: number } | null>(null);
+  const [hurt, setHurt] = useState<{ id: number; angle: number | null } | null>(null);
   const [down, setDown] = useState<Downed | null>(null);
   /** The menu opened over the respawn screen. */
   const [overDown, setOverDown] = useState(false);
@@ -356,7 +356,7 @@ export function App() {
       )}
       {TOUCH && phase === 'playing' && hud && game.current && <TouchControls input={game.current.input} hud={hud} pause={pause} />}
       {phase === 'playing' && hurt && <div key={`edge-${hurt.id}`} className="hurt-edge" />}
-      {phase === 'playing' && hurt && (
+      {phase === 'playing' && hurt && hurt.angle !== null && (
         <div key={hurt.id} className="hurt" style={{ rotate: `${hurt.angle}rad` }}>
           <i />
         </div>

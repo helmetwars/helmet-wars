@@ -296,7 +296,8 @@ export class Game {
   /** You changed the camera view with its key. */
   onView: (view: ViewId) => void = () => {};
   /** `angle` is where the attacker is, clockwise from straight ahead, in radians. */
-  onHurt: (angle: number) => void = () => {};
+  /** Every hit on you. The angle points at whoever hit you; null when no one in view did (self-damage). */
+  onHurt: (angle: number | null) => void = () => {};
   /** A match finished, or you left one. */
   onResult: (result: MatchResult) => void = () => {};
 
@@ -1202,12 +1203,13 @@ export class Game {
         this.onHit({ damage: event.amount, destroyed: events.some((e) => e.type === 'eliminated' && e.victimId === event.victimId) });
       } else if (event.type === 'damage' && event.victimId === YOU) {
         sound.hurt();
-        const attacker = match.players.get(event.attackerId);
-        if (attacker && !attacker.external) {
+        // Online, the attacker is another player, so they count too: the screen flashes for every hit.
+        const attacker = event.attackerId === YOU ? undefined : match.players.get(event.attackerId);
+        if (attacker) {
           const dx = attacker.move.position.x - this.move.position.x;
           const dz = attacker.move.position.z - this.move.position.z;
           this.onHurt(wrapAngle(this.input.yaw - Math.atan2(-dx, -dz)));
-        }
+        } else this.onHurt(null);
       } else if (event.type === 'eliminated') {
         const yours = event.attackerId === YOU || event.victimId === YOU;
         const killer = event.attackerId ? name(event.attackerId) : name(event.victimId);

@@ -667,7 +667,7 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .hurt i { position: absolute; left: -130px; top: -260px; width: 260px; height: 110px; background: radial-gradient(ellipse at 50% 100%, rgb(255 40 20 / 1), rgb(255 40 20 / 0) 75%); }
 @keyframes hurt { 0% { opacity: 1; } 60% { opacity: 0.9; } 100% { opacity: 0; } }
 /* Red at the edges of the screen when you are hit, so the hit is seen even without looking at the marker. */
-.hurt-edge { position: fixed; inset: 0; pointer-events: none; z-index: 40; background: radial-gradient(ellipse at center, rgb(255 40 20 / 0) 45%, rgb(255 40 20 / 0.6) 100%); animation: hurtEdge 0.9s ease-out forwards; }
+.hurt-edge { position: fixed; inset: 0; pointer-events: none; z-index: 40; background: radial-gradient(ellipse at center, rgb(255 40 20 / 0) 40%, rgb(255 40 20 / 0.8) 100%); animation: hurtEdge 1.1s ease-out forwards; }
 @keyframes hurtEdge { 0% { opacity: 1; } 100% { opacity: 0; } }
 .crosshair { position: absolute; left: 50%; top: 50%; pointer-events: none; }
 .crosshair::after,
