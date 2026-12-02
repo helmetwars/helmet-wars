@@ -54,7 +54,7 @@ export const WEAPONS: Record<WeaponId, WeaponConfig> = {
     critMultiplier: 1.5,
     fireInterval: 0.1,
     automatic: true,
-    magazine: 30, reserve: 90,
+    magazine: 30, reserve: 180,
     reloadTime: 1.7,
     equipTime: 0.35,
     spreadHip: deg(1.3),

@@ -1,6 +1,7 @@
 import { TUNABLE_MOVEMENT, tuneMovement } from '@helmet-wars/shared';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DEFAULT_SETTINGS, type Quality, type Settings } from '../../game/core/settings';
+import { DEFAULT_BINDINGS } from '../../game/movement/input';
 import { VIEWS, VIEW_IDS } from '../../game/player/views';
 import { Icon, type IconName } from '../icons';
 import { Panel, Rail, Soon, Title, type MenuProps } from './common';
@@ -53,18 +54,49 @@ function Toggle({ label, on, set }: { label: string; on: boolean; set(v: boolean
   );
 }
 
-export function Controls() {
+/** Actions you can rebind, with their names on screen. */
+const BINDABLE: [string, string][] = [
+  ['forward', 'Forward'], ['back', 'Back'], ['left', 'Left'], ['right', 'Right'], ['jump', 'Jump'], ['aim', 'Aim'],
+  ['slide', 'Slide / hold breath'], ['interact', 'Interact / zipline'], ['fire', 'Shoot'], ['reload', 'Reload'],
+  ['weapon1', 'Weapon 1'], ['weapon2', 'Weapon 2'], ['weapon3', 'Weapon 3'], ['grenade', 'Grenade'],
+  ['emote', 'Emote'], ['melee', 'Tool swing'], ['ability', 'Helmet ability'],
+];
+
+/** Pretty name for a key code, e.g. KeyW → W, Space → Space. */
+const keyName = (code: string) => code.replace(/^Key/, '').replace(/^Digit/, '').replace(/^Mouse(\d)/, 'Mouse $1');
+
+/** Keys you can press: each action can be rebound. Click an action, then press the new key. Esc cancels. */
+export function Controls({ settings, change }: Props) {
+  const [listening, setListening] = useState<string | null>(null);
+  const current = (action: string): string[] => settings.keys[action] ?? DEFAULT_BINDINGS[action as keyof typeof DEFAULT_BINDINGS] ?? [];
+  useEffect(() => {
+    if (!listening) return;
+    const key = (e: KeyboardEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.code !== 'Escape') change({ keys: { ...settings.keys, [listening]: [e.code] } });
+      setListening(null);
+    };
+    window.addEventListener('keydown', key, true);
+    return () => window.removeEventListener('keydown', key, true);
+  }, [listening, settings.keys, change]);
   return (
     <Panel icon="gamepad" title="Controls" className="controls">
-      <dl>
-        {CONTROLS.map(([action, key]) => (
-          <div key={action}>
-            <dt>{action}</dt>
-            <dd>{key}</dd>
+      <div className="key-grid">
+        {BINDABLE.map(([action, label]) => (
+          <div key={action} className="key-row">
+            <span>{label}</span>
+            <button className={listening === action ? 'key-cap listening display' : 'key-cap display'} onClick={() => setListening(action)}>
+              {listening === action ? 'Press a key…' : current(action).map(keyName).join(' / ')}
+            </button>
           </div>
         ))}
-      </dl>
-      <p className="note">Changing keys is not available yet.</p>
+      </div>
+      <div className="key-extra">
+        <span>Fixed</span>
+        <span>W A S D move · 1 2 3 weapons · Esc pause · T camera · M map · L day/evening</span>
+        <button className="flat" onClick={() => change({ keys: {} })}>Reset keys</button>
+      </div>
     </Panel>
   );
 }
@@ -221,7 +253,7 @@ export function SettingsPage({ settings, change, refresh }: MenuProps) {
         <Icon name="reset" /> Reset to default
       </button>
       <div className={section === 'general' ? 'prefs all' : 'prefs'}>
-        {(section === 'general' || section === 'controls') && <Controls />}
+        {(section === 'general' || section === 'controls') && <Controls {...props} />}
         {(section === 'general' || section === 'controls') && <Mouse {...props} />}
         {(section === 'general' || section === 'audio') && <Audio {...props} />}
         {section === 'general' && <MatchLength {...props} />}

@@ -81,7 +81,7 @@ import { EXPOSURE, addEnvironment, type Environment } from '../maps/environment'
 import { buildScrapyardScene, type SceneArt } from '../maps/scrapyardScene';
 import { TOUCH } from './touch';
 import { Tutorial, type Deed, type LessonState } from './tutorial';
-import { PlayerInput } from '../movement/input';
+import { DEFAULT_BINDINGS, PlayerInput, type Action } from '../movement/input';
 import { PracticeView } from '../items/practiceView';
 import { loadHelmet, loadKit } from '../player/helmet';
 import type { RemoteMatch } from '../networking/remoteMatch';
@@ -735,6 +735,7 @@ export class Game {
 
   applySettings(settings: Settings): void {
     this.settings = settings;
+    this.input.setBindings({ ...DEFAULT_BINDINGS, ...(settings.keys as Partial<Record<Action, string[]>>) });
     sound.set(settings.volume);
     // On the menus, the backdrop follows the map you choose.
     if (this.menu && !this.battle && settings.map !== this.wanted) this.useMap(settings.map).catch((error) => console.warn('Could not load the map:', error));

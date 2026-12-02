@@ -89,14 +89,13 @@ export class PlayerInput {
   constructor(
     private readonly target: HTMLElement,
     private readonly sensitivity: () => number,
-    private readonly bindings: Record<Action, string[]> = DEFAULT_BINDINGS,
+    private bindings: Record<Action, string[]> = DEFAULT_BINDINGS,
   ) {
     const { signal } = this.abort;
-    const bound = new Set(Object.values(bindings).flat());
     window.addEventListener(
       'keydown',
       (e) => {
-        if (!this.enabled || !bound.has(e.code)) return;
+        if (!this.enabled || !Object.values(this.bindings).flat().includes(e.code)) return;
         e.preventDefault();
         this.held.add(e.code);
         if (!e.repeat) this.tapped.add(e.code);
@@ -143,6 +142,11 @@ export class PlayerInput {
     );
     window.addEventListener('wheel', (e) => this.enabled && e.deltaY && (this.scroll = Math.sign(e.deltaY)), { signal });
     target.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
+  }
+
+  /** Replaces the keys each action answers to. Takes effect at once. */
+  setBindings(bindings: Record<Action, string[]>): void {
+    this.bindings = bindings;
   }
 
   private isDown(action: Action): boolean {

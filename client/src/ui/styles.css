@@ -1467,3 +1467,10 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .grenade-card b { font-size: 22px; text-transform: uppercase; }
 .grenade-card small { color: #dfe5f2; font-size: 14px; }
 .grenade-key { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / 0.14); font-size: 16px; }
+
+/* Controls: each action with its key, click to rebind. */
+.controls .key-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 14px; }
+.controls .key-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.05); }
+.controls .key-cap { min-width: 120px; padding: 8px 12px; border-radius: 8px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.18); font-weight: 800; }
+.controls .key-cap.listening { background: #ffc02e; color: #1a1a1a; border-color: #ffc02e; }
+.controls .key-extra { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }

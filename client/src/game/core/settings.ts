@@ -29,6 +29,8 @@ export interface Settings {
   matchMinutes: number;
   /** Show a replay of whoever eliminated you before the respawn screen. */
   replays: boolean;
+  /** Your key for each action, changed in Settings → Controls. Missing actions use the defaults. */
+  keys: Partial<Record<string, string[]>>;
   /** Show an on-screen emote button in matches, as well as the emote key. */
   emoteButton: boolean;
   /** One weapon per slot. */
@@ -59,7 +61,7 @@ export interface Settings {
   movement: MovementOverrides;
 }
 
-export const DEFAULT_SETTINGS: Settings = { matchMinutes: 5, replays: true, emoteButton: true, sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', volume: { master: 0.8, music: 0.35, effects: 0.8 }, brightness: 1, shadows: true, glow: false, extraShading: false, dusk: false, movement: {} };
+export const DEFAULT_SETTINGS: Settings = { keys: {}, matchMinutes: 5, replays: true, emoteButton: true, sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', volume: { master: 0.8, music: 0.35, effects: 0.8 }, brightness: 1, shadows: true, glow: false, extraShading: false, dusk: false, movement: {} };
 
 const KEY = 'helmet-wars.settings';
 const LOW_END_KEY = 'helmet-wars.low-end-checked';
