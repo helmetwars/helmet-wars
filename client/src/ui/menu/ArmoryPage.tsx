@@ -49,7 +49,7 @@ export function ArmoryPage({ settings, change }: MenuProps) {
               key={id}
               className={sidearm ? 'arm sidearm' : 'arm'}
               aria-pressed={chosen}
-              title={`${hitsToKill(weapon)} hits to eliminate · ${weapon.magazine} rounds · click to equip on key ${slot + 1}`}
+              title={`${weapon.category === 'rpg' ? 'One rocket blast' : `${hitsToKill(weapon)} hits to eliminate`} · ${weapon.magazine} rounds · click to equip on key ${slot + 1}`}
               onClick={() => change({ loadout: settings.loadout.map((now, i) => (i === slot ? id : now)) })}
             >
               {chosen && (

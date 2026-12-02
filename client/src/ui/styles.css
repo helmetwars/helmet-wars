@@ -1429,3 +1429,10 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .leaderboard .lb-row, .versions .changes li { backdrop-filter: none; }
 .versions .changes { background: none; }
 .versions .changes li { background: rgb(12 14 24 / 0.55); }
+
+/* Readability: a dark, even wash behind the leaderboard and Versions so the busy background does not fight the rows. */
+.leaderboard, .versions { padding: 22px 26px; border-radius: 22px; background: linear-gradient(180deg, rgb(10 12 22 / 0.9), rgb(10 12 22 / 0.8)); backdrop-filter: blur(6px); overflow: auto; }
+.leaderboard .lb-row, .versions .changes li { background: rgb(20 23 36 / 0.92); border-color: rgb(255 255 255 / 0.1); }
+.leaderboard .lb-row:hover, .leaderboard .lb-row.open { background: rgb(40 34 22 / 0.95); }
+.leaderboard .lb-head { color: #c8cedc; }
+.versions .changes { max-height: 70vh; }

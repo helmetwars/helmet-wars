@@ -2,6 +2,11 @@ import { GRENADES, type GrenadeKind, type HelmetId, type ToolId, type WeaponId }
 import { useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { WEAPON_MODELS, loadModel, type Paint } from '../game/player/helmet';
+import { buildLauncher } from '../game/weapons/launcher';
+
+/** The RPG pictures use the launcher built in code, not a borrowed gun model. */
+const launcherOf = (weapon: string): THREE.Group | null =>
+  weapon === 'rocket' || weapon === 'cluster' ? buildLauncher(weapon, 1.1) : null;
 
 /** Small pictures for the menus, rendered once from the game's own models. */
 export interface Look {
@@ -30,13 +35,13 @@ async function draw(look: Look): Promise<string> {
   const model = look.tool
     ? await loadModel(`hw_tool_${look.tool}_icon`, undefined, look.paint ?? { HW_PaintTint: '#ff7924' })
     : look.weapon
-    ? await loadModel(`${WEAPON_MODELS[look.weapon]}_icon`, undefined, look.paint ?? { HW_PaintTint: '#ff7924' })
+    ? (launcherOf(look.weapon) ?? (await loadModel(`${WEAPON_MODELS[look.weapon]}_icon`, undefined, look.paint ?? { HW_PaintTint: '#ff7924' })))
     : look.grenade
       ? await loadModel(GRENADES[look.grenade].model, undefined, look.paint)
       : await loadModel(`hw_char_${look.helmet ?? 'striker'}`, undefined, look.paint);
   const holder = new THREE.Group().add(model);
   if (look.holding) {
-    const gun = await loadModel(WEAPON_MODELS[look.holding], '#ff7924', look.gunPaint);
+    const gun = launcherOf(look.holding) ?? (await loadModel(WEAPON_MODELS[look.holding], '#ff7924', look.gunPaint));
     const side = (look.turn ?? -0.42) > 0 ? -1 : 1;
     gun.position.set(0.2 * side, -0.52, 0.84);
     gun.rotation.set(0.06, 0.82 * side, 0);
