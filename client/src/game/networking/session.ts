@@ -122,8 +122,11 @@ export class Session {
 
   private drop(): void {
     clearInterval(this.watch);
+    if (this.pings) clearInterval(this.pings);
     this.link?.close();
     this.link = null;
+    // No connection, no ping to show.
+    ping.ms = null;
   }
 
   /** Tries each server in turn until one lets you in. */
