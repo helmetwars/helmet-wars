@@ -59,7 +59,7 @@ const BINDABLE: [string, string][] = [
   ['forward', 'Forward'], ['back', 'Back'], ['left', 'Left'], ['right', 'Right'], ['jump', 'Jump'], ['aim', 'Aim'],
   ['slide', 'Slide / hold breath'], ['interact', 'Interact / zipline'], ['fire', 'Shoot'], ['reload', 'Reload'],
   ['weapon1', 'Weapon 1'], ['weapon2', 'Weapon 2'], ['weapon3', 'Weapon 3'], ['grenade', 'Grenade'],
-  ['emote', 'Emote'], ['melee', 'Tool swing'], ['ability', 'Helmet ability'],
+  ['emote', 'Emote'], ['melee', 'Tool swing'], ['ability', 'Helmet ability'], ['decoy', 'Decoy'],
 ];
 
 /** Pretty name for a key code, e.g. KeyW → W, Space → Space. */
