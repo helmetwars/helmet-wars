@@ -53,5 +53,10 @@ begin
 end;
 $$;
 
+-- 4. Security. Postgres lets anyone call a new function unless it is revoked. Results from the browser
+--    go through submit_result only. record_result is for the server (secret key) only, so that nobody
+--    can add results to a name with the public key. Renaming is server-only, as above.
+revoke execute on function public.record_result(text, boolean, int, int, int) from public, anon, authenticated;
+grant execute on function public.record_result(text, boolean, int, int, int) to service_role;
 revoke execute on function public.rename_player(text, text) from public, anon, authenticated;
 grant execute on function public.rename_player(text, text) to service_role;
