@@ -53,9 +53,11 @@ export function buildLauncher(variant: 'rocket' | 'cluster', muzzle: number): TH
   // Front foregrip.
   box(0.1, 0.2, 0.14, muzzle - 0.28, -0.22, trim);
   // Rear box (the loader), a bulky block at the back.
-  box(0.34, 0.36, 0.3, muzzle - 1.22, 0.02, trim);
+  // Pushed well back and kept small, so it does not cover the view when you aim down the sight.
+  box(0.26, 0.26, 0.24, muzzle - 1.6, -0.02, trim);
   // Side sight and a top rail.
   box(0.06, 0.12, 0.22, muzzle - 0.62, 0.2, trim);
   box(0.05, 0.03, 0.9, muzzle - 0.72, 0.19, trim);
+  // Keep the view clear: the sight stands above the barrel.
   return group;
 }

@@ -114,7 +114,7 @@ export function LockerPage(props: MenuProps) {
               key={id}
               className="tile gun"
               aria-pressed={settings.loadout[slot] === id}
-              title={`${WEAPONS[id].name}: ${hitsToKill(WEAPONS[id])} hits to eliminate, key ${slot + 1}`}
+              title={`${WEAPONS[id].name}: ${WEAPONS[id].category === 'rpg' ? 'one rocket blast' : `${hitsToKill(WEAPONS[id])} hits to eliminate`}, key ${slot + 1}`}
               onClick={() => change({ loadout: settings.loadout.map((now, i) => (i === slot ? id : now)) })}
             >
               <Picture look={{ weapon: id, paint }} />
