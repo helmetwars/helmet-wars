@@ -347,9 +347,13 @@ export function fireShot(
   const pellets: ShotPellet[] = [];
   const victims = new Map<string, { damage: number; crit: boolean }>();
   const targets = new Map<DestructibleState, number>();
+  // A shot is not stopped by the platform the shooter or the target is standing on: that is their footing, not cover.
+  const standsOn = (solid: Solid, p: Vec3) =>
+    solid.kind !== 'ground' && Math.abs(solid.max.y - p.y) < 0.2 && p.x >= solid.min.x - 0.5 && p.x <= solid.max.x + 0.5 && p.z >= solid.min.z - 0.5 && p.z <= solid.max.z + 0.5;
+  const world = solids.filter((solid) => !standsOn(solid, feet) && !opponents.some((o) => standsOn(solid, o.position)));
   for (let i = 0; i < w.pellets; i++) {
     const direction = spreadDirection(dir, spread, rng);
-    const wall = raycastWorld(solids, eye, direction, w.range);
+    const wall = raycastWorld(world, eye, direction, w.range);
     let reach: number = wall?.distance ?? w.range;
     let normal = wall?.normal ?? vec3();
     let target: DestructibleState | null = null;
