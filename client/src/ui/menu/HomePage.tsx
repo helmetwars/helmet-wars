@@ -1,11 +1,11 @@
-import { ABILITIES, COSMETICS, HELMETS, PASS_REWARDS, QUESTS, XP_PER_LEVEL, cosmetic, questClaimed, type HelmetId, type ModeId } from '@helmet-wars/shared';
+import { ABILITIES, COSMETICS, HELMETS, QUESTS, questClaimed, type HelmetId, type ModeId } from '@helmet-wars/shared';
 import { useEffect, useState } from 'react';
-import { claimDaily, levelOf } from '../../game/core/progress';
+import { claimDaily } from '../../game/core/progress';
 import { recommend } from '../../game/core/recommend';
 import { Icon } from '../icons';
 import { AdminPanel } from './AdminPanel';
 import { QuickMaps } from './QuickMaps';
-import { Bar, Currency, ItemArt, Panel, Picture, RewardArt, equip, owns, rewardName, type MenuProps } from './common';
+import { Bar, Currency, Panel, Picture, type MenuProps } from './common';
 
 function untilMidnight(): string {
   const now = new Date();
@@ -42,15 +42,7 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
   }, []);
   /** Quick play is asking which map. */
   const [choosing, setChoosing] = useState(false);
-  const { level, xp } = levelOf(profile);
   const { wallet } = profile;
-  const rewards = PASS_REWARDS.map((reward, i) => ({ reward, level: i + 1 }))
-    .filter((r) => !wallet.claimedLevels.includes(r.level))
-    .slice(0, 4);
-  const helmets = COSMETICS.filter((c) => c.type === 'helmet');
-  const mine = helmets.filter((c) => owns(wallet, c.id));
-  // The one you wear comes first.
-  const shown = [...mine].sort((a, b) => Number(b.helmet === settings.helmet) - Number(a.helmet === settings.helmet)).slice(0, 3);
   const start = (mode: ModeId) => {
     change({ mode });
     play(true);
@@ -215,58 +207,6 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
       </div>
 
       <div className="shelf">
-        <Panel icon="ticket" title="Battle pass" className="pass" action={<em className="season display">Season 1</em>}>
-          <div className="pass-level">
-            <strong className="display">Lv. {level}</strong>
-            <span>
-              {xp.toLocaleString('en')} / {XP_PER_LEVEL.toLocaleString('en')} XP
-            </span>
-            <Bar value={xp} max={XP_PER_LEVEL} />
-          </div>
-          <div className="prize">
-            <Picture look={{ helmet: 'astro', paint: cosmetic('skin:void-walker')?.paint }} />
-          </div>
-          <h3 className="display">Featured rewards</h3>
-          <div className="rewards">
-            {rewards.map((r) => (
-              <button key={r.level} className={r.level <= level ? 'ready' : ''} title={`Level ${r.level}: ${rewardName(r.reward)}`} onClick={() => open('pass')}>
-                <RewardArt reward={r.reward} />
-                <em>{r.level}</em>
-              </button>
-            ))}
-          </div>
-        </Panel>
-        <Panel icon="shop" title="Shop" className="store" action={<button className="view display" onClick={() => open('shop')}>View shop →</button>}>
-          <h3 className="display">Featured skins</h3>
-          <div className="offers">
-            {featured((id) => owns(wallet, id), 3).map((item, i) => (
-              <button key={item.id} className="offer-card" onClick={() => open('shop')}>
-                {i === 0 && <em className="display">New!</em>}
-                <ItemArt item={item} />
-                <span>{item.name}</span>
-                <b>
-                  <Currency kind={item.price!.currency} /> {item.price!.amount.toLocaleString('en')}
-                </b>
-              </button>
-            ))}
-          </div>
-        </Panel>
-        <Panel icon="locker" title="Locker" className="wardrobe" action={<button className="view display" onClick={() => open('locker')}>View locker →</button>}>
-          <h3 className="display">
-            Your helmets ({mine.length}/{helmets.length})
-          </h3>
-          <div className="mine">
-            {shown.map((item) => (
-              <button key={item.id} aria-pressed={settings.helmet === item.helmet} title={item.name} onClick={() => change(equip(settings, item))}>
-                <Picture look={{ helmet: item.helmet, paint: cosmetic(settings.skins[item.helmet!] ?? '')?.paint }} />
-              </button>
-            ))}
-            <button className="more" onClick={() => open('locker')}>
-              <Icon name="lock" />
-              <span>+{helmets.length - shown.length}</span>
-            </button>
-          </div>
-        </Panel>
       </div>
     </>
   );

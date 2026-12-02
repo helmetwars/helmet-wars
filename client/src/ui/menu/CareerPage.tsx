@@ -46,7 +46,7 @@ export function CareerPage({ settings, change, profile, open }: MenuProps) {
           {editing ? (
             <input
               autoFocus
-              maxLength={16}
+              maxLength={32}
               defaultValue={settings.name}
               aria-label="Display name"
               onBlur={(e) => {

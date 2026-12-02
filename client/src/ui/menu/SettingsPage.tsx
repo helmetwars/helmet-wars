@@ -141,7 +141,7 @@ function Account({ settings, change }: Props) {
     <Panel icon="person" title="Account">
       <label className="name">
         Display name
-        <input maxLength={16} defaultValue={settings.name} key={settings.name} onBlur={(e) => change({ name: e.target.value.trim() || 'Player' })} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+        <input maxLength={32} defaultValue={settings.name} key={settings.name} onBlur={(e) => change({ name: e.target.value.trim() || 'Player' })} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
       </label>
       <button className="flat" disabled>
         <Icon name="lock" /> Sign in <Soon />

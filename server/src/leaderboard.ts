@@ -30,7 +30,7 @@ export async function recordResults(results: Result[]): Promise<void> {
       const response = await fetch(`${URL_BASE}/rest/v1/rpc/record_result`, {
         method: 'POST',
         headers: { apikey: KEY, authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ p_name: r.name.slice(0, 16), p_won: r.won, p_kills: r.kills, p_deaths: r.deaths }),
+        body: JSON.stringify({ p_name: r.name.slice(0, 32), p_won: r.won, p_kills: r.kills, p_deaths: r.deaths }),
         signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) console.warn(`Leaderboard update failed: HTTP ${response.status}`);

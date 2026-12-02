@@ -12,6 +12,6 @@ const whole = (n: number) => (Number.isFinite(n) ? Math.min(MAX_PER_MATCH, Math.
 
 /** Trims the name, drops anything that is not a printable character, and caps every number. */
 export function cleanSubmission(raw: Submission): Submission {
-  const name = raw.name.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 16) || 'Player';
+  const name = raw.name.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 32) || 'Player';
   return { name, won: !!raw.won, kills: whole(raw.kills), deaths: whole(raw.deaths) };
 }

@@ -4,7 +4,7 @@
  */
 
 /** Rude words, written in their plain form. Checked after the tricks below are undone. */
-const BLOCKED = ['fuck', 'shit', 'bitch', 'cunt', 'nigger', 'nigga', 'faggot', 'fag', 'retard', 'rape', 'nazi', 'hitler', 'porn', 'dick', 'pussy', 'whore', 'slut', 'bastard', 'kike'];
+const BLOCKED = ['fuck', 'fck', 'shit', 'bitch', 'btch', 'cunt', 'nigger', 'nigga', 'faggot', 'fag', 'retard', 'rape', 'rapist', 'nazi', 'hitler', 'porn', 'dick', 'cock', 'pussy', 'whore', 'slut', 'bastard', 'kike', 'spic', 'chink', 'gook', 'wetback', 'tranny', 'dyke', 'twat', 'wank', 'prick', 'jizz', 'anus', 'boob', 'tits', 'penis', 'vagina', 'nude', 'nsfw', 'hentai', 'molest', 'pedo', 'pedophile', 'incest', 'terrorist', 'jihad', 'kys', 'stfu', 'gtfo', 'dumbass', 'asshole', 'arsehole', 'motherfucker', 'bullshit', 'cocksucker', 'dildo', 'dipshit', 'shitface'];
 
 /** Digits and symbols that stand in for letters. */
 const LOOKALIKES: [RegExp, string][] = [
@@ -38,8 +38,8 @@ export function isNameAllowed(name: string): boolean {
   return !BLOCKED.some((word) => text.includes(plain(word)));
 }
 
-/** The name as it will be kept: trimmed, cut to 16 letters, with markup removed. Falls back to 'Player'. */
+/** The name as it will be kept: trimmed, cut to 32 letters, with markup removed. Falls back to 'Player'. */
 export function cleanName(name: string): string {
-  const kept = (typeof name === 'string' ? name : '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 16);
+  const kept = (typeof name === 'string' ? name : '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 32);
   return kept && isNameAllowed(kept) ? kept : 'Player';
 }

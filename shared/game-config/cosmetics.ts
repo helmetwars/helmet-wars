@@ -398,9 +398,9 @@ export const EXCHANGES: readonly { id: string; pay: Price; get: Price }[] = [
   { id: 'coins-small', pay: gems(50), get: coins(400) },
   { id: 'coins-medium', pay: gems(200), get: coins(1800) },
   { id: 'coins-large', pay: gems(500), get: coins(5000) },
-  { id: 'gems-small', pay: coins(1000), get: gems(80) },
-  { id: 'gems-medium', pay: coins(5000), get: gems(450) },
-  { id: 'gems-large', pay: coins(12000), get: gems(1150) },
+  { id: 'gems-small', pay: coins(1000), get: gems(100) },
+  { id: 'gems-medium', pay: coins(5000), get: gems(500) },
+  { id: 'gems-large', pay: coins(12000), get: gems(1200) },
 ];
 
 /** Free once a day. */

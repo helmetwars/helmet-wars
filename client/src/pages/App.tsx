@@ -348,6 +348,7 @@ export function App() {
       {problem && phase !== 'playing' && <p className="problem">{problem}</p>}
       {phase === 'playing' && hud && <Hud hud={hud} />}
       {TOUCH && phase === 'playing' && hud && game.current && <TouchControls input={game.current.input} hud={hud} pause={pause} />}
+      {phase === 'playing' && hurt && <div key={`edge-${hurt.id}`} className="hurt-edge" />}
       {phase === 'playing' && hurt && (
         <div key={hurt.id} className="hurt" style={{ rotate: `${hurt.angle}rad` }}>
           <i />
