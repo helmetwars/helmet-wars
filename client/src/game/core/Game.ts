@@ -1405,7 +1405,9 @@ export class Game {
     this.last = time;
     this.blindOverlay(this.battle?.you.blind ?? 0);
 
-    sound.music(this.menu || this.battle?.match.ended ? 'off' : 'match');
+    // Lobby: a placeholder menu loop. Silent while a match is live behind the menu.
+    const live = !!this.battle && !this.battle.match.ended;
+    sound.music(this.menu ? (live ? 'off' : 'menu') : this.battle?.match.ended ? 'off' : 'match');
     // An online match carries on while your menu is open.
     const running = !this.menu && (!this.paused || !!this.online);
     if (running) {
