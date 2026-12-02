@@ -18,7 +18,7 @@ export async function submitResult(raw: Submission): Promise<void> {
     await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_result`, {
       method: 'POST',
       headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${SUPABASE_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ p_name: r.name, p_won: r.won, p_kills: r.kills, p_deaths: r.deaths, p_seconds: r.seconds }),
+      body: JSON.stringify({ p_name: r.name, p_won: r.won, p_kills: r.kills, p_deaths: r.deaths }),
       signal: AbortSignal.timeout(8000),
     });
   } catch {

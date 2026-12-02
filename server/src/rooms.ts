@@ -241,7 +241,7 @@ export class Rooms {
     for (const e of room.events) if (e.kind === 'match' && e.event.type === 'ended') winners = e.event.winnerIds;
     const results = [...room.members.values()].flatMap((m) => {
       const p = arena.match.players.get(m.id);
-      return p ? [{ name: m.profile.name, won: winners.includes(m.id), kills: p.kills, deaths: p.deaths, seconds: Math.round(arena.match.config.durationSeconds - arena.match.timeLeft) }] : [];
+      return p ? [{ name: m.profile.name, won: winners.includes(m.id), kills: p.kills, deaths: p.deaths }] : [];
     });
     void recordResults(results);
   }
