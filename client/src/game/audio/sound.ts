@@ -34,7 +34,7 @@ export class Sound {
   private tunes!: GainNode;
   private volumes: Volumes = { master: 0.8, music: 0.4, effects: 0.8 };
   private listener: Place & { yaw: number } = { x: 0, y: 0, z: 0, yaw: 0 };
-  private mood: 'match' | 'off' = 'off';
+  private mood: Mood | 'off' = 'off';
   /** On the home screen nothing is heard. */
   private muted = true;
   /** The loop now playing. */
@@ -130,7 +130,8 @@ export class Sound {
     this.muted = muted;
   }
 
-  music(mood: 'match' | 'off'): void {
+  /** 'menu' is a placeholder lobby loop (the owner's real track is not chosen yet). */
+  music(mood: Mood | 'off'): void {
     if (mood === this.mood) return;
     this.mood = mood;
     this.play();
