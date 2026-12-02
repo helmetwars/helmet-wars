@@ -77,7 +77,26 @@ export class Opponents {
       if (view.worn !== wanted) {
         view.worn = wanted;
         loadKit(helmet, look?.skin, look?.wrap, {}, look?.tool).then(
-          (kit) => view.worn === wanted && view.model.setKit(kit, weapon),
+          (kit) => {
+            if (view.worn !== wanted) return;
+            view.model.setKit(kit, weapon);
+            // A decoy is a grey copy: its own material copies, so no one else's look changes.
+            if (p.id.startsWith('decoy-')) {
+              view.model.root.traverse((node) => {
+                const mesh = node as THREE.Mesh;
+                if (!mesh.isMesh) return;
+                const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+                const grey = mats.map((m) => {
+                  const copy = m.clone();
+                  if ('color' in copy) (copy as THREE.MeshStandardMaterial).color.lerp(new THREE.Color('#8a94a6'), 0.7);
+                  copy.transparent = true;
+                  copy.opacity = 0.8;
+                  return copy;
+                });
+                mesh.material = Array.isArray(mesh.material) ? grey : grey[0]!;
+              });
+            }
+          },
           (error) => console.warn(`Could not load the ${helmet} helmet:`, error),
         );
       }
