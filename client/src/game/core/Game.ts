@@ -598,6 +598,7 @@ export class Game {
     this.battle = match
       ? new Skirmish(this.map, this.practice, {
           mode: this.mode, difficulty, helmet, health, bots, name, seed: Date.now() >>> 0, loadout: this.settings.loadout,
+          minutes: this.settings.matchMinutes,
           invulnerable: isAdmin() && godMode(),
           team: { auto: undefined, blue: 0, red: 1 }[this.settings.team],
         })
