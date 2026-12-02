@@ -22,7 +22,7 @@ export interface ProjectileConfig extends GrenadeConfig {
 export const PROJECTILES: Record<ProjectileKind, ProjectileConfig> = {
   rocket: {
     name: 'Rocket', note: 'Explodes on impact. Splash damage.', model: 'hw_grenade_frag', color: '#ffb02e',
-    fuse: 6, radius: 5, damage: 90, push: 8, smoke: 0, blind: 0,
+    fuse: 6, radius: 8, damage: 70, push: 10, smoke: 0, blind: 0,
     speed: 42, gravity: 0, impact: true, split: 0, splitSpeed: 0,
   },
   cluster: {
