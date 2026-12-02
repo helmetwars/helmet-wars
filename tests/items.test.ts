@@ -70,9 +70,9 @@ describe('items', () => {
     const s = fresh();
     expect(s.carried).toBe(0);
     tick(s, at(s, 'frag').position);
-    expect([s.carriedKind, s.carried]).toEqual(['frag', 2]);
+    expect([s.carriedKind, s.carried]).toEqual(['frag', 3]);
     tick(s, at(s, 'smoke').position);
-    expect([s.carriedKind, s.carried]).toEqual(['smoke', 2]);
+    expect([s.carriedKind, s.carried]).toEqual(['smoke', 3]);
     s.carried = 1;
     tick(s, at(s, 'smoke').position);
     expect(s.carried).toBe(1);
