@@ -1698,7 +1698,8 @@ export class Game {
         name: ABILITIES[this.ability()].name,
         wait: Math.ceil(this.abilityWait()),
         ready: 1 - this.abilityWait() / ABILITIES[this.ability()].cooldown,
-        active: this.battle?.you.cloak ? 'Cloaked' : this.battle?.you.guard ? `Shield ${Math.ceil(this.battle.you.guard)}` : s.slow > 0 ? 'Slowed' : '',
+        // Each active effect counts down in seconds, so you can see how long it lasts.
+        active: this.battle?.you.cloak ? `Cloaked ${Math.ceil(this.battle.you.cloak)}s` : this.battle?.you.guard ? `Shield ${Math.ceil(this.battle.you.guard)}` : s.slow > 0 ? `Slowed ${Math.ceil(s.slow)}s` : '',
       },
       name: this.settings.name,
       toolsOnly: this.battle?.match.config.rules === 'tools',
