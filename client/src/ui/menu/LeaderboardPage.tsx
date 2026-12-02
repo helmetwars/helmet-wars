@@ -72,9 +72,15 @@ export function LeaderboardPage(_props: MenuProps) {
         )}
       </Panel>
       {picked && (
-        <Panel icon="person" title={picked.name} action={<button className="view display" onClick={() => setPicked(null)}>Close</button>}>
-          <CareerTiles row={picked} />
-        </Panel>
+        <div className="closer career-closer" onClick={() => setPicked(null)}>
+          <div className="panel career-card" role="dialog" aria-label={`Career of ${picked.name}`} onClick={(e) => e.stopPropagation()}>
+            <button className="shut" aria-label="Close" onClick={() => setPicked(null)}>
+              ✕
+            </button>
+            <h2 className="display career-name">{picked.name}</h2>
+            <CareerTiles row={picked} />
+          </div>
+        </div>
       )}
     </div>
   );
