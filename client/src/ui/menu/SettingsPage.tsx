@@ -26,11 +26,18 @@ type Props = Pick<MenuProps, 'settings' | 'change'>;
 
 /** Redeem codes and the admin code, in one place: a code is typed here, not only in the shop. */
 function Codes({ refresh }: { refresh(): void }) {
+  // Redeeming the admin code switches admin on; the panel re-reads that when this count changes.
+  const [adminVersion, setAdminVersion] = useState(0);
   return (
     <Panel icon="sparkle" title="Codes">
       <p className="status">Type a redeem code to unlock an item. Each code works once per browser.</p>
-      <RedeemBox refresh={refresh} />
-      <AdminPanel refresh={refresh} />
+      <RedeemBox
+        refresh={() => {
+          setAdminVersion((v) => v + 1);
+          refresh();
+        }}
+      />
+      <AdminPanel key={adminVersion} refresh={refresh} />
     </Panel>
   );
 }
