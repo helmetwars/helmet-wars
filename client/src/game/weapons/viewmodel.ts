@@ -34,6 +34,9 @@ const SHAPES: Record<WeaponId, { muzzle: number; bore: number; sight: number; ki
   thumper: { muzzle: 0.65, bore: 0.04, sight: 0.165, kick: 1.1 },
   buzzsaw: { muzzle: 0.84, bore: 0, sight: 0.215, kick: 0.35 },
   cannon: { muzzle: 0.45, bore: 0.07, sight: 0.157, kick: 1.8 },
+  // Placeholder heavy pistols: shaped like the revolver and the sidearm.
+  deadeye: { muzzle: 0.45, bore: 0.07, sight: 0.157, kick: 1.8 },
+  vanguard: { muzzle: 0.35, bore: 0.05, sight: 0.128, kick: 1.3 },
   // Placeholder RPG shapes: the rocket and cluster reuse the Longshot and Thumper models.
   rocket: { muzzle: 1.1, bore: 0.035, sight: 0.2, kick: 1.7 },
   cluster: { muzzle: 0.65, bore: 0.04, sight: 0.165, kick: 1.1 },

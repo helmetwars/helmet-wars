@@ -77,6 +77,8 @@ const GUNS: Record<WeaponId, Gun> = {
   whisper: { crack: 0.003, snap: 0.25, roar: 1500, burn: 0.03, thump: 135, hold: 0.03, weight: 0.45, tail: 0.14, echo: 0.04, drive: 1.3, action: 0.032, loud: 0.34 },
   thumper: { crack: 0.01, snap: 0.9, roar: 3600, burn: 0.085, thump: 90, hold: 0.12, weight: 1.15, tail: 0.7, echo: 0.24, drive: 3.1, action: 0.16, loud: 0.9 },
   buzzsaw: { crack: 0.004, snap: 0.9, roar: 6000, burn: 0.022, thump: 150, hold: 0.032, weight: 0.55, tail: 0.28, echo: 0.12, drive: 2.5, action: 0.028, loud: 0.58 },
+  deadeye: { crack: 0.014, snap: 1.2, roar: 3000, burn: 0.14, thump: 75, hold: 0.22, weight: 1.1, tail: 1.1, echo: 0.36, drive: 3, action: 0.3, loud: 1 },
+  vanguard: { crack: 0.006, snap: 1, roar: 5600, burn: 0.034, thump: 160, hold: 0.045, weight: 0.65, tail: 0.38, echo: 0.16, drive: 2.3, action: 0.05, loud: 0.66 },
   cannon: { crack: 0.012, snap: 1.1, roar: 3400, burn: 0.13, thump: 70, hold: 0.2, weight: 1.35, tail: 1.2, echo: 0.34, drive: 3.5, action: 0.3, loud: 1 },
 };
 

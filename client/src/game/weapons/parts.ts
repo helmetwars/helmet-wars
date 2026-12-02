@@ -40,6 +40,8 @@ export const PARTS: Record<WeaponId, PartSpec[]> = {
   // Placeholder RPG parts: none, until the RPG models exist.
   rocket: [],
   cluster: [],
+  deadeye: [{ kind: 'cylinder', x: [-0.07, 0.07], y: [-0.08, 0.04], z: [-0.025, 0.115], length: 0.2 }],
+  vanguard: [{ kind: 'magazine', x: [-0.02, 0.02], y: [0.1, 0.23], z: [-0.35, -0.255] }],
   cannon: [{ kind: 'cylinder', x: [-0.07, 0.07], y: [-0.08, 0.04], z: [-0.025, 0.115], length: 0.2 }],
 };
 
