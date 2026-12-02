@@ -53,7 +53,9 @@ export function findZipRide(lines: ZipLine[], feet: Vec3, yaw = 0, solids: Solid
 /** Where the rider's feet are: a straight run, lifted clear of railings except right at the ends. */
 export function zipPosition(ride: ZipRide): Vec3 {
   const t = ride.progress;
-  const lift = 1.5 * clamp(Math.min(t, 1 - t) * 14, 0, 1);
+  // Launch: a short rise as you leave the start, then the ride down the cable.
+  const launch = t < 0.2 ? 0.9 * Math.sin((Math.PI * t) / 0.2) : 0;
+  const lift = 1.5 * clamp(Math.min(t, 1 - t) * 14, 0, 1) + launch;
   const swing = ride.grab ? ride.grab.left / R.zipGrabTime : 0;
   const off = ride.grab?.offset ?? vec3();
   return vec3(
