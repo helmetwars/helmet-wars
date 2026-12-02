@@ -2,7 +2,7 @@
  * The first lesson: one thing at a time, in practice, each step finished by doing it. This only
  * watches what you do; it changes nothing about the game.
  */
-export type Deed = 'look' | 'move' | 'jump' | 'slide' | 'aim' | 'shoot' | 'reload' | 'switch' | 'swing' | 'ability' | 'break' | 'pad' | 'grenade' | 'decoy' | 'emote' | 'airdrop';
+export type Deed = 'look' | 'move' | 'jump' | 'slide' | 'aim' | 'shoot' | 'reload' | 'switch' | 'swing' | 'ability' | 'break' | 'pad' | 'grenade' | 'decoy' | 'emote' | 'airdrop' | 'read';
 
 interface Step {
   deed: Deed;
@@ -30,6 +30,8 @@ export const LESSON: readonly Step[] = [
   { deed: 'decoy', need: 1, title: 'Decoy', text: 'Press H. A grey copy of you wanders for 8 seconds and draws fire. It cannot shoot.', touch: 'Tap Decoy to put one out.' },
   { deed: 'emote', need: 1, title: 'Emote', text: 'Press B to wave. Everyone can see it.', touch: 'Tap Emote.' },
   { deed: 'airdrop', need: 1, title: 'Airdrops', text: 'A box lands on the map every minute. Walk to it and press E for one of three strong guns.', touch: 'Walk to the box and tap Interact.' },
+  { deed: 'read', need: 6, title: 'Teams', text: 'In team battle, blue and red are the two sides. Teammates cannot hurt each other, and a blue or red ring shows whose side someone is on.', touch: 'Blue and red rings show the sides. Teammates cannot hurt each other.' },
+  { deed: 'read', need: 6, title: 'Leaderboard', text: 'Every finished match counts. Tap a name on the leaderboard to see that player\'s career.', touch: 'Tap a name on the leaderboard to see that career.' },
   { deed: 'pad', need: 1, title: 'Jump pad', text: 'Run onto a blue pad. It flings you the way you are moving.', touch: 'Run onto a blue pad. It flings you the way you are moving.' },
 ];
 
