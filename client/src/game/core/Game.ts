@@ -601,6 +601,7 @@ export class Game {
       ? new Skirmish(this.map, this.practice, {
           mode: this.mode, difficulty, helmet, health, bots, name, seed: Date.now() >>> 0, loadout: this.settings.loadout,
           minutes: this.settings.matchMinutes,
+          helmetDrops: this.settings.helmetDrops,
           invulnerable: isAdmin() && godMode(),
           team: { auto: undefined, blue: 0, red: 1 }[this.settings.team],
         })
@@ -1090,8 +1091,11 @@ export class Game {
       // Offline, the bots are in the match: a blast hurts them too.
       const match = this.battle?.match;
       if (match && !this.online) {
+        const thrower = match.players.get(blast.owner);
         for (const p of [...match.players.values()]) {
           if (!p.alive || p.id === YOU) continue;
+          // A teammate is not hurt by a blast.
+          if (thrower && blast.owner !== p.id && match.allies(thrower, p)) continue;
           const hit = blastEffect(this.map.solids, blast, p.move.position);
           if (hit.damage > 0) this.react(match.damage(blast.owner, p.id, hit.damage));
         }

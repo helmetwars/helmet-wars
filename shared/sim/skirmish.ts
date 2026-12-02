@@ -54,6 +54,8 @@ export class Skirmish {
       config?: MatchConfig;
       /** How long the match runs, in minutes. Left out, the mode's length. */
       minutes?: number;
+      /** Whether a dead player's helmet can be picked up. Left out, it can. */
+      helmetDrops?: boolean;
       /** The weapons you chose. */
       loadout?: readonly WeaponId[];
     },
@@ -62,7 +64,7 @@ export class Skirmish {
     const recovery = HEALTH_MODES[options.health ?? 'recover'].recovery;
     const mode = MODES[options.mode ?? 'ffa'];
     const base = options.config ?? BOT_BATTLE;
-    const config = options.minutes ? { ...base, durationSeconds: options.minutes * 60 } : base;
+    const config = { ...(options.minutes ? { ...base, durationSeconds: options.minutes * 60 } : base), helmetDrops: options.helmetDrops !== false };
     const scoreLimit = options.config ? config.scoreLimit : mode.scoreLimit;
     this.match = new Match(map, { ...config, scoreLimit, recovery, rules: mode.rules, botDamage: DIFFICULTIES[options.difficulty].damageToPeople }, seed);
     this.rng = createRng(seed * 31 + 7);

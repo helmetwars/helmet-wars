@@ -4,6 +4,8 @@ export const NO_KILL_LIMIT = 9999;
 
 export interface MatchConfig {
   durationSeconds: number;
+  /** Dead players leave their helmet on the ground. Off: nothing to take. */
+  helmetDrops?: boolean;
   scoreLimit: number;
   maxHealth: number;
   respawnDelay: number;

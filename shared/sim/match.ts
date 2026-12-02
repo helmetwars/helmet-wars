@@ -521,7 +521,7 @@ export class Match {
     }
     events.push({ type: 'eliminated', attackerId: attacker?.id ?? null, victimId: victim.id, weapon, crit });
     // The helmet stays behind. The Overlord's is not for taking.
-    if (victim.id !== this.objective.boss && this.config.rules !== 'boss') {
+    if (victim.id !== this.objective.boss && this.config.rules !== 'boss' && this.config.helmetDrops !== false) {
       this.drops.push({ id: ++this.dropped, helmet: victim.helmet, owner: victim.id, position: { ...victim.move.position }, ttl: OBJECTIVES.stealSeconds });
     }
   }

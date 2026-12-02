@@ -605,8 +605,11 @@ export class Arena {
       .map((p) => ({ id: p.id, position: vec3(p.move.position.x, p.move.position.y + 0.9, p.move.position.z) }));
     for (const blast of stepGrenades(this.world, this.map.solids, TICK_DT, targets)) {
       this.events.push({ kind: 'blast', blast });
+      const thrower = this.match.players.get(blast.owner);
       for (const p of [...this.match.players.values()]) {
         if (!p.alive) continue;
+        // A teammate is not hurt by someone else's blast.
+        if (thrower && p.id !== blast.owner && this.match.allies(thrower, p)) continue;
         const effect = blastEffect(this.map.solids, blast, p.move.position);
         if (effect.damage > 0) this.damage(blast.owner, p.id, effect.damage);
         if (!effect.push) continue;
