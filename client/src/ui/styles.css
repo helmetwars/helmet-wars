@@ -1420,3 +1420,12 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .versions .changes li { grid-template-columns: 110px minmax(0, 1fr) auto; padding: 12px 16px; border-radius: 12px; background: linear-gradient(90deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03)); border: 1px solid rgb(255 255 255 / 0.06); }
 .versions .change-date { display: inline-flex; justify-content: center; padding: 4px 8px; border-radius: 7px; background: rgb(255 192 46 / 0.14); color: #ffc02e; font-weight: 700; font-size: 12px; }
 .versions .change-title { font-size: 16px; }
+
+/* No boxes: the leaderboard and Versions sit open on the background, with a plain heading. */
+.lb-section, .versions-section { display: grid; gap: 12px; padding: 0; background: none; border: 0; box-shadow: none; }
+.lb-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lb-title h2, .versions-title { font-size: 26px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; margin: 0; text-shadow: 0 2px 10px rgb(0 0 0 / 0.6); }
+.lb-title h2 .icon, .versions-title .icon { color: var(--orange); }
+.leaderboard .lb-row, .versions .changes li { backdrop-filter: none; }
+.versions .changes { background: none; }
+.versions .changes li { background: rgb(12 14 24 / 0.55); }

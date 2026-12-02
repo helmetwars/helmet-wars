@@ -1,6 +1,5 @@
 import versions from '../../data/versions.json';
 import { Icon } from '../icons';
-import { Panel } from './common';
 
 interface Entry {
   hash: string;
@@ -20,7 +19,8 @@ export function VersionsPage() {
         <h1 className="display">Versions</h1>
       </header>
       <p className="board-note">Every change to the game, newest first. {entries.length} so far.</p>
-      <Panel icon="calendar" title="Changes">
+      <section className="versions-section">
+        <h2 className="display versions-title">Changes</h2>
         <ol className="changes">
           {entries.map((entry) => (
             <li key={entry.hash}>
@@ -34,7 +34,7 @@ export function VersionsPage() {
             </li>
           ))}
         </ol>
-      </Panel>
+      </section>
     </div>
   );
 }
