@@ -1,4 +1,4 @@
-import { XP_PER_LEVEL, cosmetic } from '@helmet-wars/shared';
+import { XP_PER_LEVEL, cosmetic, isNameAllowed } from '@helmet-wars/shared';
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { levelOf } from '../../game/core/progress';
 import type { HeroPlace } from '../../game/player/menuHero';
@@ -64,6 +64,11 @@ export function Menu(props: MenuProps & { tab: Tab; place(place: HeroPlace | nul
   return (
     <>
       <div className={`shade on-${tab}`} />
+      {!isNameAllowed(settings.name) && (
+        <button className="flag-banner display" onClick={() => open('settings')}>
+          Your name was flagged, change it →
+        </button>
+      )}
       <nav className="nav">
         <button className="logo" onClick={() => open('home')}>
           <img src={`${import.meta.env.BASE_URL}ui/logo.png`} alt="Helmet Wars" draggable={false} />

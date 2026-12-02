@@ -920,7 +920,6 @@ export class Game {
     for (const blast of news.blasts) this.showBlast(blast);
     if (news.push && !this.down) this.shove(news.push);
     this.handle(news.practice.filter((e) => e.type !== 'eliminated'), 'an exploding barrel', true);
-    if (news.practice.some((e) => e.type === 'eliminated') && !this.down) this.fall({ by: 'an exploding barrel', helmet: this.settings.helmet });
     this.react(news.match);
   }
 

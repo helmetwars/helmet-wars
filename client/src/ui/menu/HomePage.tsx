@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { claimDaily } from '../../game/core/progress';
 import { recommend } from '../../game/core/recommend';
 import { Icon } from '../icons';
-import { AdminPanel } from './AdminPanel';
 import { QuickMaps } from './QuickMaps';
 import { Bar, Currency, Panel, Picture, type MenuProps } from './common';
 
@@ -146,7 +145,6 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
       </button>
 
       <div className="side">
-        <AdminPanel refresh={refresh} />
         <Panel icon="bolt" title="Recommended" className="tips">
           {recommend(profile, 0).map((tip) => (
             <button key={tip.text} className="tip" onClick={() => open(tip.target)}>
