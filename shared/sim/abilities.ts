@@ -50,6 +50,8 @@ export function useAbility(match: Match, p: PlayerState): MatchEvent | null {
       if (other === p || !other.alive || match.allies(p, other)) continue;
       if (distance(p.move.position, other.move.position) <= R.shockRadius && hasLineOfSight(match.solids, chest(p), chest(other))) {
         other.slow = R.shockSeconds;
+        // The shock hurts too: the damage is handed out with the next tick's events.
+        match.queued.push(...match.damage(p.id, other.id, R.shockDamage));
       }
     }
   }

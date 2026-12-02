@@ -33,6 +33,8 @@ export const ABILITY_RULES = {
   /** A bigger shock box: everyone in it is frozen for two seconds. */
   shockRadius: 14,
   shockSeconds: 2,
+  /** Damage to each player inside the shock box. */
+  shockDamage: 35,
   /** Share of normal speed while shocked: nearly frozen. */
   shockSlow: 0.2,
 } as const;

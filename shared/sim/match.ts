@@ -236,8 +236,11 @@ export class Match {
     return [...this.players.values()].sort((a, b) => main(b) - main(a) || b.kills - a.kills || a.deaths - b.deaths || a.name.localeCompare(b.name));
   }
 
+  /** Events from things done outside a tick (a shock's damage), handed out on the next step. */
+  readonly queued: MatchEvent[] = [];
+
   step(inputs: ReadonlyMap<string, InputCommand>, dt: number): MatchEvent[] {
-    const events: MatchEvent[] = [];
+    const events: MatchEvent[] = this.queued.splice(0, this.queued.length);
     if (this.ended) return events;
 
     // 1. Respawns and movement for everyone, so shots resolve against this tick's positions.
