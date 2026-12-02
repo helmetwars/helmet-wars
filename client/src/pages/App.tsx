@@ -121,7 +121,7 @@ export function App() {
       setProfile(recordResult(finished));
       if (!finished.finished) return;
       // A bot or offline match counts on the leaderboard too, under the name you chose. Admin games do not.
-      if (!isAdmin()) void submitResult({ name: loadSettings().name, won: finished.won, kills: finished.kills, deaths: finished.deaths });
+      if (!isAdmin()) void submitResult({ name: loadSettings().name, won: finished.won, kills: finished.kills, deaths: finished.deaths, seconds: finished.seconds });
       instance.input.enabled = false;
       instance.input.reset();
       setResult(finished);

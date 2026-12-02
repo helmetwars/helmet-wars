@@ -230,6 +230,8 @@ export interface MatchResult {
   /** Damage you dealt to others and took, over the match. */
   dealt: number;
   taken: number;
+  /** Seconds the match has run. */
+  seconds: number;
   shots: number;
   hits: number;
   bestStreak: number;
@@ -721,6 +723,7 @@ export class Game {
       deaths: you.deaths,
       dealt: you.damageDealt,
       taken: you.damageTaken,
+      seconds: Math.round(match.config.durationSeconds - match.timeLeft),
       ...this.tally,
       scores: standings.map((p) => ({ name: p.name, helmet: p.helmet, kills: p.kills, deaths: p.deaths, dealt: p.damageDealt, taken: p.damageTaken, you: p.external })),
       winner: won ? 'Victory' : you.team === null ? `${leader.name} wins` : 'Defeat',
