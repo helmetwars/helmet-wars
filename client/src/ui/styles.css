@@ -1348,7 +1348,7 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .leaderboard .board th:nth-child(2), .leaderboard .board td:nth-child(2) { text-align: left; }
 .leaderboard .board td:nth-child(2) { font-size: 24px; font-weight: 700; }
 .leaderboard .board td:first-child, .leaderboard .board th:first-child { text-align: left; width: 48px; }
-.admin-tiny { position: absolute; right: 12px; bottom: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; opacity: 0.55; z-index: 4; }
+.admin-tiny { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 11px; opacity: 0.55; }
 .admin-tiny:hover { opacity: 1; }
 .admin-tiny.on { flex-wrap: wrap; background: rgb(0 0 0 / 0.5); padding: 4px 6px; border-radius: 6px; }
 .admin-tiny .admin-code { width: 70px; height: 18px; font-size: 11px; border-radius: 4px; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(0 0 0 / 0.4); color: #fff; padding: 0 4px; }
