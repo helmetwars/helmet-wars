@@ -1454,3 +1454,9 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 /* Congrats after a redeem code: it pops in and glows. */
 @keyframes congrats { 0% { opacity: 0; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { transform: scale(1); } }
 .redeem .status.good { animation: congrats 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; color: #ffc02e; text-shadow: 0 0 12px rgb(255 192 46 / 0.7); font-weight: 800; }
+
+/* Pause screen: pick your primary and sidearm without leaving the match. */
+.pause-weapons { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; }
+.pause-weapons > span { font-size: 14px; text-transform: uppercase; color: var(--muted); }
+.pause-weapons > button { padding: 8px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.12); text-align: left; font-weight: 700; }
+.pause-weapons > button[aria-pressed='true'] { border-color: #ffc02e; background: rgb(255 192 46 / 0.18); }

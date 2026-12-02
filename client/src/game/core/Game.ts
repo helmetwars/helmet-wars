@@ -1021,6 +1021,13 @@ export class Game {
     return at;
   }
 
+  /** Puts the weapons chosen in settings in your hands now, offline. */
+  applyLoadout(): void {
+    if (this.online) return;
+    this.practice.weapon = createWeaponState(0, this.settings.loadout);
+    if (this.battle) this.battle.you.chosen = [...this.settings.loadout];
+  }
+
   /** The on-screen emote button: same as pressing the emote key. */
   requestEmote(): void {
     this.emoteRequest = true;
