@@ -430,6 +430,18 @@ export class PracticeView {
     });
   }
 
+  /** A shock's box: a see-through wall of the shock's real radius that flashes out and fades. */
+  shockBox(at: Vec3, color: string, radius: number): void {
+    const material = this.basic(color);
+    material.side = THREE.DoubleSide;
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 3, 56, 1, true), material);
+    wall.position.set(at.x, at.y + 1.5, at.z);
+    this.add(wall, 0.7, (t) => {
+      wall.scale.set(0.85 + 0.15 * Math.min(1, t * 4), 1, 0.85 + 0.15 * Math.min(1, t * 4));
+      material.opacity = (1 - t) * 0.3;
+    });
+  }
+
   /** A piece of a helmet breaking off and falling to the floor it came from. */
   piece(broken: Broken, floor: number): void {
     const falling = shard(broken, floor + 0.08);
