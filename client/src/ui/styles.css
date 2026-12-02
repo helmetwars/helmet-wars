@@ -611,7 +611,7 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .matchbar { position: absolute; left: 50%; top: 12px; translate: -50% 0; display: flex; align-items: center; gap: 18px; padding: 4px 18px; border-radius: 22px; background: rgb(20 23 34 / 0.7); pointer-events: none; }
 .matchbar b { font-size: 24px; font-variant-numeric: tabular-nums; }
 .matchbar em { min-width: 24px; text-align: center; font-style: normal; font-weight: 800; font-size: 24px; }
-.matchbar .ours { color: #ffb04a; }
+.matchbar .ours { color: var(--ours, #ffb04a); }
 .matchbar .theirs { color: #ff6a5a; }
 .feed { position: absolute; right: 12px; top: 12px; display: grid; justify-items: end; gap: 3px; pointer-events: none; }
 .feed li { display: flex; align-items: center; gap: 7px; height: 22px; padding: 0 8px; border-radius: 6px; background: rgb(20 23 34 / 0.62); font-size: 12px; font-weight: 700; }

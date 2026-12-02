@@ -1,8 +1,9 @@
 import { OBJECTIVES, type HelmetId, type Match } from '@helmet-wars/shared';
 import * as THREE from 'three';
 import { loadHelmet } from '../player/helmet';
+import { SIDE_COLORS } from '../core/teams';
 
-const TEAM = ['#2f9bff', '#ff4a3a'];
+const TEAM = SIDE_COLORS;
 
 const glow = (color: string, opacity: number) =>
   new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
