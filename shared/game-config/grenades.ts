@@ -26,7 +26,7 @@ export const GRENADES: Record<GrenadeKind, GrenadeConfig> = {
 };
 
 export const GRENADE_RULES = {
-  perLife: 2,
+  perLife: 3,
   cooldown: 0.8,
   speed: 19,
   /** Extra upward speed, so a level throw still arcs. */

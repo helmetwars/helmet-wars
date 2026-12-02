@@ -1,3 +1,4 @@
+import { buildRocket } from './rocket';
 import { COSMETICS, GRENADES, ITEMS, blastConfig, LOCKS, type Destructible, type GrenadeKind, type ItemKind, type MapDefinition, type PracticeState, type Vec3 } from '@helmet-wars/shared';
 import * as THREE from 'three';
 import type { Broken } from '../player/breakage';
@@ -289,14 +290,17 @@ export class PracticeView {
   private syncGrenades(state: PracticeState): void {
     const flying = new Set(state.grenades.map((g) => g.id));
     for (const g of state.grenades) {
+      // RPG rounds look like rounds: they fly nose first. Grenades tumble.
+      const round = g.kind === 'rocket' || g.kind === 'cluster' || g.kind === 'bomblet';
       let object = this.thrown.get(g.id);
       if (!object) {
-        object = this.models.get(blastConfig(g.kind).model)!.clone();
+        object = round ? buildRocket(g.kind as 'rocket' | 'cluster' | 'bomblet') : this.models.get(blastConfig(g.kind).model)!.clone();
         this.thrown.set(g.id, object);
         this.group.add(object);
       }
       object.position.set(g.position.x, g.position.y, g.position.z);
-      object.rotation.set(this.clock * 7, this.clock * 4, 0);
+      if (round && g.velocity) object.lookAt(g.position.x + g.velocity.x, g.position.y + g.velocity.y, g.position.z + g.velocity.z);
+      else object.rotation.set(this.clock * 7, this.clock * 4, 0);
     }
     for (const [id, object] of this.thrown) {
       if (flying.has(id)) continue;

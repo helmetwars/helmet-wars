@@ -1,59 +1,61 @@
 import * as THREE from 'three';
 
 /**
- * A rocket launcher built in code, so the RPGs look like launchers until real models exist (placeholder).
- * Muzzle toward +Z, the tip at `muzzle` (model units, as viewmodel.ts places it). Cosmetic only.
+ * A chunky rocket launcher built in code, after the Fortnite-style reference: a heavy receiver, a fat front
+ * tube, a pistol grip, a rear box and a side sight. The cluster version has four tubes at the front.
+ * Muzzle toward +Z, the front of the tube at `muzzle` (model units, as viewmodel.ts places it). Placeholder.
  */
 export function buildLauncher(variant: 'rocket' | 'cluster', muzzle: number): THREE.Group {
-  const body = new THREE.MeshStandardMaterial({ color: '#3d4a33', roughness: 0.6, metalness: 0.2 });
-  const dark = new THREE.MeshStandardMaterial({ color: '#1d1f22', roughness: 0.7, metalness: 0.4 });
-  const accent = new THREE.MeshStandardMaterial({ color: variant === 'rocket' ? '#ffb02e' : '#9be564', roughness: 0.5, metalness: 0.1 });
+  const paint = new THREE.MeshStandardMaterial({ color: variant === 'rocket' ? '#4a5a2c' : '#3b4a6b', roughness: 0.45, metalness: 0.3 });
+  const trim = new THREE.MeshStandardMaterial({ color: '#25282d', roughness: 0.6, metalness: 0.4 });
+  const accent = new THREE.MeshStandardMaterial({ color: variant === 'rocket' ? '#ffb02e' : '#9be564', roughness: 0.4 });
+  const bore = new THREE.MeshStandardMaterial({ color: '#0b0b0c', roughness: 0.9 });
   const group = new THREE.Group();
+  const box = (w: number, h: number, d: number, z: number, y = 0, mat = paint) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(0, y, z);
+    group.add(m);
+    return m;
+  };
+  const tube = (r: number, len: number, z: number, x = 0, y = 0, mat = paint) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 20), mat);
+    m.rotation.x = Math.PI / 2;
+    m.position.set(x, y, z);
+    group.add(m);
+    return m;
+  };
 
-  // The tube: a thick barrel that flares toward the muzzle, like a real RPG.
-  const profile = [
-    new THREE.Vector2(0.06, 0.0),
-    new THREE.Vector2(0.1, 0.25),
-    new THREE.Vector2(0.14, 0.7),
-    new THREE.Vector2(0.17, 1.02),
-    new THREE.Vector2(0.19, 1.12),
-  ];
-  const tube = new THREE.Mesh(new THREE.LatheGeometry(profile, 24), body);
-  tube.rotation.x = Math.PI / 2; // lathe axis (Y) to Z
-  tube.position.z = muzzle - 1.12;
-  group.add(tube);
-
-  // The bore: a dark ring at the muzzle, and an orange band for the warhead type.
-  const bore = new THREE.Mesh(new THREE.CircleGeometry(0.15, 24), dark);
-  bore.position.z = muzzle + 0.005;
-  group.add(bore);
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 24), accent);
-  band.rotation.x = Math.PI / 2;
-  band.position.z = muzzle - 0.2;
-  group.add(band);
-
-  // Grip under the tube, and a rear shoulder pad.
-  const grip = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.32, 0.12), dark);
-  grip.position.set(0, -0.26, muzzle - 0.6);
-  grip.rotation.x = -0.25;
-  group.add(grip);
-  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.08), dark);
-  pad.position.set(0, 0.02, muzzle - 1.2);
-  group.add(pad);
-
-  // A sight on top.
-  const sight = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.12, 0.18), dark);
-  sight.position.set(0, 0.2, muzzle - 0.7);
-  group.add(sight);
-
-  if (variant === 'cluster') {
-    // Three bomblet tubes poking out of the front, so it reads as a cluster launcher.
-    for (const [x, y] of [[-0.08, 0.06], [0.08, 0.06], [0, -0.1]] as const) {
-      const bomb = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 12), accent);
-      bomb.rotation.x = Math.PI / 2;
-      bomb.position.set(x, y, muzzle + 0.04);
-      group.add(bomb);
+  // Receiver: the chunky main body the rest hangs from.
+  box(0.34, 0.3, 0.9, muzzle - 0.75, 0.02);
+  // Front tube: the big barrel that ends at the muzzle.
+  const front = muzzle - 0.2;
+  if (variant === 'rocket') {
+    tube(0.2, 0.9, front - 0.25, 0, 0.03);
+    // Bore ring at the tip, and an orange band.
+    const ring = new THREE.Mesh(new THREE.CircleGeometry(0.17, 24), bore);
+    ring.position.set(0, 0.03, muzzle + 0.005);
+    group.add(ring);
+    tube(0.215, 0.07, front + 0.05, 0, 0.03, accent);
+  } else {
+    // Four small tubes in a square at the front, like the clustered launcher.
+    for (const [x, y] of [[-0.09, 0.09], [0.09, 0.09], [-0.09, -0.09], [0.09, -0.09]] as const) {
+      tube(0.085, 0.8, front - 0.25, x, y);
+      const hole = new THREE.Mesh(new THREE.CircleGeometry(0.06, 16), bore);
+      hole.position.set(x, y, muzzle + 0.005);
+      group.add(hole);
     }
+    box(0.26, 0.26, 0.04, front + 0.02, 0, accent);
   }
+
+  // Pistol grip, angled back under the receiver.
+  const grip = box(0.12, 0.34, 0.14, muzzle - 0.72, -0.3, trim);
+  grip.rotation.x = -0.35;
+  // Front foregrip.
+  box(0.1, 0.2, 0.14, muzzle - 0.28, -0.22, trim);
+  // Rear box (the loader), a bulky block at the back.
+  box(0.34, 0.36, 0.3, muzzle - 1.22, 0.02, trim);
+  // Side sight and a top rail.
+  box(0.06, 0.12, 0.22, muzzle - 0.62, 0.2, trim);
+  box(0.05, 0.03, 0.9, muzzle - 0.72, 0.19, trim);
   return group;
 }
