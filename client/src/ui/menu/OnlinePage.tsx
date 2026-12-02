@@ -1,8 +1,9 @@
-import { DIFFICULTIES, HEALTH_MODES, MAPS, MAP_IDS, MODES, NET, type DifficultyId, type HealthMode, type HelmetId, type RoomSettings } from '@helmet-wars/shared';
-import { useState } from 'react';
+import { DIFFICULTIES, HEALTH_MODES, MAPS, MAP_IDS, MAX_TEAMS, MODES, NET, type DifficultyId, type HealthMode, type HelmetId, type RoomSettings } from '@helmet-wars/shared';
+import { Fragment, useState } from 'react';
 import { Icon } from '../icons';
 import { inviteLink } from '../Invite';
 import { publicServer } from '../../game/networking/session';
+import { sideColor, sideName } from '../../game/core/teams';
 import { BotChoice, Dropdown, MAP_NOTES } from './choices';
 import { Picture, type MenuProps } from './common';
 
@@ -67,30 +68,34 @@ export function OnlinePage({ online, open, loading }: MenuProps) {
   const most = NET.maxPlayers - people.length;
   const count = Math.min(Math.max(teamMode && people.length < 2 ? 1 : 0, s.bots), most);
   const bots = Array.from({ length: count }, (_, i) => ({ id: `bot-${i}`, name: 'Bot', helmet: (['volt', 'jet', 'phantom', 'titan', 'knight', 'astro', 'viking'] as const)[i % 7]!, bot: true, team: null as number | null }));
-  // The server deals sides the same way: wishes first while there is room, then the smaller side.
-  const teams: (typeof people)[] = [[], []];
+  // Sides in a team mode, 2 to MAX_TEAMS. The server deals them the same way: wishes first while there is room, then the smallest side.
+  const sides = teamMode ? Math.min(MAX_TEAMS, Math.max(2, s.teams ?? 2)) : 2;
+  const teams: (typeof people)[] = Array.from({ length: sides }, () => []);
   if (teamMode) {
-    const half = Math.ceil((people.length + bots.length) / 2);
-    const order = [...people].sort((x, y) => Number(y.team !== null) - Number(x.team !== null)).concat(bots);
+    const cap = Math.ceil((people.length + bots.length) / sides);
+    const wish = (team: number | null) => team !== null && Number.isInteger(team) && team >= 0 && team < sides;
+    const order = [...people].sort((x, y) => Number(wish(y.team)) - Number(wish(x.team))).concat(bots);
     for (const p of order) {
-      const smaller = teams[0]!.length <= teams[1]!.length ? 0 : 1;
-      teams[p.team !== null && teams[p.team]!.length < half ? p.team : smaller]!.push(p);
+      const sizes = teams.map((t) => t.length);
+      const smallest = sizes.indexOf(Math.min(...sizes));
+      teams[wish(p.team) && teams[p.team!]!.length < cap ? p.team! : smallest]!.push(p);
     }
   } else {
     const all = [...people, ...bots];
     teams[0] = all.slice(0, Math.ceil(all.length / 2));
     teams[1] = all.slice(teams[0].length);
   }
-  const mySide = teams[1]!.some((p) => p.id === state.you) ? 1 : 0;
+  const mySide = Math.max(0, teams.findIndex((t) => t.some((p) => p.id === state.you)));
+  const nextSide = (mySide + 1) % sides;
   const copy = (what: string, text: string) =>
     navigator.clipboard?.writeText(text).then(
       () => setCopied(what),
       () => setCopied(''),
     );
   const invite = inviteLink(room.code);
-  const column = (title: string, tone: string, list: typeof people) => (
+  const column = (title: string, tone: string, list: typeof people, colour?: string) => (
     <section className={`team ${tone}`}>
-      <header className="display">
+      <header className="display" style={colour ? { color: colour } : undefined}>
         {title}
         <span>{list.length}</span>
       </header>
@@ -117,10 +122,20 @@ export function OnlinePage({ online, open, loading }: MenuProps) {
           </button>
         </span>,
       )}
-      <div className="teams">
-        {column(teamMode ? 'Blue team' : 'Players', teamMode ? 'b' : 'a', teams[0]!)}
-        <b className="versus display">{teamMode ? 'VS' : '+'}</b>
-        {column(teamMode ? 'Red team' : 'Players', teamMode ? 'a red' : 'b', teams[1]!)}
+      <div className="teams" style={{ gridTemplateColumns: Array.from({ length: 2 * teams.length - 1 }, (_, i) => (i % 2 ? (teams.length === 2 ? '90px' : '40px') : 'minmax(0, 1fr)')).join(' ') }}>
+        {teams.map((list, side) =>
+          teamMode ? (
+            <Fragment key={side}>
+              {side > 0 && <b className="versus display">{sides === 2 ? 'VS' : '·'}</b>}
+              {column(`${sideName(side).replace(/^./, (c) => c.toUpperCase())} team`, side === 0 ? 'b' : side === 1 ? 'a red' : 'a', list, side < 2 ? undefined : sideColor(side))}
+            </Fragment>
+          ) : (
+            <Fragment key={side}>
+              {side > 0 && <b className="versus display">+</b>}
+              {column('Players', side === 0 ? 'a' : 'b', list)}
+            </Fragment>
+          ),
+        )}
       </div>
       <div className="room-setup">
         <figure>
@@ -131,6 +146,9 @@ export function OnlinePage({ online, open, loading }: MenuProps) {
         </figure>
         <div className="panel options">
           <Dropdown label="Mode" value={s.mode} off={!host} options={(['ffa', 'teams', 'hill', 'capture', 'boss', 'snipers', 'tools'] as const).map((id) => ({ id, name: MODES[id].name, note: MODES[id].note }))} pick={(mode) => set({ mode })} />
+          {teamMode && (
+            <Dropdown label="Teams" value={String(sides)} off={!host} options={Array.from({ length: MAX_TEAMS - 1 }, (_, i) => String(i + 2)).map((n) => ({ id: n, name: `${n} teams` }))} pick={(n) => set({ teams: Number(n) })} />
+          )}
           {MAP_IDS.length > 1 && <Dropdown label="Map" value={s.map} off={!host} options={MAP_IDS.map((id) => ({ id, name: MAPS[id].name, note: MAP_NOTES[id] }))} pick={(map) => set({ map })} />}
           <BotChoice count={count} least={teamMode && people.length < 2 ? 1 : 0} most={most} off={!host} pick={(bots) => set({ bots })} />
           <Dropdown label="Bot difficulty" value={s.difficulty} off={!host || count === 0} options={(Object.keys(DIFFICULTIES) as DifficultyId[]).map((id) => ({ id, name: DIFFICULTIES[id].name }))} pick={(difficulty) => set({ difficulty })} />
@@ -142,8 +160,8 @@ export function OnlinePage({ online, open, loading }: MenuProps) {
       </div>
       <div className="room-share">
         {teamMode && (
-          <button className="flat" onClick={() => session.team(1 - mySide)}>
-            <Icon name="swords" /> Switch to {mySide === 0 ? 'red' : 'blue'} team
+          <button className="flat" onClick={() => session.team(nextSide)}>
+            <Icon name="swords" /> Switch to {sideName(nextSide)} team
           </button>
         )}
         <button className="flat" onClick={() => copy('link', invite)}>
