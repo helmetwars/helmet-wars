@@ -178,8 +178,8 @@ describe('rooms', () => {
     const someone = client();
     rooms.receive(someone.connection, { t: 'join', v: NET.version, code: 'ZZZZZ', profile });
     expect(someone.last('error')!.missing).toBe(true);
-    expect(cleanProfile({ name: '<b>  a very long name indeed', helmet: 'overlord', skin: 'nonsense', loadout: ['sidekick'] })).toEqual({
-      name: 'b  a very long n', helmet: 'striker', skin: '', wrap: '', tool: '', tracer: '', finisher: '', loadout: ['ripper', 'sidekick'],
+    expect(cleanProfile({ name: '<b>  a very long name indeed, and then more words', helmet: 'overlord', skin: 'nonsense', loadout: ['sidekick'] })).toEqual({
+      name: 'b  a very long name indeed, and ', helmet: 'striker', skin: '', wrap: '', tool: '', tracer: '', finisher: '', loadout: ['ripper', 'sidekick'],
     });
   });
 
