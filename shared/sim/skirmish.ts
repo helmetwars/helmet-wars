@@ -52,6 +52,8 @@ export class Skirmish {
       health?: HealthMode;
       seed?: number;
       config?: MatchConfig;
+      /** How long the match runs, in minutes. Left out, the mode's length. */
+      minutes?: number;
       /** The weapons you chose. */
       loadout?: readonly WeaponId[];
     },
@@ -59,7 +61,8 @@ export class Skirmish {
     const seed = options.seed ?? 1;
     const recovery = HEALTH_MODES[options.health ?? 'recover'].recovery;
     const mode = MODES[options.mode ?? 'ffa'];
-    const config = options.config ?? BOT_BATTLE;
+    const base = options.config ?? BOT_BATTLE;
+    const config = options.minutes ? { ...base, durationSeconds: options.minutes * 60 } : base;
     const scoreLimit = options.config ? config.scoreLimit : mode.scoreLimit;
     this.match = new Match(map, { ...config, scoreLimit, recovery, rules: mode.rules, botDamage: DIFFICULTIES[options.difficulty].damageToPeople }, seed);
     this.rng = createRng(seed * 31 + 7);

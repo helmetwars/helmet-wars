@@ -135,6 +135,21 @@ export function Graphics({ settings, change }: Props) {
   );
 }
 
+/** How long an offline match runs. */
+function MatchLength({ settings, change }: Props) {
+  return (
+    <Panel icon="clock" title="Match length">
+      <div className="segment">
+        {[1, 3, 5, 10, 15].map((minutes) => (
+          <button key={minutes} className={settings.matchMinutes === minutes ? 'on' : ''} onClick={() => change({ matchMinutes: minutes })}>
+            {minutes} min
+          </button>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
 function Accessibility({ settings, change }: Props) {
   return (
     <Panel icon="person" title="Accessibility">
@@ -208,6 +223,7 @@ export function SettingsPage({ settings, change, refresh }: MenuProps) {
         {(section === 'general' || section === 'controls') && <Controls />}
         {(section === 'general' || section === 'controls') && <Mouse {...props} />}
         {(section === 'general' || section === 'audio') && <Audio {...props} />}
+        {section === 'general' && <MatchLength {...props} />}
         {(section === 'general' || section === 'graphics') && <Graphics {...props} />}
         {(section === 'general' || section === 'access') && <Accessibility {...props} />}
         {(section === 'general' || section === 'account') && <Account {...props} />}
