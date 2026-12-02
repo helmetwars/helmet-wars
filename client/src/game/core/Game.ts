@@ -411,8 +411,7 @@ export class Game {
       'keydown',
       (e) => {
         if (!this.input.enabled || e.repeat) return;
-        // G swaps the finished art for grey blockout boxes. Only for developers and admins; players never see it.
-        if (e.code === 'KeyG' && (import.meta.env.DEV || isAdmin())) this.toggleGreybox();
+        if (e.code === 'KeyG') this.toggleGreybox();
         if (e.code === 'KeyO') this.overview = !this.overview;
         if (e.code === 'KeyT') {
           const view = nextView(this.settings.view);

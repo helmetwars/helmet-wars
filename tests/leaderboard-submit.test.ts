@@ -17,7 +17,7 @@ describe('leaderboard submissions from this browser', () => {
 
   it('keeps a short printable name and drops markup and control characters', () => {
     expect(cleanSubmission({ name: '  <b>Ruben</b>\n  ', won: false, kills: 0, deaths: 0 }).name).toBe('bRuben/b');
-    expect(cleanSubmission({ name: 'A very long name indeed', won: false, kills: 0, deaths: 0 }).name.length).toBe(16);
+    expect(cleanSubmission({ name: 'A'.repeat(40), won: false, kills: 0, deaths: 0 }).name.length).toBe(32);
     expect(cleanSubmission({ name: '   ', won: false, kills: 0, deaths: 0 }).name).toBe('Player');
   });
 });

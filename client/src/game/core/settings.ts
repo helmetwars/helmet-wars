@@ -55,7 +55,7 @@ export interface Settings {
   movement: MovementOverrides;
 }
 
-export const DEFAULT_SETTINGS: Settings = { replays: true, sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', volume: { master: 0.8, music: 0.35, effects: 0.8 }, brightness: 1, shadows: true, glow: true, extraShading: false, dusk: false, movement: {} };
+export const DEFAULT_SETTINGS: Settings = { replays: true, sensitivity: 2.2, fov: 90, helmet: 'striker', mode: 'ffa', map: 'scrapyard', difficulty: 'normal', bots: 5, adsSensitivity: 1, quality: 'high', cameraShake: true, view: 'first', reduceMotion: false, loadout: [...LOADOUT], name: 'Player', skins: {}, wrap: '', weaponSkins: {}, emote: 'emote:nod', team: 'auto', tool: 'tool:wrench', tracer: 'tracer:default', finisher: 'finisher:default', health: 'recover', volume: { master: 0.8, music: 0.35, effects: 0.8 }, brightness: 1, shadows: true, glow: false, extraShading: false, dusk: false, movement: {} };
 
 const KEY = 'helmet-wars.settings';
 const LOW_END_KEY = 'helmet-wars.low-end-checked';
@@ -81,7 +81,7 @@ export function loadSettings(): Settings {
     if (!Object.hasOwn(DIFFICULTIES, saved.difficulty)) saved.difficulty = DEFAULT_SETTINGS.difficulty;
     if (!['low', 'medium', 'high'].includes(saved.quality)) saved.quality = DEFAULT_SETTINGS.quality;
     if (typeof saved.name !== 'string' || !saved.name.trim()) saved.name = DEFAULT_SETTINGS.name;
-    saved.name = saved.name.slice(0, 16);
+    saved.name = saved.name.slice(0, 32);
     if (!['auto', 'blue', 'red'].includes(saved.team)) saved.team = 'auto';
     if (typeof saved.skins !== 'object' || !saved.skins) saved.skins = {};
     if (typeof saved.weaponSkins !== 'object' || !saved.weaponSkins) saved.weaponSkins = {};
