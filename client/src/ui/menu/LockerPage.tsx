@@ -91,10 +91,8 @@ export function LockerPage(props: MenuProps) {
               aria-pressed={equipped(settings, next)}
               aria-current={item.id === next.id}
               title={next.name}
-              onClick={() => {
-                look(next);
-                if (owns(profile.wallet, next.id)) change(equip(settings, next));
-              }}
+              // Picking a tile only shows it; the Equip or Unequip button below changes what you wear.
+              onClick={() => look(next)}
             >
               <ItemArt item={next} />
               {!owns(profile.wallet, next.id) && <Icon name="lock" />}
