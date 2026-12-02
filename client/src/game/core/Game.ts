@@ -96,6 +96,7 @@ import { Viewmodel } from '../weapons/viewmodel';
 import { createGlow } from './postprocessing';
 import { sound } from '../audio/sound';
 import { ModeView } from '../items/modeView';
+import { AirdropView } from '../items/airdropView';
 import { Memory, REPLAY_EVERY, type Moment } from './replay';
 import type { Settings } from './settings';
 import { godMode, isAdmin } from './codes';
@@ -502,7 +503,7 @@ export class Game {
       Promise.all([loadHelmet('astro'), loadHelmet('phantom')]).then(([a, b]) => this.hero.setFriends(a, b), () => {}),
     ]);
     if (this.disposed) return [];
-    this.scene.add(this.modes.group);
+    this.scene.add(this.modes.group, this.airdrop.group);
     this.showArt();
     this.light();
     // On Low, draw at most 30 frames a second: slow computers and Chromebooks keep up, and the game
@@ -685,6 +686,7 @@ export class Game {
   private lastKill = -99;
   private multi = 0;
   private readonly modes = new ModeView();
+  private readonly airdrop = new AirdropView();
   /** Distance walked since the last footstep, yours and everyone else's. */
   private stride = 0;
   private readonly walked = new Map<string, { x: number; z: number; far: number }>();
@@ -1439,6 +1441,7 @@ export class Game {
     this.opponents.group.visible = !this.menu;
     this.modes.group.visible = !this.menu;
     this.modes.sync(this.battle?.match ?? null, YOU, step);
+    this.airdrop.sync(!this.menu && this.battle && !this.online ? (this.battle as Skirmish).airdrop?.position ?? null : null, step);
     const hand = this.practice.weapon;
     const weapon = currentWeapon(hand);
     // Reloading works the weapon's parts; drawing a new one raises it into place.
