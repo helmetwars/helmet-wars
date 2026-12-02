@@ -58,6 +58,7 @@ export class Session {
   /** The match finished while you were disconnected: you are back in the room. */
   onReturn: () => void = () => {};
   private link: Link | null = null;
+  private pings: ReturnType<typeof setInterval> | null = null;
   private attempt = 0;
   private token = '';
   private watch: ReturnType<typeof setInterval> | undefined;
@@ -152,6 +153,7 @@ export class Session {
   /** Settles onto a line that has let you into a room. */
   private settle(link: Link, first: ServerMessage): void {
     this.link = link;
+    this.startPings();
     link.onmessage = (message) => this.receive(message);
     link.onclose = () => void this.recover();
     this.heard = Date.now();
@@ -220,5 +222,18 @@ export class Session {
     } else if (message.t === 'error') this.set({ error: message.message });
     else if (message.t === 'start') this.onStart(message);
     else if (message.t === 'state') this.onState(message);
+    else if (message.t === 'pong') ping.ms = Math.max(0, Math.round(Date.now() - message.at));
+  }
+
+  /** Measures the connection every 2 seconds while it is open. */
+  private startPings(): void {
+    if (this.pings) clearInterval(this.pings);
+    this.pings = setInterval(() => {
+      if (!this.link) return;
+      this.link.send({ t: 'ping', at: Date.now() });
+    }, 2000);
   }
 }
+
+/** Round-trip time to the online server in milliseconds; null when not connected or not yet answered. */
+export const ping: { ms: number | null } = { ms: null };
