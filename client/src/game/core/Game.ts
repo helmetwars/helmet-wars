@@ -1174,7 +1174,8 @@ export class Game {
         const color = { dash: '#ffb347', shield: '#5cc8ff', cloak: '#b48cff', shock: '#35e0ff', boost: '#ff8a5c' }[event.ability];
         // Nothing is drawn in your own face: seen from inside, you get the sound of it in words.
         if (at && (event.playerId !== YOU || this.outside)) {
-          this.items.burst(at, color, event.ability === 'shock' ? ABILITY_RULES.shockRadius * 0.7 : 1.2);
+          if (event.ability === 'shock') this.items.shockBox(at, color, ABILITY_RULES.shockRadius);
+          else this.items.burst(at, color, 1.2);
           this.items.debris(at, color, event.ability === 'shock' ? 14 : 6);
         }
         // Your shock shows on the enemies it caught.
