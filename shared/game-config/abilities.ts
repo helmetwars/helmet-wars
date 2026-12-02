@@ -30,8 +30,9 @@ export const ABILITY_RULES = {
   cloakSeconds: 5,
   /** Bots still notice a cloaked player this close. */
   cloakSight: 4,
-  shockRadius: 9,
-  shockSeconds: 4,
-  /** Share of normal speed while shocked. */
-  shockSlow: 0.5,
+  /** A bigger shock box: everyone in it is frozen for two seconds. */
+  shockRadius: 14,
+  shockSeconds: 2,
+  /** Share of normal speed while shocked: nearly frozen. */
+  shockSlow: 0.2,
 } as const;
