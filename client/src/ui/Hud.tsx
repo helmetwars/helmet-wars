@@ -80,7 +80,7 @@ export function Hud({ hud }: { hud: HudState }) {
   }, []);
   const part = (value: number, max: number) => `${Math.max(0, Math.min(100, (value / max) * 100))}%`;
   const active = hud.weapons.find((w) => w.active)!;
-  const { grenade, ability } = hud;
+  const { grenade, ability, decoy } = hud;
   const tone = healthTone(hud.health / hud.maxHealth);
   return (
     <>
@@ -183,6 +183,7 @@ export function Hud({ hud }: { hud: HudState }) {
         </span>
         <strong className="display">{ability.name}</strong>
         <small>{ability.active || (ability.wait > 0 ? 'Recharging' : 'Ready')}</small>
+        {decoy > 0 ? <small className="decoy-wait display">Decoy {decoy}s</small> : null}
         <kbd>X</kbd>
       </div>
 
