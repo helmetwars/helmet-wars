@@ -1,4 +1,4 @@
-import { recordResults } from './leaderboard';
+import { ensurePlayer, recordResults } from './leaderboard';
 import {
   Arena,
   cleanName,
@@ -314,6 +314,7 @@ export class Rooms {
     };
     room.members.set(member.id, member);
     room.hostId ||= member.id;
+    ensurePlayer(member.profile.name);
     this.where.set(connection, { room, member });
     this.announce(room);
     return member;

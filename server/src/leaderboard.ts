@@ -24,6 +24,17 @@ const KEY = env.SUPABASE_SECRET_KEY ?? '';
 
 export const leaderboardOn = (): boolean => !!URL_BASE && !!KEY;
 
+/** Makes sure a player who has just joined an online room has a row, even with no kills or wins yet. Never stops anything. */
+export function ensurePlayer(name: string): void {
+  if (!leaderboardOn()) return;
+  void fetch(`${URL_BASE}/rest/v1/rpc/ensure_player`, {
+    method: 'POST',
+    headers: { apikey: KEY, authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_name: name.slice(0, 32) }),
+    signal: AbortSignal.timeout(8000),
+  }).catch((error) => console.warn('Leaderboard player row failed:', String(error)));
+}
+
 /** Adds each person's result to their row. Failures are logged and never stop a match. */
 export async function recordResults(results: Result[]): Promise<void> {
   if (!leaderboardOn()) return;

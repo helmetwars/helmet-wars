@@ -60,3 +60,15 @@ revoke execute on function public.record_result(text, boolean, int, int, int) fr
 grant execute on function public.record_result(text, boolean, int, int, int) to service_role;
 revoke execute on function public.rename_player(text, text) from public, anon, authenticated;
 grant execute on function public.rename_player(text, text) to service_role;
+
+-- 3. Everyone who joins an online room gets a row, even with no kills or wins yet (the leaderboard shows them at 0).
+create or replace function public.ensure_player(p_name text)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.leaderboard as l (name, matches, wins, kills, deaths, seconds)
+  values (p_name, 0, 0, 0, 0, 0)
+  on conflict (name) do nothing;
+$$;
