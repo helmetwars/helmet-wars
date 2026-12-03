@@ -5,7 +5,6 @@ import { DEFAULT_BINDINGS } from '../../game/movement/input';
 import { VIEWS, VIEW_IDS } from '../../game/player/views';
 import { Icon, type IconName } from '../icons';
 import { Panel, Rail, Soon, Title, type MenuProps } from './common';
-import { AdminPanel } from './AdminPanel';
 import { RedeemBox } from './RedeemBox';
 
 type Section = 'controls' | 'audio' | 'graphics' | 'access' | 'account' | 'codes';
@@ -24,20 +23,12 @@ const QUALITY: Record<Quality, Partial<Settings>> = {
 
 type Props = Pick<MenuProps, 'settings' | 'change'>;
 
-/** Redeem codes and the admin code, in one place: a code is typed here, not only in the shop. */
+/** Redeem codes, in one place: a code is typed here, not only in the shop. */
 function Codes({ refresh }: { refresh(): void }) {
-  // Redeeming the admin code switches admin on; the panel re-reads that when this count changes.
-  const [adminVersion, setAdminVersion] = useState(0);
   return (
     <Panel icon="sparkle" title="Codes">
       <p className="status">Type a redeem code to unlock an item. Each code works once per browser.</p>
-      <RedeemBox
-        refresh={() => {
-          setAdminVersion((v) => v + 1);
-          refresh();
-        }}
-      />
-      <AdminPanel key={adminVersion} refresh={refresh} />
+      <RedeemBox refresh={refresh} />
     </Panel>
   );
 }

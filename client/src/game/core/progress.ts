@@ -1,6 +1,5 @@
 import {
   ACTIVITY_PAY,
-  COSMETICS,
   type MapId,
   PASS_REWARDS,
   PREMIUM,
@@ -144,11 +143,6 @@ export function buyItem(id: string): boolean {
   });
   return bought;
 }
-/** Admin: owns every cosmetic on this device. */
-export const unlockAll = () =>
-  update((p) => {
-    for (const c of COSMETICS) if (!p.wallet.owned.includes(c.id)) p.wallet.owned.push(c.id);
-  });
 
 /** Gives an item for free, as a redeem code does. Nothing already owned is given twice. */
 export const grantItem = (id: string) =>

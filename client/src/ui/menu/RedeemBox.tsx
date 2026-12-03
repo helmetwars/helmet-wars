@@ -1,7 +1,7 @@
 import { cosmetic } from '@helmet-wars/shared';
 import { useState } from 'react';
 import { grantItem } from '../../game/core/progress';
-import { lookup, markRedeemed, redeemed, setAdmin } from '../../game/core/codes';
+import { lookup, markRedeemed, redeemed } from '../../game/core/codes';
 
 /** Type a redeem code to unlock a rare item. Codes work once per browser. */
 export function RedeemBox({ refresh }: { refresh(): void }) {
@@ -20,12 +20,6 @@ export function RedeemBox({ refresh }: { refresh(): void }) {
       return say(`Congrats! You got: ${cosmetic(outcome.reward)?.name ?? outcome.reward}`, 'good');
     }
     if (outcome.kind === 'joke') return say(outcome.text, 'bad');
-    if (outcome.kind === 'admin') {
-      // The admin code works here too: it turns on admin for this browser.
-      setAdmin(true);
-      refresh();
-      return say('Congrats! Admin is on. The admin controls are below.', 'good');
-    }
     if (outcome.kind === 'decoy') return say('haha got fooled', 'bad');
     say('That code does not exist.', 'bad');
   };
