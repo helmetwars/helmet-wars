@@ -115,6 +115,6 @@ export type ServerMessage =
   /** Only the friend codes asked about that are in a room; the others are left out. */
   | { t: 'who'; friends: Record<string, FriendStatus> }
   /** Open rooms, fullest first. Each lists its code, how many people are in it, and its mode and map. */
-  | { t: 'list'; rooms: OpenRoom[] }
+  | { t: 'list'; rooms: OpenRoom[]; online: number; names: string[] }
   | { t: 'start'; mode: ModeId; map: MapId; scoreLimit: number; state: ArenaSnapshot }
   | { t: 'state'; state: ArenaSnapshot; events: ArenaEvent[] };

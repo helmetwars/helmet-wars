@@ -78,12 +78,12 @@ export class Session {
   }
 
   /** Rooms with people in them that you can join, fullest first. Null when no server answered. */
-  async openRooms(): Promise<OpenRoom[] | null> {
+  async openRooms(): Promise<{ rooms: OpenRoom[]; online: number; names: string[] } | null> {
     for (const address of this.addresses()) {
       const reply = await this.ask(address, { t: 'list', v: NET.version });
       if (!reply) continue;
       reply.link.close();
-      if (reply.first.t === 'list') return reply.first.rooms;
+      if (reply.first.t === 'list') return { rooms: reply.first.rooms, online: reply.first.online ?? 0, names: reply.first.names ?? [] };
     }
     return null;
   }

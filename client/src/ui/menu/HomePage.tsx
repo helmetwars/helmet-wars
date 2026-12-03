@@ -48,12 +48,25 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
   };
   /** Online games with other people in them, shown as a note under the button. */
   const [joinNote, setJoinNote] = useState('');
+  /** How many people are online now, and some of their names. */
+  const [presence, setPresence] = useState<{ online: number; names: string[] } | null>(null);
+  useEffect(() => {
+    let live = true;
+    const look = () => void online.session.openRooms().then((r) => live && r && setPresence({ online: r.online, names: r.names }));
+    look();
+    const timer = setInterval(look, 30000);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+    // The session is fixed for the life of the menu.
+  }, []);
   const joinGame = async () => {
     setJoinNote('Looking for a game…');
-    const rooms = await online.session.openRooms();
-    if (rooms === null) return setJoinNote('No online server answered. Try again in a minute.');
+    const list = await online.session.openRooms();
+    if (list === null) return setJoinNote('No online server answered. Try again in a minute.');
     // Only games with more than one person in them.
-    const busy = rooms.find((r) => r.people > 1);
+    const busy = list.rooms.find((r) => r.people > 1);
     if (!busy) return setJoinNote('No game has more than one person right now. Create one with Custom Battle.');
     setJoinNote('');
     online.session.join(busy.code, online.you());
@@ -104,8 +117,13 @@ export function HomePage({ settings, change, profile, refresh, open, loading, pl
       </button>
 
       <button className="join-game display" disabled={loading} onClick={joinGame}>
-        <Icon name="link" /> Join game
+        <Icon name="link" /> Public play
       </button>
+      {presence && (
+        <p className="online-now" role="status">
+          <b>{presence.online}</b> online{presence.names.length ? `: ${presence.names.join(', ')}` : ''}
+        </p>
+      )}
       {joinNote && <p className="status" role="status">{joinNote}</p>}
 
       <div className="modes">
