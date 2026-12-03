@@ -35,36 +35,46 @@ export function AdminPanel({ refresh }: { refresh(): void }) {
 
   return (
     <div className="admin-tiny on">
-      <label>
-        <input
-          type="checkbox"
-          checked={god}
-          onChange={(e) => {
-            setGodMode(e.target.checked);
-            setGod(e.target.checked);
+      <strong>Admin tools</strong>
+      <div className="admin-row">
+        <label>
+          <input
+            type="checkbox"
+            checked={god}
+            onChange={(e) => {
+              setGodMode(e.target.checked);
+              setGod(e.target.checked);
+            }}
+          />
+          God mode
+        </label>
+        <small>Offline bot matches only: you cannot be killed. Online matches are not affected.</small>
+      </div>
+      <div className="admin-row">
+        <button
+          onClick={() => {
+            unlockAll();
+            refresh();
+            setNote('All unlocked');
           }}
-        />
-        God mode
-      </label>
-      <button
-        onClick={() => {
-          unlockAll();
-          refresh();
-          setNote('All unlocked');
-        }}
-      >
-        Unlock all
-      </button>
-      <button
-        onClick={() => {
-          setAdmin(false);
-          setGodMode(false);
-          setOn(false);
-          setGod(false);
-        }}
-      >
-        Off
-      </button>
+        >
+          Unlock all
+        </button>
+        <small>Gives you every cosmetic item on this device (skins, helmets, weapons and tools).</small>
+      </div>
+      <div className="admin-row">
+        <button
+          onClick={() => {
+            setAdmin(false);
+            setGodMode(false);
+            setOn(false);
+            setGod(false);
+          }}
+        >
+          Off
+        </button>
+        <small>Turns admin and god mode off on this device.</small>
+      </div>
       {note && <small>{note}</small>}
     </div>
   );
