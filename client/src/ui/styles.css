@@ -1350,7 +1350,12 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .leaderboard .board td:first-child, .leaderboard .board th:first-child { text-align: left; width: 48px; }
 .admin-tiny { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 11px; opacity: 0.55; }
 .admin-tiny:hover { opacity: 1; }
-.admin-tiny.on { flex-wrap: wrap; background: rgb(0 0 0 / 0.5); padding: 4px 6px; border-radius: 6px; }
+.admin-tiny.on { flex-direction: column; align-items: stretch; gap: 8px; opacity: 1; font-size: 13px; background: rgb(0 0 0 / 0.5); padding: 10px 12px; border-radius: 8px; }
+.admin-tiny.on > strong { font-size: 14px; }
+.admin-tiny.on .admin-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admin-tiny.on .admin-row > small { flex: 1 1 220px; color: rgb(255 255 255 / 0.75); line-height: 1.35; }
+.admin-tiny.on button { height: 28px; padding: 0 12px; font-size: 13px; min-width: 110px; }
+.admin-tiny.on label { font-size: 13px; }
 .admin-tiny .admin-code { width: 70px; height: 18px; font-size: 11px; border-radius: 4px; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(0 0 0 / 0.4); color: #fff; padding: 0 4px; }
 .admin-tiny button { height: 18px; padding: 0 6px; font-size: 10px; border-radius: 4px; background: rgb(255 255 255 / 0.12); color: #fff; }
 .admin-tiny label { display: flex; align-items: center; gap: 3px; }
