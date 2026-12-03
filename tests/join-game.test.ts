@@ -15,12 +15,16 @@ function rooms() {
   return new Rooms((max) => (n++ * 7) % max);
 }
 
-function list(server: Rooms): OpenRoom[] {
+function listReply(server: Rooms): Extract<ServerMessage, { t: 'list' }> {
   const asker = line();
   server.receive(asker.connection, { t: 'list', v: NET.version });
   const reply = asker.got[0] as Extract<ServerMessage, { t: 'list' }>;
   expect(reply.t).toBe('list');
-  return reply.rooms;
+  return reply;
+}
+
+function list(server: Rooms): OpenRoom[] {
+  return listReply(server).rooms;
 }
 
 describe('open rooms', () => {
@@ -49,5 +53,18 @@ describe('open rooms', () => {
     const asker = line();
     server.receive(asker.connection, { t: 'list', v: NET.version - 1 });
     expect(asker.got[0]).toEqual({ t: 'error', message: 'Your game is out of date. Reload the page.' });
+  });
+});
+
+describe('who is online', () => {
+  it('counts the people in rooms and lists their names', () => {
+    const server = rooms();
+    const ann = line();
+    server.receive(ann.connection, { t: 'create', v: NET.version, profile: profile('Ann') });
+    const cara = line();
+    server.receive(cara.connection, { t: 'create', v: NET.version, profile: profile('Cara') });
+    const reply = listReply(server);
+    expect(reply.online).toBe(2);
+    expect(reply.names).toEqual(['Ann', 'Cara']);
   });
 });

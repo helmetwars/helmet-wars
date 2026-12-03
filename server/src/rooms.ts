@@ -132,7 +132,7 @@ export class Rooms {
     }
     if (message.t === 'list') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
-      return connection.send({ t: 'list', rooms: this.openRooms() });
+      return connection.send({ t: 'list', rooms: this.openRooms(), ...this.whoIsOn() });
     }
     if (message.t === 'resume') {
       if (message.v !== NET.version) return connection.send({ t: 'error', message: 'Your game is out of date. Reload the page.' });
@@ -251,6 +251,13 @@ export class Rooms {
   }
 
   /** Rooms with people in them and space for more, fullest first. Changes nothing. */
+  /** How many people are in a room right now, and up to twelve of their names. Changes nothing. */
+  private whoIsOn(): { online: number; names: string[] } {
+    const people = [...this.rooms.values()].flatMap((r) => [...r.members.values()].filter((m) => !m.away));
+    const names = [...new Set(people.map((m) => m.profile.name.slice(0, 16)))].slice(0, 12);
+    return { online: people.length, names };
+  }
+
   private openRooms(): OpenRoom[] {
     return [...this.rooms.values()]
       .map((r) => ({ room: r, people: [...r.members.values()].filter((m) => !m.away).length }))
