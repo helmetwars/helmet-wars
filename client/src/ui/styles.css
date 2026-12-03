@@ -1507,3 +1507,21 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
   .vitals { zoom: 0.72; left: 24px; bottom: 14px; }
   .arsenal { zoom: 0.72; right: 18px; bottom: 14px; }
 }
+
+/* Flat theme, Settings screen only (trial, 2026-12-02): charcoal and off-white, one orange accent, no gradients or glows. */
+.shade.on-settings { background: rgb(20 23 31 / 0.86); }
+.settings * { text-shadow: none !important; }
+.settings .display { font-style: normal; transform: none; }
+.settings .title h1 { font-size: 46px; letter-spacing: 0.02em; color: #f4f3ed; }
+.settings .title p { color: var(--muted); font-weight: 500; }
+.settings .rail { gap: 6px; }
+.settings .rail button { height: 54px; gap: 14px; padding: 0 18px; font-size: 19px; border-radius: 4px; background: #1f232e; border: 1px solid #3a404d; box-shadow: none; color: #d6d9e0; }
+.settings .rail button:hover { transform: none; border-color: #78828e; background: #262b37; }
+.settings .rail button[aria-selected='true'] { background: #2a2f3a; border-color: #3a404d; box-shadow: inset 4px 0 0 #ff7924; color: #f4f3ed; }
+.settings .rail button > .icon:first-child { font-size: 22px; }
+.settings .panel { background: #1f232e; border: 1px solid #3a404d; border-radius: 4px; box-shadow: none; }
+.settings .panel > header h2 { font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #d6d9e0; }
+.settings .redeem input { border-radius: 4px; border-color: #3a404d; }
+.settings .redeem button { background: #ff7924; color: #1b1e25; border-radius: 4px; font-weight: 700; }
+.settings .redeem button:disabled { background: #3a404d; color: #78828e; }
+.settings button.flat { border-radius: 4px; background: #2a2f3a; border-color: #3a404d; }
