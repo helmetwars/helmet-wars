@@ -61,7 +61,7 @@ export interface PlayerState {
   alive: boolean;
   respawnTimer: number;
   protection: number;
-  /** Takes no damage. Set only for an offline player on this device (admin god mode). */
+  /** Takes no damage. Set only for an offline player on this device (god mode). */
   invulnerable: boolean;
   /** Seconds left blinded by a flash. */
   blind: number;

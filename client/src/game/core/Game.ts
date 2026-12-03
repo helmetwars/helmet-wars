@@ -100,7 +100,6 @@ import { AirdropView } from '../items/airdropView';
 import { sideName } from './teams';
 import { Memory, REPLAY_EVERY, type Moment } from './replay';
 import type { Settings } from './settings';
-import { godMode, isAdmin } from './codes';
 
 export interface HudState {
   /** Your emote while it plays: shown over your portrait, in whatever view you are in. */
@@ -609,7 +608,6 @@ export class Game {
           mode: this.mode, difficulty, helmet, health, bots, name, seed: Date.now() >>> 0, loadout: this.settings.loadout,
           minutes: this.settings.matchMinutes,
           helmetDrops: this.settings.helmetDrops,
-          invulnerable: isAdmin() && godMode(),
           team: { auto: undefined, blue: 0, red: 1 }[this.settings.team],
         })
       : null;

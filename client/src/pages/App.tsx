@@ -7,7 +7,6 @@ import { preloadFiles } from '../game/core/preload';
 import { loadProfile, recordActivity, recordResult } from '../game/core/progress';
 import { hasName, markNamed } from '../game/core/reset';
 import { submitResult } from '../game/core/leaderboard';
-import { isAdmin } from '../game/core/codes';
 import { splashDone, splashProgress } from '../game/core/splash';
 import { TOUCH, goLandscape } from '../game/core/touch';
 import { RemoteMatch } from '../game/networking/remoteMatch';
@@ -120,8 +119,8 @@ export function App() {
     instance.onResult = (finished) => {
       setProfile(recordResult(finished));
       if (!finished.finished) return;
-      // A bot or offline match counts on the leaderboard too, under the name you chose. Admin games do not.
-      if (!isAdmin()) void submitResult({ name: loadSettings().name, won: finished.won, kills: finished.kills, deaths: finished.deaths, seconds: finished.seconds });
+      // A bot or offline match counts on the leaderboard too, under the name you chose.
+      void submitResult({ name: loadSettings().name, won: finished.won, kills: finished.kills, deaths: finished.deaths, seconds: finished.seconds });
       instance.input.enabled = false;
       instance.input.reset();
       setResult(finished);

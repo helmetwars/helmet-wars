@@ -17,7 +17,6 @@ describe('redeem codes', () => {
 
   it('stores hashes only, never plain codes', () => {
     for (const c of data.codes) expect(c.h).toMatch(/^[0-9a-f]{64}$/);
-    expect(data.admin).toMatch(/^[0-9a-f]{64}$/);
   });
 
   it('ignores case, dashes and spaces', () => {
